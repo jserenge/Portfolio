@@ -2,22 +2,25 @@
    DESIGN SYSTEM & VARIABLES
    ============================================ */
 :root {
-    --bg-primary: #F9F8F6;
-    --bg-secondary: #FCF8F8;
+    --bg-primary: #F5F3EC;
+    --bg-secondary: #EFEBDF;
     --bg-card: #FFFFFF;
-    --border: #D9CFC7;
-    --accent: #96A78D;
-    --accent-hover: #85967C;
-    --text-primary: #2C2C2C;
-    --text-secondary: #5C5C5C;
-    --text-muted: #8C8C8C;
+    --border: #D8D2C0;
+    --accent: #23506B;
+    --accent-hover: #163C53;
+    --signal: #C87A2E;
+    --text-primary: #14181C;
+    --text-secondary: #4A4A43;
+    --text-muted: #8A8577;
 
-    --radius: 12px;
-    --radius-lg: 20px;
-    --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
-    --shadow-md: 0 8px 24px rgba(0,0,0,0.06);
-    --shadow-lg: 0 16px 40px rgba(0,0,0,0.08);
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+    --radius: 4px;
+    --radius-lg: 6px;
+    --shadow-sm: 0 1px 2px rgba(20,24,28,0.05);
+    --shadow-md: 0 4px 14px rgba(20,24,28,0.07);
+    --shadow-lg: 0 10px 28px rgba(20,24,28,0.10);
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
@@ -40,9 +43,10 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 600;
-    line-height: 1.2;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
     color: var(--text-primary);
 }
 
@@ -59,13 +63,22 @@ a {
 }
 
 .section-tag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 12px;
+    font-weight: 500;
+    margin-bottom: 14px;
+}
+
+.section-tag::before {
+    content: '//';
+    color: var(--signal);
+    font-weight: 700;
 }
 
 .section-title {
@@ -127,14 +140,14 @@ a {
     width: 38px;
     height: 38px;
     background: var(--accent);
-    border-radius: 10px;
+    border-radius: var(--radius);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
     font-size: 0.9rem;
     color: white;
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-mono);
 }
 
 .logo-text {
@@ -153,7 +166,7 @@ a {
     font-weight: 500;
     color: var(--text-secondary);
     padding: 8px 16px;
-    border-radius: 20px;
+    border-radius: 3px;
     position: relative;
     transition: var(--transition);
 }
@@ -161,7 +174,7 @@ a {
 .nav-link:hover,
 .nav-link.active {
     color: var(--accent);
-    background: rgba(150, 167, 141, 0.1);
+    background: rgba(35, 80, 107, 0.08);
 }
 
 .nav-toggle {
@@ -197,7 +210,7 @@ a {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 80% 20%, rgba(150, 167, 141, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(35, 80, 107, 0.07) 0%, transparent 50%),
         radial-gradient(circle at 20% 80%, rgba(217, 207, 199, 0.15) 0%, transparent 50%);
     z-index: -1;
 }
@@ -221,10 +234,10 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(150, 167, 141, 0.12);
+    background: rgba(35, 80, 107, 0.08);
     color: var(--accent);
     padding: 8px 18px;
-    border-radius: 20px;
+    border-radius: 3px;
     font-size: 0.85rem;
     font-weight: 600;
     margin-bottom: 24px;
@@ -276,7 +289,7 @@ a {
     font-size: 2rem;
     font-weight: 700;
     color: var(--text-primary);
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-mono);
 }
 
 .stat-label {
@@ -333,101 +346,120 @@ a {
     justify-content: center;
 }
 
-/* Hero Visual Graph */
+/* Hero Visual: Query Console (signature element) */
 .hero-visual {
     position: relative;
     width: 100%;
     max-width: 420px;
-    height: 320px;
     margin: 0 auto;
 }
 
-.data-graph-card {
+.console-card {
     position: relative;
     width: 100%;
-    height: 100%;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--text-primary);
     border-radius: var(--radius-lg);
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
     box-shadow: var(--shadow-lg);
     overflow: hidden;
+    font-family: var(--font-mono);
 }
 
-.graph-header {
-    position: absolute;
-    top: 24px;
-    left: 24px;
-    right: 24px;
+.console-titlebar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 6px;
+    padding: 12px 16px;
+    background: #1F252B;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
-.graph-title {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-family: 'Inter', sans-serif;
+.console-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
 }
 
-.graph-badge {
-    background: rgba(150, 167, 141, 0.15);
-    color: var(--accent);
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
+.console-filename {
+    margin-left: 8px;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.03em;
 }
 
-.graph-bars {
+.console-body {
+    padding: 22px 20px 20px;
+    min-height: 220px;
+}
+
+.console-query {
+    margin: 0 0 16px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #9FD3A8;
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 5.9em;
+}
+
+.console-query .cq-kw { color: #66A3BF; }
+.console-query .cq-cursor {
+    display: inline-block;
+    width: 7px;
+    height: 1em;
+    background: #9FD3A8;
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.console-result {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 14px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.console-result.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.console-result-row {
     display: flex;
-    align-items: flex-end;
     justify-content: space-between;
-    gap: 12px;
-    height: 180px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--border);
+    font-size: 0.8rem;
+    padding: 6px 0;
+    color: rgba(255,255,255,0.72);
+    border-bottom: 1px dashed rgba(255,255,255,0.08);
 }
 
-.g-bar {
-    flex: 1;
-    background: var(--accent);
-    border-radius: 6px 6px 0 0;
-    opacity: 0.25;
-    height: var(--h, 50%);
-    transition: height 1s ease-out, opacity 0.3s;
+.console-result-header {
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.68rem;
 }
 
-.g-bar:hover {
-    opacity: 0.55;
+.console-result-row span:last-child {
+    color: #E3A55C;
+    font-weight: 700;
 }
 
-.graph-trend {
-    position: absolute;
-    top: 70px;
-    left: 24px;
-    right: 24px;
-    bottom: 200px;
-    pointer-events: none;
+.console-result-header span:last-child {
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
 }
 
-.trend-line {
-    stroke: var(--accent);
-    stroke-width: 3;
-    fill: none;
-    stroke-dasharray: 400;
-    stroke-dashoffset: 400;
-    animation: drawLine 2s ease-out 0.5s forwards;
-}
-
-@keyframes drawLine {
-    to { stroke-dashoffset: 0; }
+.console-result-footer {
+    margin-top: 10px;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.3);
 }
 
 .scroll-indicator {
@@ -514,9 +546,9 @@ a {
 .bento-card .card-icon {
     width: 48px;
     height: 48px;
-    background: rgba(150, 167, 141, 0.12);
+    background: rgba(35, 80, 107, 0.08);
     color: var(--accent);
-    border-radius: 12px;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -548,7 +580,7 @@ a {
 .tech-tags span {
     background: var(--bg-secondary);
     padding: 6px 14px;
-    border-radius: 20px;
+    border-radius: 3px;
     font-size: 0.75rem;
     font-weight: 500;
     color: var(--text-secondary);
@@ -603,7 +635,7 @@ a {
     background: var(--bg-card);
     border: 1px solid var(--border);
     padding: 18px 12px;
-    border-radius: 16px;
+    border-radius: 6px;
     text-align: center;
     position: relative;
     transition: var(--transition);
@@ -620,7 +652,7 @@ a {
     width: 46px;
     height: 46px;
     margin: 0 auto 10px;
-    border-radius: 12px;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -668,7 +700,7 @@ a {
     padding: 10px 20px;
     border: 1px solid var(--border);
     background: transparent;
-    border-radius: 20px;
+    border-radius: 3px;
     font-size: 0.9rem;
     font-weight: 500;
     color: var(--text-secondary);
@@ -692,7 +724,7 @@ a {
     font-weight: 700;
     position: relative;
     width: 100%;
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-mono);
 }
 
 .subsection-title::after {
@@ -815,7 +847,7 @@ a {
 .pp-tags span {
     background: var(--bg-secondary);
     padding: 4px 12px;
-    border-radius: 12px;
+    border-radius: 4px;
     font-size: 0.75rem;
     font-weight: 500;
     color: var(--accent);
@@ -832,7 +864,7 @@ a {
 .project-metric strong {
     font-size: 1.5rem;
     color: var(--accent);
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-mono);
 }
 
 .project-metric span {
@@ -849,9 +881,9 @@ a {
 .dashboard-icon {
     width: 48px;
     height: 48px;
-    background: rgba(150, 167, 141, 0.12);
+    background: rgba(35, 80, 107, 0.08);
     color: var(--accent);
-    border-radius: 12px;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -911,7 +943,7 @@ a {
     right: 12px;
     background: var(--bg-card);
     padding: 4px 12px;
-    border-radius: 12px;
+    border-radius: 4px;
     font-size: 0.7rem;
     font-weight: 600;
     color: var(--text-secondary);
@@ -978,17 +1010,18 @@ a {
 .timeline-marker {
     width: 50px;
     height: 50px;
-    background: var(--bg-card);
-    border: 2px solid var(--accent);
-    border-radius: 50%;
+    background: var(--text-primary);
+    border: none;
+    border-radius: var(--radius);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 700;
-    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--bg-primary);
     flex-shrink: 0;
     z-index: 1;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-mono);
 }
 
 .timeline-content h3 {
@@ -1067,10 +1100,11 @@ a {
 .about-photo-modern img {
     width: 200px;
     height: 200px;
-    border-radius: 50%;
+    border-radius: var(--radius-lg);
     object-fit: cover;
-    border: 4px solid var(--bg-card);
-    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    filter: grayscale(0.35) contrast(1.05);
+    box-shadow: var(--shadow-md);
 }
 
 .photo-badge {
@@ -1080,7 +1114,7 @@ a {
     background: var(--bg-card);
     border: 1px solid var(--border);
     padding: 6px 14px;
-    border-radius: 20px;
+    border-radius: 3px;
     font-size: 0.75rem;
     font-weight: 500;
     color: var(--text-secondary);
@@ -1253,7 +1287,7 @@ a {
 
 .interest-tag {
     padding: 8px 16px;
-    border-radius: 20px;
+    border-radius: 3px;
     font-size: 0.85rem;
     background: var(--bg-secondary);
     border: 1px solid var(--border);
@@ -1300,7 +1334,7 @@ a {
     height: 48px;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1369,7 +1403,7 @@ a {
 .form-group select:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(150, 167, 141, 0.15);
+    box-shadow: 0 0 0 3px rgba(35, 80, 107, 0.12);
 }
 
 .form-group label {
