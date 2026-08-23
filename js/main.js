@@ -479,22 +479,42 @@ function initContactForm() {
     const form = document.getElementById('contactForm');
     if (!form) return;
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
         e.preventDefault();
 
         const submitBtn = form.querySelector('button[type="submit"]');
         const originalText = submitBtn.innerHTML;
+        const accessKey = form.querySelector('input[name="access_key"]')?.value || '';
+
+        if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+            showToast('Form isn\'t connected yet — add a Web3Forms access key in index.html.');
+            return;
+        }
 
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
         submitBtn.disabled = true;
 
-        // Simulated submission (replace with real backend later)
-        setTimeout(() => {
-            showToast('Thank you! Your message has been sent successfully.');
-            form.reset();
+        try {
+            const formData = new FormData(form);
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: formData
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                showToast('Thank you! Your message has been sent successfully.');
+                form.reset();
+            } else {
+                showToast('Something went wrong. Please try emailing me directly.');
+            }
+        } catch (err) {
+            showToast('Could not send right now. Please try emailing me directly.');
+        } finally {
             submitBtn.innerHTML = originalText;
             submitBtn.disabled = false;
-        }, 1400);
+        }
     });
 }
 
