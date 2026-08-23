@@ -462,38 +462,6 @@ a {
     color: rgba(255,255,255,0.3);
 }
 
-.scroll-indicator {
-    position: absolute;
-    bottom: 36px;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.mouse {
-    width: 26px;
-    height: 40px;
-    border: 2px solid var(--border);
-    border-radius: 13px;
-    position: relative;
-}
-
-.wheel {
-    width: 4px;
-    height: 8px;
-    background: var(--accent);
-    border-radius: 2px;
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: scroll 2s infinite;
-}
-
-@keyframes scroll {
-    0% { opacity: 1; top: 8px; }
-    100% { opacity: 0; top: 20px; }
-}
-
 /* ============================================
    EXPERTISE (BENTO GRID)
    ============================================ */
@@ -1379,6 +1347,14 @@ a {
     color: var(--text-secondary);
 }
 
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
 .form-group {
     position: relative;
     margin-bottom: 22px;
@@ -1790,8 +1766,7 @@ a {
         transition-duration: 0.01ms !important;
     }
 
-    .hero-particles,
-    .scroll-indicator {
+    .hero-particles {
         display: none;
     }
 }
