@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -85,29 +85,32 @@
                 </div>
             </div>
 
-            <!-- Subtle Data Visualization Element -->
+            <!-- Signature Element: Live Query Console -->
             <div class="hero-visual" aria-hidden="true">
-                <div class="data-graph-card">
-                    <div class="graph-header">
-                        <span class="graph-title">Pipeline Throughput</span>
-                        <span class="graph-badge">+24% MoM</span>
+                <div class="console-card">
+                    <div class="console-titlebar">
+                        <span class="console-dot"></span>
+                        <span class="console-dot"></span>
+                        <span class="console-dot"></span>
+                        <span class="console-filename">career_summary.sql</span>
                     </div>
-                    <svg class="graph-trend" viewBox="0 0 300 100" preserveAspectRatio="none">
-                        <defs>
-                            <linearGradient id="trendGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stop-color="#66A3BF" stop-opacity="0.3"/>
-                                <stop offset="100%" stop-color="#66A3BF" stop-opacity="1"/>
-                            </linearGradient>
-                        </defs>
-                        <path class="trend-line" d="M0,80 Q50,70 80,40 T160,50 T240,20 T300,10" fill="none" stroke="url(#trendGradient)" stroke-width="3"/>
-                    </svg>
-                    <div class="graph-bars">
-                        <div class="g-bar" style="--h: 40%"></div>
-                        <div class="g-bar" style="--h: 55%"></div>
-                        <div class="g-bar" style="--h: 35%"></div>
-                        <div class="g-bar" style="--h: 70%"></div>
-                        <div class="g-bar" style="--h: 50%"></div>
-                        <div class="g-bar" style="--h: 85%"></div>
+                    <div class="console-body">
+                        <pre class="console-query" id="consoleQuery"></pre>
+                        <div class="console-result" id="consoleResult">
+                            <div class="console-result-row console-result-header">
+                                <span>metric</span><span>value</span>
+                            </div>
+                            <div class="console-result-row">
+                                <span>years_experience</span><span>6+</span>
+                            </div>
+                            <div class="console-result-row">
+                                <span>model_accuracy_gain</span><span>16.3%</span>
+                            </div>
+                            <div class="console-result-row">
+                                <span>query_automation</span><span>86%</span>
+                            </div>
+                            <div class="console-result-footer">3 rows returned</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -273,7 +276,7 @@
             <div class="projects-grid">
                 <div class="project-card" data-category="ml" data-doc="credit-risk" tabindex="0" role="button">
                     <div class="project-image">
-                        <div class="project-placeholder" style="background: linear-gradient(135deg, #96A78D 0%, #7A8F71 100%);">
+                        <div class="project-placeholder" style="background: linear-gradient(135deg, #23506B 0%, #163C53 100%);">
                             <i class="fas fa-shield-alt"></i>
                         </div>
                         <div class="project-overlay">
@@ -290,7 +293,7 @@
                 
                 <div class="project-card" data-category="bi" data-doc="mophones" tabindex="0" role="button">
                     <div class="project-image">
-                        <div class="project-placeholder" style="background: linear-gradient(135deg, #D9CFC7 0%, #BFB0A6 100%);">
+                        <div class="project-placeholder" style="background: linear-gradient(135deg, #14181C 0%, #2A3038 100%);">
                             <i class="fas fa-mobile-alt"></i>
                         </div>
                         <div class="project-overlay">
@@ -307,7 +310,7 @@
                 
                 <div class="project-card" data-category="ml" data-doc="forecasting" tabindex="0" role="button">
                     <div class="project-image">
-                        <div class="project-placeholder" style="background: linear-gradient(135deg, #A8B8A0 0%, #96A78D 100%);">
+                        <div class="project-placeholder" style="background: linear-gradient(135deg, #2E6E8E 0%, #1F4D63 100%);">
                             <i class="fas fa-chart-area"></i>
                         </div>
                         <div class="project-overlay">
@@ -324,7 +327,7 @@
                 
                 <div class="project-card" data-category="ai" data-doc="chatbot" tabindex="0" role="button">
                     <div class="project-image">
-                        <div class="project-placeholder" style="background: linear-gradient(135deg, #C8DFDB 0%, #96A78D 100%);">
+                        <div class="project-placeholder" style="background: linear-gradient(135deg, #C87A2E 0%, #A6631F 100%);">
                             <i class="fas fa-comments"></i>
                         </div>
                         <div class="project-overlay">
@@ -341,7 +344,7 @@
                 
                 <div class="project-card" data-category="data-engineering" data-doc="bigdata" tabindex="0" role="button">
                     <div class="project-image">
-                        <div class="project-placeholder" style="background: linear-gradient(135deg, #E8E4DF 0%, #D9CFC7 100%);">
+                        <div class="project-placeholder" style="background: linear-gradient(135deg, #4A4A43 0%, #33322D 100%);">
                             <i class="fas fa-server"></i>
                         </div>
                         <div class="project-overlay">
@@ -358,7 +361,7 @@
                 
                 <div class="project-card" data-category="bi" data-doc="powerbi" tabindex="0" role="button">
                     <div class="project-image">
-                        <div class="project-placeholder" style="background: linear-gradient(135deg, #96A78D 0%, #7A8F71 100%);">
+                        <div class="project-placeholder" style="background: linear-gradient(135deg, #23506B 0%, #14181C 100%);">
                             <i class="fas fa-tachometer-alt"></i>
                         </div>
                         <div class="project-overlay">
