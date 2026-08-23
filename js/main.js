@@ -1,6 +1,6 @@
 /* ============================================
    Jeremiah Daniel Serenge - Portfolio JS
-   Updated for Mode-inspired design + new sections
+   Cleaned & aligned with current index.html
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -135,7 +135,7 @@ function initParticles() {
 function initUnifiedFiltering() {
     const filterBtns = document.querySelectorAll('.filter-btn');
     const portfolioItems = document.querySelectorAll(
-        '.project-card, .dashboard-card, .pp-card, .flowchart-card'
+        '.project-card, .dashboard-card, .pp-card'
     );
 
     if (!filterBtns.length) return;
@@ -143,8 +143,12 @@ function initUnifiedFiltering() {
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             // Active state
-            filterBtns.forEach(b => b.classList.remove('active'));
+            filterBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
 
             const filter = btn.getAttribute('data-filter');
 
@@ -179,7 +183,7 @@ function initUnifiedFiltering() {
    ============================================ */
 function initAccessibleCards() {
     const interactiveCards = document.querySelectorAll(
-        '.project-card, .dashboard-card, .pp-card, .flowchart-card, .cap-card'
+        '.project-card, .dashboard-card, .pp-card'
     );
 
     interactiveCards.forEach(card => {
@@ -190,7 +194,7 @@ function initAccessibleCards() {
             card.setAttribute('role', 'button');
         }
 
-        const title = card.querySelector('h3, h4, span')?.textContent?.trim() || 'View details';
+        const title = card.querySelector('h3, h4')?.textContent?.trim() || 'View details';
         if (!card.hasAttribute('aria-label')) {
             card.setAttribute('aria-label', `View details for ${title}`);
         }
@@ -234,30 +238,94 @@ function initProjectTilt() {
    ============================================ */
 const portfolioDocs = {
     // Data Engineering & ML
-    'credit-risk': { title: 'Production Credit Scoring Architecture', file: 'assets/flowcharts/credit_scoring_architecture.html', type: 'html', fallback: 'Credit scoring system architecture' },
-    'mophones': { title: 'MoPhones Portfolio - Live Demo', type: 'external', url: 'https://mophones-ksstnmfcqgr6rjsdpspc8r.streamlit.app/', fallback: 'MoPhones live Streamlit app' },
-    'forecasting': { title: 'Sales Forecasting - Architecture', file: 'assets/flowcharts/sales_forecasting_architecture.html', type: 'html', fallback: 'Sales forecasting system architecture' },
-    'chatbot': { title: 'Support Copilot RAG Architecture', file: 'assets/flowcharts/support-copilot-rag-pipeline.html', type: 'html', fallback: 'Support copilot RAG architecture' },
-    'bigdata': { title: 'Big Data Pipeline - Diagram', file: 'assets/docs/bigdata-pipeline-diagram.html', type: 'html', fallback: 'Enterprise big data pipeline architecture' },
+    'credit-risk': {
+        title: 'Production Credit Scoring Architecture',
+        file: 'assets/flowcharts/credit_scoring_architecture.html',
+        type: 'html',
+        fallback: 'Credit scoring system architecture'
+    },
+    'mophones': {
+        title: 'MoPhones Portfolio - Live Demo',
+        type: 'external',
+        url: 'https://mophones-ksstnmfcqgr6rjsdpspc8r.streamlit.app/',
+        fallback: 'MoPhones live Streamlit app'
+    },
+    'forecasting': {
+        title: 'Sales Forecasting - Architecture',
+        file: 'assets/flowcharts/sales_forecasting_architecture.html',
+        type: 'html',
+        fallback: 'Sales forecasting system architecture'
+    },
+    'chatbot': {
+        title: 'Support Copilot RAG Architecture',
+        file: 'assets/flowcharts/support-copilot-rag-pipeline.html',
+        type: 'html',
+        fallback: 'Support copilot RAG architecture'
+    },
+    'bigdata': {
+        title: 'Big Data Pipeline - Diagram',
+        file: 'assets/docs/bigdata-pipeline-diagram.html',
+        type: 'html',
+        fallback: 'Enterprise big data pipeline architecture'
+    },
 
     // BI Dashboards
-    'powerbi': { title: 'Power BI Dashboards - Screenshots', file: 'assets/docs/jd-bi-loan-portfolio-dashboard.html', type: 'html', fallback: 'Power BI enterprise dashboard walkthrough' },
-    'loan-portfolio': { title: 'Loan Portfolio Dashboard', file: 'assets/docs/jd-bi-loan-portfolio-dashboard (1).html', type: 'html', fallback: 'Comprehensive loan portfolio analytics dashboard' },
-    'sales-analytics': { title: 'Sales Analytics Dashboard', file: 'assets/docs/sales-analytics.html', type: 'html', fallback: 'Sales performance and analytics dashboard' },
-    'hr-management': { title: 'HR Management Dashboard', file: 'assets/docs/hr-management-dashboard.html', type: 'html', fallback: 'Human resources management and analytics dashboard' },
-    'servicedesk': { title: 'Service Desk Performance Review', file: 'assets/docs/servicedesk-performance-review.html', type: 'html', fallback: 'IT service desk performance and SLA dashboard' },
+    'powerbi': {
+        title: 'Power BI Dashboards - Screenshots',
+        file: 'assets/docs/jd-bi-loan-portfolio-dashboard.html',
+        type: 'html',
+        fallback: 'Power BI enterprise dashboard walkthrough'
+    },
+    'loan-portfolio': {
+        title: 'Loan Portfolio Dashboard',
+        file: 'assets/docs/jd-bi-loan-portfolio-dashboard (1).html',
+        type: 'html',
+        fallback: 'Comprehensive loan portfolio analytics dashboard'
+    },
+    'sales-analytics': {
+        title: 'Sales Analytics Dashboard',
+        file: 'assets/docs/sales-analytics.html',
+        type: 'html',
+        fallback: 'Sales performance and analytics dashboard'
+    },
+    'hr-management': {
+        title: 'HR Management Dashboard',
+        file: 'assets/docs/hr-management-dashboard.html',
+        type: 'html',
+        fallback: 'Human resources management and analytics dashboard'
+    },
+    'servicedesk': {
+        title: 'Service Desk Performance Review',
+        file: 'assets/docs/servicedesk-performance-review.html',
+        type: 'html',
+        fallback: 'IT service desk performance and SLA dashboard'
+    },
 
     // Power Apps & Prototypes
-    'gardaworld-appraisal': { title: 'GardaWorld Appraisal - Prototype', file: 'assets/docs/gardaworld-appraisal-manual-application-screens.html', type: 'html', fallback: 'GardaWorld appraisal prototype' },
-    'employee-meal': { title: 'Employee Meal Selection - Prototype', file: 'assets/docs/dataposit-meals-manual-designed-built.html', type: 'html', fallback: 'Employee meal selection prototype' },
-    'pm-ticket': { title: 'PM Ticket Follow-up - Prototype', file: 'assets/docs/dataposit-ticketing-manual-designed-built.html', type: 'html', fallback: 'PM ticket follow-up prototype' },
-    'garda-journey': { title: 'Garda Journey Management Automation', file: 'assets/docs/gardaworld-journey-management-automation-proposal.html', type: 'html', fallback: 'Journey management automation proposal' },
-
-    // Flowcharts / Diagrams
-    'etl-pipeline': { title: 'Azure ETL Pipeline Architecture', file: 'assets/flowcharts/etl-pipeline-architecture.pdf', type: 'pdf', fallback: 'End-to-end ETL pipeline from ERP to Power BI' },
-    'ml-lifecycle': { title: 'MLOps Lifecycle Diagram', file: 'assets/flowcharts/ml-lifecycle.pptx', type: 'pptx', fallback: 'Complete ML lifecycle from training to production' },
-    'bi-architecture': { title: 'Enterprise BI Architecture', file: 'assets/flowcharts/bi-architecture.pdf', type: 'pdf', fallback: 'Semantic model, DAX layer, and dashboard architecture' },
-    'copilot-integration': { title: 'Copilot + MCP Integration Workflow', file: 'assets/flowcharts/copilot-mcp-workflow.pptx', type: 'pptx', fallback: 'Microsoft Copilot and MCP server integration workflow' }
+    'gardaworld-appraisal': {
+        title: 'GardaWorld Appraisal - Prototype',
+        file: 'assets/docs/gardaworld-appraisal-manual-application-screens.html',
+        type: 'html',
+        fallback: 'GardaWorld appraisal prototype'
+    },
+    'employee-meal': {
+        title: 'Employee Meal Selection - Prototype',
+        file: 'assets/docs/dataposit-meals-manual-designed-built.html',
+        type: 'html',
+        fallback: 'Employee meal selection prototype'
+    },
+    'pm-ticket': {
+        title: 'PM Ticket Follow-up - Prototype',
+        file: 'assets/docs/dataposit-ticketing-manual-designed-built.html',
+        type: 'html',
+        fallback: 'PM ticket follow-up prototype'
+    },
+    'garda-journey': {
+        title: 'Garda Journey Management Automation',
+        file: 'assets/docs/gardaworld-journey-management-automation-proposal.html',
+        type: 'html',
+        fallback: 'Journey management automation proposal'
+    }
 };
 
 function initModals() {
@@ -275,7 +343,12 @@ function initModals() {
     document.querySelectorAll('[data-doc]').forEach(el => {
         el.addEventListener('click', (e) => {
             // Don’t interfere with real links/buttons inside the card
-            if (e.target.closest('a') || e.target.closest('button.dashboard-link') || e.target.closest('button.pp-view-btn')) {
+            if (
+                e.target.closest('a') ||
+                e.target.closest('button.dashboard-link') ||
+                e.target.closest('button.pp-view-btn') ||
+                e.target.closest('.btn-view')
+            ) {
                 return;
             }
 
@@ -301,7 +374,7 @@ function showDocumentViewer(doc) {
 
     if (modalDownload) {
         modalDownload.href = doc.file || doc.url || '#';
-        modalDownload.style.display = 'inline-flex';
+        modalDownload.style.display = doc.file || doc.url ? 'inline-flex' : 'none';
     }
 
     // External demos open in new tab
@@ -313,14 +386,14 @@ function showDocumentViewer(doc) {
 
     if (doc.type === 'pdf' || doc.type === 'html') {
         docViewer.innerHTML = `
-            <iframe src="${doc.file}" 
-                    title="${doc.title}" 
+            <iframe src="${doc.file}"
+                    title="${doc.title}"
                     loading="lazy"
                     style="width:100%; height:70vh; border:none; border-radius:12px;">
             </iframe>
             <div class="doc-fallback" style="text-align:center; padding:16px 0 0;">
                 <p style="margin-bottom:12px; font-size:0.9rem; opacity:0.8;">
-                    <i class="fas fa-info-circle"></i> Having trouble viewing? 
+                    <i class="fas fa-info-circle"></i> Having trouble viewing?
                 </p>
                 <a href="${doc.file}" target="_blank" rel="noopener" class="btn btn-primary">
                     <i class="fas fa-external-link-alt"></i> Open in New Tab
@@ -328,7 +401,6 @@ function showDocumentViewer(doc) {
             </div>
         `;
     } else {
-        // PPTX and other formats
         docViewer.innerHTML = `
             <div class="doc-placeholder" style="text-align:center; padding:40px 20px;">
                 <i class="fas fa-file-powerpoint" style="font-size:3.5rem; color:var(--accent); margin-bottom:16px;"></i>
@@ -348,13 +420,11 @@ function showDocumentViewer(doc) {
 function closeModal() {
     const modal = document.getElementById('docModal');
     const docViewer = document.getElementById('docViewer');
-
     if (!modal) return;
 
     modal.classList.remove('active');
     document.body.style.overflow = '';
 
-    // Clear content after animation
     setTimeout(() => {
         if (docViewer) docViewer.innerHTML = '';
     }, 300);
@@ -376,7 +446,7 @@ function initContactForm() {
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
         submitBtn.disabled = true;
 
-        // Simulate send (replace with Formspree / EmailJS later)
+        // Simulated submission (replace with real backend later)
         setTimeout(() => {
             showToast('Thank you! Your message has been sent successfully.');
             form.reset();
@@ -389,7 +459,6 @@ function initContactForm() {
 function showToast(message) {
     const toast = document.getElementById('toast');
     const toastMessage = document.getElementById('toastMessage');
-
     if (!toast || !toastMessage) return;
 
     toastMessage.textContent = message;
@@ -420,7 +489,7 @@ function initScrollAnimations() {
     }, observerOptions);
 
     const animateElements = document.querySelectorAll(
-        '.expertise-card, .cap-card, .project-card, .dashboard-card, .pp-card, .timeline-item, .flowchart-card, .contact-item, .about-detail-card'
+        '.bento-card, .project-card, .dashboard-card, .pp-card, .timeline-item, .contact-item, .about-detail-card'
     );
 
     animateElements.forEach(el => {
@@ -440,7 +509,7 @@ function throttle(func, limit) {
         if (!inThrottle) {
             func.apply(this, args);
             inThrottle = true;
-            setTimeout(() => inThrottle = false, limit);
+            setTimeout(() => (inThrottle = false), limit);
         }
     };
 }
