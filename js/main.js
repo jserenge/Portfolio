@@ -6,6 +6,7 @@
 document.addEventListener('DOMContentLoaded', function () {
     initNavbar();
     initParticles();
+    initConsole();
     initUnifiedFiltering();
     initContactForm();
     initScrollAnimations();
@@ -13,6 +14,47 @@ document.addEventListener('DOMContentLoaded', function () {
     initAccessibleCards();
     initModals();
 });
+
+/* ============================================
+   HERO QUERY CONSOLE (signature element)
+   ============================================ */
+function initConsole() {
+    const queryEl = document.getElementById('consoleQuery');
+    const resultEl = document.getElementById('consoleResult');
+    if (!queryEl || !resultEl) return;
+
+    const line1Plain = 'SELECT years_experience, model_accuracy_gain, query_automation';
+    const line2Plain = 'FROM   career_summary';
+    const line3Plain = 'WHERE  engineer = \'Jeremiah Serenge\';';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function highlight(line) {
+        return line.replace(/\b(SELECT|FROM|WHERE)\b/g, '<span class="cq-kw">$1</span>');
+    }
+
+    if (reduceMotion) {
+        queryEl.innerHTML = [line1Plain, line2Plain, line3Plain].map(highlight).join('\n');
+        resultEl.classList.add('is-visible');
+        return;
+    }
+
+    const fullText = line1Plain + '\n' + line2Plain + '\n' + line3Plain;
+    let i = 0;
+
+    function typeChar() {
+        if (i <= fullText.length) {
+            const typed = fullText.slice(0, i);
+            queryEl.innerHTML = highlight(typed) + '<span class="cq-cursor"></span>';
+            i++;
+            setTimeout(typeChar, 14 + Math.random() * 18);
+        } else {
+            setTimeout(() => resultEl.classList.add('is-visible'), 300);
+        }
+    }
+
+    setTimeout(typeChar, 500);
+}
 
 /* ============================================
    NAVBAR
