@@ -1,21 +1,21 @@
-# Jayswork blueprint design system
+# Jayswork design system
 
-The six original Stitch exports in `Design_References/` define the design. The production version is also available at `/Portfolio/design-system/`.
+The SYS.01 hero prototype defines the editorial typography, palette and orbital treatment. The original Stitch exports remain in Design_References for earlier layouts and case-study patterns.
 
-| Token | Hex |
+| Role | Colour |
 | --- | --- |
-| Blueprint White | `#F5F8FA` |
-| Soft Technical Grey | `#E6EDF1` |
-| Carbon Black | `#17212B` |
-| Electric Cyan | `#00BCE4` |
-| Signal Orange | `#FF5722` |
-| Muted Slate | `#64748B` |
-| Slate Ink | `#475569` |
-| Cyan Ink | `#00677E` |
-| Blueprint Grid | `#D5E3EC` |
+| Chalk White | #EFEEE8 |
+| Mist Blue | #DCE8EB |
+| Deep Ink | #19252B |
+| Electric Cyan | #00B6DB |
+| Ember Orange | #FF6238 |
+| Deep Teal | #0B7A8F |
+| Muted Violet | #8064C6 |
 
-Instrument Serif sets editorial headings, Inter sets body and interface text, and IBM Plex Mono sets technical labels and metadata. All three are served locally with their Open Font Licences. The desktop shell is bounded to 1280px and uses an 8px design scale. Wide layouts use split editorial columns. Narrow layouts stack the content and retain the full artwork. Cyan marks controls and schematic nodes. Orange is reserved for small signals and the bulb.
+Source Serif 4 sets editorial headlines. IBM Plex Sans sets body copy and navigation. IBM Plex Mono sets technical annotations. Local WOFF2 files and Open Font Licences are in Website/public/fonts.
 
-The attached PNG is the unchanged master. The WebP in this folder is a lossless container conversion of the same pixels. The responsive production WebPs use the full portrait composition, with a narrow CSS fade at the outside edge. The social cover is a 1200 × 630 landscape derivative with the full poster inset. Dark mode changes the surrounding frame and canvas grid. It preserves the artwork’s colours.
+Global palette, light and dark surfaces and typography are in Website/public/site.css. Hero styling is scoped to Website/public/hero.css. Discipline colours, including dark-mode variants, live in Portfolio_Content/expertise.json. Hover and keyboard focus are visible in both themes.
 
-Poster refraction uses an illustration mask with additional clearance above and below the printed text. Pointer and touch input drive short wave pulses. Offscreen artwork and hidden tabs consume no animation frames. Reduced motion, context loss and unavailable WebGL use the static image.
+The transparent robot is centred between the two orbital canvases. The prototype’s original WebP is available at Website/public/media/hero/robot.webp. The 840px variant uses the newly supplied PNG, preserved under Brand_Assets/Hero. The original branded poster is a separate asset linked from the design system page. The seated portrait is used on Let’s Talk and its original is in Brand_Assets/Portraits.
+
+Hover, keyboard focus and the pause button can hold the orbit in place. Offscreen and hidden stages pause. Reduced-motion preferences show a static frame and keep the legend and capabilities accessible.

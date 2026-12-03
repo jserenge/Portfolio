@@ -1,111 +1,394 @@
 {
+  "orbit": {
+    "radii": [
+      0.31,
+      0.4,
+      0.48
+    ],
+    "tilt": 22,
+    "roll": 165,
+    "lapSeconds": 25,
+    "maxPixelRatio": 1.5,
+    "layouts": [
+      {
+        "minWidth": 590,
+        "labels": 12,
+        "particles": 300
+      },
+      {
+        "minWidth": 420,
+        "labels": 8,
+        "particles": 170
+      },
+      {
+        "minWidth": 0,
+        "labels": 5,
+        "particles": 80
+      }
+    ]
+  },
   "disciplines": [
     {
-      "id": "engineering",
-      "name": "Data Engineering",
-      "problem": "Turn fragmented operational data into reliable, documented pipelines and governed datasets.",
-      "tools": "SQL · Python · Spark · Microsoft Fabric · Azure",
-      "deliverables": "Ingestion pipelines, data models, validation rules and operational runbooks."
+      "id": "discover",
+      "name": "Discover",
+      "color": "#00B6DB",
+      "darkColor": "#67D9ED",
+      "question": "What problem are we solving?",
+      "problem": "Teams need agreement on the decision, the data and the constraints before they commit to a platform.",
+      "approach": "Map the workflow with stakeholders, assess data readiness and agree on a practical starting point.",
+      "deliverables": "Discovery notes, data assessment and a phased delivery plan.",
+      "tools": "Workshops, process mapping, source profiling",
+      "value": "Align investment with a clear operational or reporting decision.",
+      "services": [
+        {
+          "name": "Data Strategy",
+          "description": "Agree on the decisions, measures and data ownership the work needs to support."
+        },
+        {
+          "name": "Requirements Discovery",
+          "description": "Translate stakeholder needs into a prioritized delivery plan."
+        },
+        {
+          "name": "Systems Audit",
+          "description": "Review existing systems, data flows and operational risks."
+        },
+        {
+          "name": "Data Assessment",
+          "description": "Profile source quality, access and readiness before committing to a build."
+        },
+        {
+          "name": "Architecture Planning",
+          "description": "Define how data, reporting and operations fit together."
+        },
+        {
+          "name": "Technology Consulting",
+          "description": "Evaluate platform choices against budgets and the team’s skills."
+        }
+      ]
     },
     {
-      "id": "bi",
-      "name": "Business Intelligence",
-      "problem": "Give teams a shared view of performance with consistent definitions and clear reporting.",
-      "tools": "Power BI · DAX · Power Query · Excel · Metabase",
-      "deliverables": "Semantic models, dashboards, KPI dictionaries and refresh schedules."
+      "id": "engineer",
+      "name": "Engineer",
+      "color": "#19252B",
+      "darkColor": "#B8D4DE",
+      "question": "How do we build a reliable data foundation?",
+      "problem": "Reporting teams struggle with inconsistent records across disconnected systems.",
+      "approach": "Connect sources, standardize records and publish governed datasets with permissions and quality controls.",
+      "deliverables": "Unified data platform, ingestion pipelines, semantic models and operational runbooks.",
+      "tools": "Microsoft Fabric, Azure, PostgreSQL, Delta Lake, SQL, Python, Apache Spark and PySpark",
+      "value": "Make trusted data available for reporting, models and operations.",
+      "services": [
+        {
+          "name": "API Ingestion",
+          "description": "Bring external and operational data into a repeatable pipeline."
+        },
+        {
+          "name": "Pipelines & ETL/ELT",
+          "description": "Move and transform records on a schedule, with retries and visible failures.",
+          "aliases": [
+            "Pipelines & ETL"
+          ]
+        },
+        {
+          "name": "Lakehouse Design",
+          "description": "Organize analytical storage for reuse across teams and workloads."
+        },
+        {
+          "name": "Medallion Architecture",
+          "description": "Separate landed, validated and publication-ready data."
+        },
+        {
+          "name": "ERP & CRM Integration",
+          "description": "Connect operational systems and reconcile shared business records.",
+          "aliases": [
+            "Source Integration",
+            "Business Central Integration"
+          ]
+        },
+        {
+          "name": "Apache Spark & PySpark",
+          "description": "Process large datasets with distributed jobs and repeatable quality checks.",
+          "label": "Spark & PySpark"
+        },
+        {
+          "name": "Data Modeling",
+          "description": "Define shared entities, relationships and measures."
+        },
+        {
+          "name": "Data Quality",
+          "description": "Detect missing, duplicated and inconsistent source data."
+        },
+        {
+          "name": "Data Governance",
+          "description": "Define data access, ownership, usage and lineage.",
+          "aliases": [
+            "Governance"
+          ]
+        },
+        {
+          "name": "Data Warehousing",
+          "description": "Shape dependable analytical datasets for queries and reporting."
+        }
+      ]
     },
     {
-      "id": "science",
-      "name": "Data Science",
-      "problem": "Measure risk, forecast demand and test decisions against data.",
-      "tools": "Python · R · scikit-learn · Databricks",
-      "deliverables": "Exploratory analysis, validated models, error analysis and reproducible notebooks."
+      "id": "analyse",
+      "name": "Analyse",
+      "color": "#FF6238",
+      "darkColor": "#FF8A67",
+      "question": "What happened and why?",
+      "problem": "Teams need consistent financial and operational measures to understand what changed.",
+      "approach": "Agree on measures, validate the underlying data and present results with enough detail to explain exceptions.",
+      "deliverables": "Executive, financial, sales and inventory reporting, KPI definitions and diagnostic analyses.",
+      "tools": "Power BI, DAX, SQL, R, Python, Metabase",
+      "value": "Build confidence in shared numbers and help teams explain changes.",
+      "services": [
+        {
+          "name": "Business Intelligence",
+          "description": "Design governed reporting that answers everyday business questions."
+        },
+        {
+          "name": "Power BI & DAX",
+          "description": "Build semantic models, measures and actionable Power BI reports."
+        },
+        {
+          "name": "Executive Dashboards",
+          "description": "Surface performance trends and exceptions for leadership."
+        },
+        {
+          "name": "Financial Analytics",
+          "description": "Explain the drivers of financial performance and changes in risk."
+        },
+        {
+          "name": "Operational Analytics",
+          "description": "Track bottlenecks, service performance and process exceptions."
+        },
+        {
+          "name": "Statistical Analysis",
+          "description": "Estimate differences and uncertainty with appropriate methods."
+        },
+        {
+          "name": "A/B Testing",
+          "description": "Design controlled comparisons and interpret their effect."
+        },
+        {
+          "name": "Self-Service Analytics",
+          "description": "Equip business users to explore approved data and measures."
+        }
+      ]
     },
     {
-      "id": "ai",
-      "name": "AI & Intelligent Systems",
-      "problem": "Put approved knowledge and operational context to work in assisted workflows.",
-      "tools": "FastAPI · Gemini · MongoDB · Azure AI",
-      "deliverables": "Retrieval pipelines, assistants, evaluation cases and escalation paths."
+      "id": "forecast",
+      "name": "Forecast",
+      "color": "#8064C6",
+      "darkColor": "#BDA7F8",
+      "question": "What is likely to happen next?",
+      "problem": "Planning teams need to anticipate demand, risk or customer behaviour with measurable uncertainty.",
+      "approach": "Build and compare baselines, test models on representative data and establish how performance will be tracked.",
+      "deliverables": "Forecasts, risk scores, recommendations, model evaluations and deployment criteria.",
+      "tools": "Python, R, scikit-learn, SARIMAX, Azure Databricks",
+      "value": "Support planning and prioritization with quantified expectations.",
+      "services": [
+        {
+          "name": "Predictive Analytics",
+          "description": "Translate historical patterns into useful estimates of future outcomes."
+        },
+        {
+          "name": "Machine Learning",
+          "description": "Train and compare models for classification, regression and recommendation."
+        },
+        {
+          "name": "Demand Forecasting",
+          "description": "Estimate future demand and seasonal patterns to inform replenishment.",
+          "aliases": [
+            "Forecasting"
+          ]
+        },
+        {
+          "name": "Time Series Analysis",
+          "description": "Analyse trends and temporal patterns and validate on chronological holdouts."
+        },
+        {
+          "name": "Recommender Systems",
+          "description": "Rank options using signals that represent business and user needs.",
+          "aliases": [
+            "Recommenders"
+          ]
+        },
+        {
+          "name": "Anomaly Detection",
+          "description": "Flag unusual behaviour for investigation."
+        },
+        {
+          "name": "Scenario Simulation",
+          "description": "Estimate how results can change under different assumptions."
+        },
+        {
+          "name": "Model Evaluation",
+          "description": "Compare models against baselines and examine where they fail."
+        }
+      ]
     },
     {
-      "id": "automation",
-      "name": "Automation",
-      "problem": "Replace repetitive reporting and approval steps with traceable workflows.",
-      "tools": "Power Automate · Power Apps · Python",
-      "deliverables": "Workflow applications, scheduled jobs, notifications and exception handling."
-    },
-    {
-      "id": "consulting",
-      "name": "Analytics Consulting",
-      "problem": "Turn an open business question into a measurable problem and a delivery plan.",
-      "tools": "Discovery · KPI design · Data readiness · Governance",
-      "deliverables": "Requirements, priorities, architecture recommendations and handover plans."
+      "id": "automate",
+      "name": "Automate",
+      "color": "#0B7A8F",
+      "darkColor": "#65C9D7",
+      "question": "How do we turn intelligence into action?",
+      "problem": "Manual handoffs, reports and undeployed models slow decisions down.",
+      "approach": "Build secure workflows and monitored production services with clear ownership and recovery paths.",
+      "deliverables": "Workflow applications, alerts, assistants, model endpoints, monitoring and handover material.",
+      "tools": "Power Apps, Power Automate, FastAPI, Docker and Azure services",
+      "value": "Reduce manual work and put insights and predictions where teams act on them.",
+      "services": [
+        {
+          "name": "Power Automate",
+          "description": "Trigger scheduled and event-driven workflows with visible exceptions."
+        },
+        {
+          "name": "Power Apps",
+          "description": "Build guided applications for collecting data and managing business workflows."
+        },
+        {
+          "name": "AI Chatbots",
+          "description": "Ground assistants in approved material and define when to escalate."
+        },
+        {
+          "name": "Workflow Automation",
+          "description": "Move repetitive business steps into observable, documented flows."
+        },
+        {
+          "name": "KPI Alerts & Activators",
+          "description": "Notify the responsible team when a measure needs action."
+        },
+        {
+          "name": "Model Deployment & MLOps",
+          "description": "Package and operate versioned models with evaluation and monitoring.",
+          "label": "Deployment & MLOps"
+        },
+        {
+          "name": "System Monitoring",
+          "description": "Track uptime, quality, drift and workflow outcomes."
+        },
+        {
+          "name": "Training & Handover",
+          "description": "Give owners the documentation and practice they need to operate the solution."
+        }
+      ]
     }
   ],
   "lifecycle": [
     {
       "name": "Data Sources",
-      "title": "Connecting fragmented source systems reliably.",
-      "purpose": "Identify who owns each source, what it contains and how often it changes.",
-      "tools": "ERP, CRM, SQL, APIs, files",
+      "title": "Identify the records your decisions depend on.",
+      "purpose": "Agree on the systems, owners, schedules and permissions for source data.",
+      "tools": "ERP, CRM, spreadsheets, databases and APIs",
       "deliverables": "Source inventory, access plan and data contracts.",
-      "value": "Clarifies ownership and exposes gaps early.",
-      "next": "Ingestion uses the source inventory and contracts to move data reliably."
+      "value": "Clarifies where data comes from and who can resolve issues.",
+      "next": "Ingestion uses the source inventory and access plan.",
+      "disciplines": [
+        "discover",
+        "engineer"
+      ]
     },
     {
       "name": "Ingestion",
-      "title": "Moving data on a dependable schedule.",
-      "purpose": "Load the required records and track failures, duplicates and late arrivals.",
-      "tools": "Fabric Data Factory, Spark, Python",
-      "deliverables": "Scheduled connectors, landing tables and alerts.",
-      "value": "Reduces manual exports and makes failures visible.",
-      "next": "Transformation uses the landed records as reproducible inputs."
+      "title": "Move data reliably into the platform.",
+      "purpose": "Automate collection and record gaps, delays and failed loads.",
+      "tools": "Fabric Data Factory, SQL, Python and API connectors",
+      "deliverables": "Scheduled connectors, landing tables and ingestion alerts.",
+      "value": "Reduces manual exports and exposes source delays.",
+      "next": "Transformation takes repeatable inputs from the landing layer.",
+      "disciplines": [
+        "engineer"
+      ]
     },
     {
       "name": "Transformation",
-      "title": "Turning raw records into trusted datasets.",
-      "purpose": "Standardize keys, types and business rules, then test the outputs.",
-      "tools": "SQL, Power Query, PySpark",
-      "deliverables": "Validated tables, quality checks and lineage.",
-      "value": "Teams can compare reports built on consistent definitions.",
-      "next": "Storage organizes the validated data for downstream access."
+      "title": "Make records consistent and useful.",
+      "purpose": "Clean records, apply business rules and distribute large jobs with Apache Spark and PySpark.",
+      "tools": "Apache Spark, PySpark, SQL and Python",
+      "deliverables": "Validated datasets, transformation jobs and quality checks.",
+      "value": "Improves confidence that downstream reporting uses consistent definitions.",
+      "next": "Storage and governance organize and protect the validated outputs.",
+      "disciplines": [
+        "engineer"
+      ]
     },
     {
-      "name": "Storage",
-      "title": "Organizing data for reuse and governance.",
-      "purpose": "Structure data in layers and set ownership and access controls.",
-      "tools": "OneLake, Delta Lake, SQL",
-      "deliverables": "Lakehouse layers, star schemas and access policies.",
-      "value": "Makes shared data easier to find, govern and reuse.",
-      "next": "Analytics uses stored models to calculate consistent metrics."
+      "name": "Storage and Governance",
+      "title": "Make trusted data available to the right people.",
+      "purpose": "Set up storage layers, shared models, access controls and ownership.",
+      "tools": "Microsoft Fabric, Delta Lake, PostgreSQL and SQL",
+      "deliverables": "Lakehouse or warehouse layers, lineage, access rules and documented ownership.",
+      "value": "Makes data reusable, auditable and easier to manage.",
+      "next": "Analytics consumes governed, documented datasets.",
+      "disciplines": [
+        "discover",
+        "engineer"
+      ]
     },
     {
-      "name": "Analytics",
-      "title": "Making performance explainable.",
-      "purpose": "Define measures and build views that answer business questions.",
-      "tools": "Power BI, DAX, Metabase, Plotly",
-      "deliverables": "Semantic models, dashboards and KPI definitions.",
-      "value": "Makes trends, exceptions and trade-offs visible.",
-      "next": "Intelligence uses those signals to forecast, score or recommend."
+      "name": "Business Intelligence and Analytics",
+      "title": "Explain what happened and why.",
+      "purpose": "Build shared measures and reporting views that help teams investigate performance.",
+      "tools": "Power BI, DAX, Metabase, SQL, Python and R",
+      "deliverables": "Semantic models, KPI definitions, dashboards and diagnostic analyses.",
+      "value": "Gives teams a common picture of performance.",
+      "next": "Models and assistants use the validated inputs and business definitions.",
+      "disciplines": [
+        "analyse"
+      ]
     },
     {
-      "name": "Intelligence",
-      "title": "Turning evidence into predictions or assistance.",
-      "purpose": "Evaluate models and assistants against agreed use cases and failure conditions.",
-      "tools": "scikit-learn, SARIMAX, FastAPI, retrieval-augmented generation",
-      "deliverables": "Forecasts, scores, model endpoints and evaluation results.",
-      "value": "Helps teams prioritize actions and understand uncertainty.",
-      "next": "Activation delivers predictions and context where teams make decisions."
+      "name": "Machine Learning and AI",
+      "title": "Estimate what might happen and evaluate the result.",
+      "purpose": "Train models or test assistants, then compare them against baselines and representative data.",
+      "tools": "Python, scikit-learn, SARIMAX and retrieval-augmented generation",
+      "deliverables": "Forecasts, scores, assistant evaluations and acceptance criteria.",
+      "value": "Helps teams prioritize action and understand uncertainty.",
+      "next": "Deployment takes an evaluated model or assistant and its acceptance criteria into production.",
+      "disciplines": [
+        "forecast"
+      ]
     },
     {
-      "name": "Activation",
-      "title": "Putting insights into operational workflows.",
-      "purpose": "Deliver outputs with clear ownership, alerts and review steps.",
-      "tools": "Power Automate, Power Apps, APIs",
-      "deliverables": "Notifications, workflows, handover guides and feedback loops.",
-      "value": "Reduces the delay between learning something and acting on it.",
-      "next": "Feedback and outcomes become new sources for the next cycle."
+      "name": "Deployment and MLOps",
+      "title": "Make analytical models reproducible and operable.",
+      "purpose": "Version data, code and models, record evaluation results, deploy for batch or online use, then monitor and roll back where needed.",
+      "tools": "FastAPI, Docker, Azure services and model registries",
+      "deliverables": "Versioned artifacts, batch jobs or endpoints, release criteria and runbooks.",
+      "value": "Makes releases traceable and easier to maintain.",
+      "next": "Activation delivers managed predictions and outputs into the workflow.",
+      "disciplines": [
+        "forecast",
+        "automate"
+      ]
+    },
+    {
+      "name": "Activation and Automation",
+      "title": "Put insights where the team takes action.",
+      "purpose": "Use approvals, alerts, applications and review steps to connect analytics to the business process.",
+      "tools": "Power Automate, Power Apps, APIs and notifications",
+      "deliverables": "Workflow applications, KPI alerts and feedback capture.",
+      "value": "Reduces delays between an insight and a decision.",
+      "next": "Monitoring uses operational events and outcomes to evaluate the workflow.",
+      "disciplines": [
+        "automate"
+      ]
+    },
+    {
+      "name": "Monitoring and Continuous Improvement",
+      "title": "Keep the system useful after launch.",
+      "purpose": "Track pipeline quality, model drift, usage and business outcomes, then plan improvements with the owners.",
+      "tools": "Grafana, Azure Monitor, quality checks and model monitoring",
+      "deliverables": "Service dashboards, incident procedures, drift reports and an improvement backlog.",
+      "value": "Detects degradation before users lose confidence in the system.",
+      "next": "New questions and operational feedback refresh the data-source and discovery plan.",
+      "disciplines": [
+        "discover",
+        "automate"
+      ]
     }
   ]
 }

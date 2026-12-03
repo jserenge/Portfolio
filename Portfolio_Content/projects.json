@@ -4,10 +4,10 @@
     "title": "Tender RADAR",
     "id": "PRJ-15",
     "filters": [
-      "engineering",
-      "ai",
-      "automation",
-      "bi"
+      "engineer",
+      "analyse",
+      "forecast",
+      "automate"
     ],
     "type": "Fabric application",
     "summary": "A Microsoft Fabric application for tender discovery, scoring and commercial follow-up.",
@@ -37,8 +37,8 @@
     "title": "Enterprise Big Data Pipeline",
     "id": "PRJ-01",
     "filters": [
-      "engineering",
-      "consulting"
+      "engineer",
+      "discover"
     ],
     "type": "Architecture",
     "summary": "A governed pipeline that turns ERP, transactional and API data into reusable analytical datasets.",
@@ -74,8 +74,8 @@
     "title": "Production Credit Scoring Model",
     "id": "PRJ-02",
     "filters": [
-      "science",
-      "consulting"
+      "forecast",
+      "analyse"
     ],
     "type": "Model deployment",
     "summary": "A credit-risk model that turns borrower and repayment history into default-risk scores.",
@@ -109,8 +109,8 @@
     "title": "MoPhones Portfolio Analytics",
     "id": "PRJ-03",
     "filters": [
-      "bi",
-      "science"
+      "analyse",
+      "forecast"
     ],
     "type": "Interactive analysis",
     "summary": "Exploratory portfolio analysis of device-financing loans, with an interactive Streamlit dashboard.",
@@ -145,8 +145,8 @@
     "title": "Predictive Sales Forecasting",
     "id": "PRJ-04",
     "filters": [
-      "science",
-      "engineering"
+      "forecast",
+      "engineer"
     ],
     "type": "Forecasting architecture",
     "summary": "Retail demand forecasting with SARIMAX and scheduled retraining on Azure Databricks.",
@@ -180,8 +180,8 @@
     "title": "AI-Powered Customer Support",
     "id": "PRJ-05",
     "filters": [
-      "ai",
-      "automation"
+      "automate",
+      "engineer"
     ],
     "type": "Support assistant",
     "summary": "A customer-facing assistant built with FastAPI, Gemini and MongoDB.",
@@ -216,9 +216,8 @@
     "title": "Enterprise BI Dashboards",
     "id": "PRJ-06",
     "filters": [
-      "bi",
-      "engineering",
-      "consulting"
+      "analyse",
+      "engineer"
     ],
     "type": "Reporting delivery",
     "summary": "Power BI dashboards with governed measures and automated refresh.",
@@ -248,8 +247,8 @@
     "title": "Customer Segmentation & RFM Analytics",
     "id": "PRJ-16",
     "filters": [
-      "science",
-      "consulting"
+      "forecast",
+      "discover"
     ],
     "type": "Segmentation",
     "summary": "Customer segmentation using transactional histories and K-Means on Azure Databricks.",
@@ -279,8 +278,8 @@
     "title": "Quantitative Fund Flow Research",
     "id": "PRJ-17",
     "filters": [
-      "science",
-      "automation"
+      "analyse",
+      "automate"
     ],
     "type": "Research pipeline",
     "summary": "A reproducible analysis of mutual fund and ETF flows during the 2020 market crash.",
@@ -310,8 +309,8 @@
     "title": "Loan Portfolio Dashboard",
     "id": "PRJ-07",
     "filters": [
-      "bi",
-      "consulting"
+      "analyse",
+      "discover"
     ],
     "type": "Dashboard",
     "summary": "A Power BI loan portfolio report covering risk, collections, branch and lending performance.",
@@ -344,7 +343,7 @@
     "title": "Sales Analytics Dashboard",
     "id": "PRJ-08",
     "filters": [
-      "bi"
+      "analyse"
     ],
     "type": "Dashboard",
     "summary": "A Power BI report that connects executive sales performance with category, brand and ABC analysis.",
@@ -377,7 +376,7 @@
     "title": "HR Management Dashboard",
     "id": "PRJ-09",
     "filters": [
-      "bi"
+      "analyse"
     ],
     "type": "Dashboard",
     "summary": "Workforce reporting for headcount, hiring, turnover and demographics.",
@@ -410,8 +409,8 @@
     "title": "Service Desk Performance",
     "id": "PRJ-10",
     "filters": [
-      "bi",
-      "automation"
+      "analyse",
+      "automate"
     ],
     "type": "Dashboard",
     "summary": "Support operations reporting for service levels, ticket volumes and resolution performance.",
@@ -444,7 +443,7 @@
     "title": "Appraisal Application",
     "id": "PRJ-11",
     "filters": [
-      "automation"
+      "automate"
     ],
     "type": "Workflow prototype",
     "summary": "A Power Platform appraisal workflow with goal setting and manager review.",
@@ -477,7 +476,7 @@
     "title": "Employee Meal Selection",
     "id": "PRJ-12",
     "filters": [
-      "automation"
+      "automate"
     ],
     "type": "Workflow walkthrough",
     "summary": "A self-service meal selection workflow for employees and operations teams.",
@@ -510,7 +509,7 @@
     "title": "PM Ticket Follow-up",
     "id": "PRJ-13",
     "filters": [
-      "automation"
+      "automate"
     ],
     "type": "Workflow walkthrough",
     "summary": "A preventive-maintenance ticket workflow for tracking follow-ups and resolution.",
@@ -543,8 +542,8 @@
     "title": "Journey Management Automation",
     "id": "PRJ-14",
     "filters": [
-      "automation",
-      "consulting"
+      "automate",
+      "discover"
     ],
     "type": "Proposal",
     "summary": "A proposed workflow for travel requests, approvals and journey oversight.",

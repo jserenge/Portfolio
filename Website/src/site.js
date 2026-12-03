@@ -37,7 +37,6 @@ function markNavigation() {
     if (anchor === section) anchor.setAttribute('aria-current', 'location');
     else if (!section && !anchor.hash && (anchor.pathname === location.pathname ||
       (anchor.dataset.nav === 'work' && location.pathname.startsWith(anchor.pathname)))) anchor.setAttribute('aria-current', 'page');
-    else if (!section && anchor.dataset.nav === 'faq' && anchor.pathname === location.pathname) anchor.setAttribute('aria-current', 'page');
     else anchor.removeAttribute('aria-current');
   }
 }
@@ -87,7 +86,9 @@ function setFilter(key, writeUrl = false) {
   }
 }
 function restoreFilter() {
-  setFilter(new URLSearchParams(location.search).get('discipline'));
+  const requested = new URLSearchParams(location.search).get('discipline');
+  const aliases = {engineering:'engineer',bi:'analyse',science:'forecast',ai:'automate',automation:'automate',consulting:'discover'};
+  setFilter(aliases[requested] ?? requested);
 }
 if (filters.length) {
   restoreFilter();
@@ -117,27 +118,61 @@ tabs.forEach((tab, index) => {
   });
 });
 
+const previousContact = document.querySelector('[data-legacy-contact]');
+if (previousContact) location.replace(location.hash === '#faq' ? previousContact.dataset.faqUrl : previousContact.dataset.talkUrl);
+
 const form = document.querySelector('[data-enquiry]');
 if (form) {
   const result = form.querySelector('[data-result]');
   const status = form.querySelector('[data-form-status]');
   const draft = form.querySelector('[data-draft]');
+  const emailAlternatives = form.querySelector('[data-email-alternatives]');
+  const submit = form.querySelector('button[type="submit"]');
   let message = '';
-  form.querySelector('button[type="submit"]').disabled = false;
-  form.addEventListener('submit', (event) => {
+  submit.disabled = false;
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (submit.disabled) return;
     const data = new FormData(form);
-    const fields = [['Name','name'],['Email','email'],['Company','company'],['Project type','type'],
-      ['Expected timeline','timeline'],['Budget range','budget']];
-    const subject = 'Portfolio enquiry: ' + data.get('type');
-    message = fields.flatMap(([title, key]) => {
+    const fields = [['Name','name'],['Email','email'],['Organization','organization'],['Project type','type'],
+      ['Existing systems','systems'],['Expected timeline','timeline'],['Budget range','budget']];
+    const subject = 'Jayswork project enquiry: ' + data.get('type');
+    message = fields.flatMap(([label, key]) => {
       const value = data.get(key)?.trim();
-      return value ? [title + ': ' + value] : [];
-    }).join('\r\n') + '\r\n\r\nProject description\r\n' + data.get('description').trim().replace(/\r?\n/g, '\r\n');
+      return value ? [label + ': ' + value] : [];
+    }).join('\r\n') + '\r\n\r\nBusiness problem\r\n' + data.get('message').trim().replace(/\r?\n/g, '\r\n');
     draft.href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
     result.hidden = false;
-    status.textContent = 'Email draft prepared. If your email app didn’t open, copy the enquiry and paste it into a new message.';
-    draft.click();
+    emailAlternatives.hidden = true;
+    if (!data.get('access_key')) {
+      status.textContent = 'Email draft prepared. Send it from your email app or copy the enquiry.';
+      emailAlternatives.hidden = false;
+      draft.click();
+      return;
+    }
+    const originalText = submit.textContent;
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+    status.textContent = 'Sending your enquiry…';
+    data.set('subject', subject);
+    data.set('from_name', 'Jayswork portfolio');
+    try {
+      const response = await fetch(form.action, {method:'POST', headers:{Accept:'application/json'}, body:data, signal:AbortSignal.timeout(15000)});
+      const reply = await response.json();
+      if (!response.ok || reply.success !== true) throw new Error('Submission was not accepted');
+      status.textContent = 'Your enquiry was sent. Thank you for sharing your project.';
+      form.reset();
+    } catch {
+      status.textContent = 'Delivery couldn’t be confirmed. You can open an email draft or copy your enquiry.';
+      emailAlternatives.hidden = false;
+    } finally {
+      submit.innerHTML = '';
+      const arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden','true');
+      arrow.textContent = '↗';
+      submit.append(originalText.replace(/↗\s*$/,'').trim() + ' ', arrow);
+      submit.disabled = false;
+    }
   });
   form.querySelector('[data-copy]').addEventListener('click', async () => {
     try {
@@ -157,24 +192,19 @@ if (form) {
   });
 }
 
-const poster = document.querySelector('[data-poster]');
-if (poster) {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const orbit = document.querySelector('[data-orbit]');
+if (orbit && window.IntersectionObserver && window.ResizeObserver) {
+  let active = true;
   let cleanup;
   let loading;
-  function syncPoster() {
-    if (reduced.matches) {
-      cleanup?.();
-      cleanup = undefined;
-    } else if (!cleanup && !loading) {
-      loading = import('./robot.js')
-        .then(({mountRobot}) => { if (!reduced.matches) cleanup = mountRobot(poster); })
-        .catch(() => { /* The complete poster is already rendered as an image. */ })
-        .finally(() => { loading = undefined; });
-    }
+  function setup() {
+    if (cleanup || loading) return;
+    loading = import('./animation/hero-orbit.js')
+      .then(({mountOrbit}) => { if (active) cleanup = mountOrbit(orbit); })
+      .catch(() => { /* The robot, legend links and capability list remain available. */ })
+      .finally(() => { loading = undefined; });
   }
-  reduced.addEventListener('change', syncPoster);
-  addEventListener('pagehide', () => { cleanup?.(); cleanup = undefined; });
-  addEventListener('pageshow', syncPoster);
-  syncPoster();
+  addEventListener('pagehide', () => { active = false; cleanup?.(); cleanup = undefined; });
+  addEventListener('pageshow', () => { active = true; setup(); });
+  setup();
 }
