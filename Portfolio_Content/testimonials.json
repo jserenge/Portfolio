@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Tony Apindi",
+    "role": "Credit Analyst",
+    "organization": "Branch International",
+    "photo": null,
+    "quote": "",
+    "approved": false,
+    "published": false
+  },
+  {
+    "name": "Norman Muigai",
+    "role": "Senior Data Analyst",
+    "organization": "Glacier Kenya",
+    "photo": null,
+    "quote": "",
+    "approved": false,
+    "published": false
+  },
+  {
+    "name": "Vincent Ronoh",
+    "role": "",
+    "organization": "Verd Education",
+    "photo": null,
+    "quote": "",
+    "approved": false,
+    "published": false
+  }
+]

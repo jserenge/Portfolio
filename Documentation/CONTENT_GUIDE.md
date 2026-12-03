@@ -1,22 +1,28 @@
-# Updating portfolio content
+# Maintaining Jayswork
+
+## Orbit and services
+
+- Edit Portfolio_Content/expertise.json. Add a service to a discipline’s services array with a name and description. Optional label is a shorter display name for orbit pills. Use aliases to preserve other names used in existing materials. The full list is in the Expertise sections, even when a service is outside the current orbital selection.
+- To add or rename a discipline, set its id, name, question, colour, dark-mode colour and service business details. Use its id in project filters and lifecycle links. Removing a discipline requires reassigning any case study and lifecycle references to it. The hero legend, project filters and consultation project types use the same configuration.
+- Adjust orbit.lapSeconds for speed. Outer rings move slightly slower. Change orbit.radii to edit or add ring paths, and orbit.tilt and orbit.roll to adjust the projection. orbit.layouts is a descending list of minimum stage widths with maximum label and particle counts. Keep a 0-width item as the smallest fallback.
+- The animation preserves the prototype’s projection and two-layer approach. Three shared rings leave space for the robot and labels. Orbital slots rotate through the service catalogue and the renderer hides pills that would collide, cross the stage edge or cover the bulb and face.
+- To replace the robot, supply transparent WebP files at Website/public/media/hero and update dimensions and source widths in Website/src/consultancy.mjs. Archive the original asset in Brand_Assets/Hero and verify the face clearance in Website/src/animation/hero-orbit.js.
+- Edit the shared palette in Website/public/site.css and each discipline’s colour in expertise.json. Update the design system page and Brand_Assets/design-system.md after palette changes.
 
 ## Add a case study
 
-1. Put publishable case-study visuals into `assets/images/` and public architecture material into `assets/flowcharts/` or `assets/docs/`. Use source files approved for public sharing and descriptive filenames.
-2. Append one entry to `Portfolio_Content/projects.json`. Copy the structure from an existing case. The order in the JSON determines the catalogue order.
-3. Pick a distinctive, permanent `slug` made of lowercase letters, numbers and hyphens. Choose a unique `id`, such as `PRJ-18`. For `filters`, use one or more discipline IDs from `expertise.json`.
-4. Fill in `title`, `type`, `summary`, `problem`, `solution`, `sources`, `method`, `stack`, `deliverables`, `impact` and `lesson`. Use two to five short `steps` for the architecture diagram. In `impact`, cite the source and describe the measurement context when it is available.
-5. Add supporting evidence to `links` with objects such as `{"label":"Open published architecture","path":"assets/flowcharts/example.html"}` or a public HTTPS URL in a `url` field. To show an image in the case study, add `visuals` with entries containing `path`, `alt` and an optional `caption`.
-6. Run the build and open the catalogue and the new direct URL at `/Portfolio/work/YOUR-SLUG/`. The site generates page metadata, navigation and the sitemap automatically.
+1. Add approved images to assets/images and architecture files to assets/flowcharts or assets/docs.
+2. Append a record to Portfolio_Content/projects.json. Keep a unique slug and id, and use one or more discipline ids for filters. Include the business problem, solution, sources, method, tools, deliverables, impact, lessons and two to five short diagram steps.
+3. Use links for supporting material and visuals for approved images with path, alt and optional caption. The order in the JSON is the public catalogue order. The build copies declared assets and images referenced by linked local walkthroughs.
+4. Rebuild and review the project in Selected Work and at /Portfolio/work/YOUR-SLUG/. Verify the filters, links and case metrics before publishing.
 
-The build copies local assets referenced by the published content, including images referenced by linked walkthroughs. It fails when a declared case-study asset is missing. Original legacy assets remain at their original paths in Git.
+## Client experience and testimonials
 
-## Update other content
+- Edit clientExperience.json to maintain the Dataposit organization names and engagement summary. Add only approved logos to Brand_Assets/Client_Logos before considering public use.
+- Edit testimonials.json to add authentic, approved text. If a photo is approved, add a responsive image under Website/public/media and set photo to its relative path. A record is published only when approved and published are both true and quote contains text. Keep draft quotations private.
 
-- `career.json` separates the date-backed experience, education and undated practice milestones.
-- `certifications.json` holds credential names and issuers. Use titles from the source credential.
-- `expertise.json` holds the six discipline descriptions and lifecycle stages. Each stage includes purpose, tools, deliverables, business value and the next handoff.
-- `faq.json` holds the expandable questions and answers. Treat time windows as estimates tied to scope and readiness.
-- `contact.json` controls public contact details and the link to the already-public archived CV.
+## Other content
 
-Before publishing a project, check that client names, screenshots, datasets and business metrics are cleared for public use. Keep source evidence for claims in the content review materials.
+- Edit the questions and plain-language answers in faq.json. Review estimates and commercial language when changing scope or pricing.
+- Edit the technical sequence in the lifecycle array in expertise.json. Include purpose, tools, deliverables, business value and the next handoff. Link any relevant discipline ids.
+- Update dates and roles in career.json, credential titles and issuers in certifications.json and contact details in contact.json.

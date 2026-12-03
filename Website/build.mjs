@@ -14,8 +14,15 @@ if (!/^\/(?:[a-zA-Z0-9][a-zA-Z0-9._-]*\/)*$/.test(base)) {
   throw new Error('PORTFOLIO_BASE must be an absolute URL path with a trailing slash.');
 }
 const load = async (key) => JSON.parse(await readFile(path.join(repository, 'Portfolio_Content', key + '.json'), 'utf8'));
-const keys = ['contact', 'career', 'expertise', 'faq', 'projects', 'certifications'];
+const keys = ['contact', 'career', 'expertise', 'faq', 'projects', 'certifications', 'clientExperience', 'testimonials'];
 const data = Object.fromEntries(await Promise.all(keys.map(async (key) => [key, await load(key)])));
+// Web3Forms designates this value as a public inbox-routing token. Reuse the legacy form's token.
+const legacy = await readFile(path.join(repository, 'index.html'), 'utf8');
+const configuredKey = process.env.PORTFOLIO_FORM_KEY ?? legacy.match(/name="access_key"\s+value="([^"]+)"/)?.[1] ?? '';
+data.formKey = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(configuredKey) ? configuredKey : '';
+if (process.env.PORTFOLIO_REQUIRE_FORM === '1' && !data.formKey) {
+  throw new Error('Configure a verified Web3Forms access key before deploying.');
+}
 const pages = createPages(base, data);
 const validFilters = new Set(data.expertise.disciplines.map(({id}) => id));
 const projectFields = ['title','id','type','summary','problem','solution','sources','method','deliverables','impact','lesson'];
@@ -47,11 +54,11 @@ if (path.dirname(dist) !== path.resolve(website) || path.basename(dist) !== 'dis
 await rm(dist, {recursive:true, force:true});
 await cp(path.join(website, 'public'), dist, {recursive:true});
 await cp(path.join(website, 'src', 'site.js'), path.join(dist, 'site.js'));
-await cp(path.join(website, 'src', 'robot.js'), path.join(dist, 'robot.js'));
+await cp(path.join(website, 'src', 'animation'), path.join(dist, 'animation'), {recursive:true});
 
 const art = new URL('media/social-cover.jpg', canonicalBase).href;
 const themeScript = "(()=>{let theme;try{theme=localStorage.getItem('jayswork-theme')}catch{}if(theme!=='dark'&&theme!=='light')theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=theme})()";
-const brand = data.contact.name;
+const brand = 'JAYSWORK';
 for (const page of pages) {
   const title = page.route ? page.title + ' | ' + brand : page.title;
   const canonical = new URL(page.route, canonicalBase).href;
@@ -64,13 +71,15 @@ for (const page of pages) {
     '<meta property="og:url" content="' + h(canonical) + '">' +
     '<meta property="og:image" content="' + h(art) + '">' +
     '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' +
-    '<meta property="og:image:alt" content="Jeremiah Daniel Serenge’s cyan Analytics Engine robot poster">' +
+    '<meta property="og:image:alt" content="Jayswork’s cyan lightbulb robot beside the main portfolio headline">' +
     '<meta name="twitter:card" content="summary_large_image">';
   const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + h(title) + '</title><meta name="description" content="' + h(page.description) + '">' + meta +
     '<script>' + themeScript + '</script><link rel="icon" href="' + base + 'favicon.svg" type="image/svg+xml">' +
-    '<link rel="preload" href="' + base + 'fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>' +
-    '<link rel="stylesheet" href="' + base + 'site.css"><script type="module" src="' + base + 'site.js"></script></head><body>\n' +
+    '<link rel="preload" href="' + base + 'fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>' +
+    '<link rel="stylesheet" href="' + base + 'site.css"><link rel="stylesheet" href="' + base + 'consultancy.css">' +
+    (page.hero ? '<link rel="stylesheet" href="' + base + 'hero.css">' : '') +
+    '<script type="module" src="' + base + 'site.js"></script></head><body>\n' +
     page.body + '\n</body></html>\n';
   await write(page.route.endsWith('.html') ? page.route : page.route + 'index.html', html);
 }
@@ -110,7 +119,8 @@ for (const asset of assets) {
   }
   await write(asset, html);
 }
-for (const file of ['media/social-cover.jpg','media/analytics-engine-640.webp','media/analytics-engine-1024.webp']) {
+for (const file of ['media/social-cover.jpg','media/hero/robot.webp','media/hero/robot-hd.webp',
+  'media/portraits/jeremiah-480.webp','media/portraits/jeremiah-800.webp']) {
   await stat(path.join(dist, file));
 }
 

@@ -1,50 +1,50 @@
 [
   {
-    "question": "How long does a typical Power BI project take?",
-    "answer": "A focused dashboard can take about 2–4 weeks once the data and measures are agreed. A multi-source model with governance, validation and training can take 6–12 weeks or more. Scope, data readiness and stakeholder availability determine the estimate."
+    "question": "What types of businesses do you work with?",
+    "answer": "I work with teams that need more reliable visibility across sales, finance, inventory or operations. That includes teams consolidating several systems, replacing manual reporting or moving an analytics idea into production."
   },
   {
-    "question": "How long does a complete data engineering project take?",
-    "answer": "An initial production pipeline can take about 4–8 weeks with accessible source systems. A multi-source platform with security reviews, migration and operational handover may take several months. Discovery establishes a realistic delivery plan."
+    "question": "Can you connect multiple ERP and CRM systems?",
+    "answer": "Yes. I assess the available APIs, database access and exports, agree how to reconcile shared records and validate how the data will be refreshed."
   },
   {
-    "question": "Can you work with existing ERP and CRM systems?",
-    "answer": "Yes. Discovery confirms available APIs, database access or exports, along with licensing and access restrictions. The integration plan should account for how records change and who owns the source."
+    "question": "Can you work with our existing infrastructure?",
+    "answer": "Yes. Discovery starts with your systems, access rules, skills and operating budget. We identify which parts can be reused and where changes would deliver value."
   },
   {
-    "question": "Can you automate existing reporting processes?",
-    "answer": "Yes. I map the current steps, agree on business rules and replace manual refreshes, distribution or approvals with scheduled workflows and exception alerts where appropriate."
+    "question": "Do we need Microsoft Fabric or Power BI?",
+    "answer": "That depends on what you need to integrate, who operates it and which licenses you already hold. I can recommend Microsoft, open-source or mixed environments according to those constraints."
   },
   {
-    "question": "Do you build machine learning models and deploy them?",
-    "answer": "Yes. I can build and evaluate models and prepare them for batch scoring, a service endpoint or an interactive application. The deployment plan covers monitoring, ownership and retraining criteria."
+    "question": "Can you build a completely open-source solution?",
+    "answer": "Yes, where it meets your needs. Options include Python, PostgreSQL, Apache Spark, Metabase and Docker. We compare licensing, hosting, support and maintenance before deciding."
   },
   {
-    "question": "Can you integrate AI into existing business processes?",
-    "answer": "Yes. The starting point is a specific workflow and an approved data source. A pilot can test retrieval quality, permissions, human review and escalation before wider rollout."
+    "question": "How long does a typical project take?",
+    "answer": "Discovery establishes an estimate. A focused report with ready data can move faster than a multi-system platform that needs security review, cleanup, testing and handover. The plan accounts for integration complexity, infrastructure, scope and stakeholder availability."
   },
   {
-    "question": "What information is required before starting a project?",
-    "answer": "Share the decision or process you want to improve, the intended users, available data sources, timing and success criteria. A sample schema or redacted report helps during discovery."
+    "question": "How much does a project cost?",
+    "answer": "I propose a quotation after reviewing the data, integrations, scope and infrastructure. The proposal identifies deliverables, assumptions, milestones, licensing and any agreed support."
   },
   {
-    "question": "How are project costs determined?",
-    "answer": "The estimate depends on scope, integration complexity, data readiness, delivery milestones and support needs. Discovery is used to agree on deliverables and commercial terms."
+    "question": "Can you automate our existing reporting?",
+    "answer": "Yes. I map the manual steps, agree the business rules and automate suitable refreshes, distribution, approvals or alerts with traceable exceptions."
   },
   {
-    "question": "Do you provide documentation and training?",
-    "answer": "Documentation and training can be included in the scope. Typical handover materials include data definitions, architecture notes, runbooks and walkthroughs for users or administrators."
+    "question": "Can you deploy and maintain machine learning models?",
+    "answer": "I can scope versioned deployment, reproducible evaluation, uptime and drift monitoring, and retraining or rollback criteria. Ongoing support is agreed during discovery."
   },
   {
-    "question": "Do you provide post-implementation support?",
-    "answer": "Support can be scoped separately. Availability, response expectations and covered changes are agreed before handover."
+    "question": "How do you handle data security and confidentiality?",
+    "answer": "We agree what information is needed, who may access it and how it will be handled. I work with approved environments and least-privilege access. Share a description or redacted sample during discovery."
   },
   {
-    "question": "Can you work remotely?",
-    "answer": "Yes. Remote collaboration can use scheduled workshops, asynchronous reviews and secure access arrangements agreed with your team."
+    "question": "Will our team receive documentation and training?",
+    "answer": "Handover can include data definitions, architecture notes, runbooks and walkthroughs tailored to the teams that use and maintain the system."
   },
   {
-    "question": "Can you improve an existing analytics solution rather than rebuild it?",
-    "answer": "Yes. I can assess data models, refresh reliability, adoption and performance, then prioritize changes that preserve what already works."
+    "question": "What happens after project delivery?",
+    "answer": "We review adoption, confirm ownership and close out the agreed deliverables. Monitoring, ongoing support and future improvements can be scoped separately."
   }
 ]
