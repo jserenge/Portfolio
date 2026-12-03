@@ -178,54 +178,87 @@
       ]
     },
     {
-      "id": "forecast",
-      "name": "Forecast",
+      "id": "predict",
+      "name": "Predict",
       "color": "#8064C6",
       "darkColor": "#BDA7F8",
-      "question": "What is likely to happen next?",
-      "problem": "Planning teams need to anticipate demand, risk or customer behaviour with measurable uncertainty.",
-      "approach": "Build and compare baselines, test models on representative data and establish how performance will be tracked.",
-      "deliverables": "Forecasts, risk scores, recommendations, model evaluations and deployment criteria.",
-      "tools": "Python, R, scikit-learn, SARIMAX, Azure Databricks",
-      "value": "Support planning and prioritization with quantified expectations.",
+      "question": "What is likely to happen next, and what patterns have we missed?",
+      "problem": "Teams need to anticipate demand and risk, understand customer groups and recommend relevant actions.",
+      "approach": "Set a baseline, build features suited to the decision and evaluate models with representative data. Plan how results and uncertainty will be used.",
+      "deliverables": "Forecasts, classifications, segment profiles, risk and propensity scores, recommendations and model evaluation.",
+      "tools": "Python, R, scikit-learn, Apache Spark, PySpark, SARIMAX, NLP and MLflow",
+      "value": "Supports planning, targeting and personalisation with evidence from predictive models and hidden patterns.",
       "services": [
         {
-          "name": "Predictive Analytics",
-          "description": "Translate historical patterns into useful estimates of future outcomes."
-        },
-        {
           "name": "Machine Learning",
-          "description": "Train and compare models for classification, regression and recommendation."
+          "description": "Train and compare models for classification, regression, clustering and recommendation."
         },
         {
-          "name": "Demand Forecasting",
-          "description": "Estimate future demand and seasonal patterns to inform replenishment.",
+          "name": "Predictive Analytics",
+          "description": "Use historical data to estimate future outcomes and support planning."
+        },
+        {
+          "name": "Customer Segmentation",
+          "description": "Find groups with similar behaviours and profile them for targeting."
+        },
+        {
+          "name": "Sales Forecasting",
+          "description": "Estimate future sales and demand using historical patterns, seasonality and validation.",
           "aliases": [
+            "Demand Forecasting",
             "Forecasting"
           ]
         },
         {
-          "name": "Time Series Analysis",
-          "description": "Analyse trends and temporal patterns and validate on chronological holdouts."
+          "name": "Time-Series Modelling",
+          "description": "Model trends and seasonality and evaluate on chronological holdouts.",
+          "aliases": [
+            "Time Series Analysis"
+          ]
         },
         {
-          "name": "Recommender Systems",
-          "description": "Rank options using signals that represent business and user needs.",
+          "name": "Recommendation Engines",
+          "description": "Rank courses, products or next actions with relevant user and item signals.",
           "aliases": [
+            "Recommender Systems",
             "Recommenders"
           ]
+        },
+        {
+          "name": "Churn Prediction",
+          "description": "Estimate which customers may leave and help teams prioritise retention."
+        },
+        {
+          "name": "Natural Language Processing",
+          "description": "Extract themes, intent and other signals from text."
+        },
+        {
+          "name": "Sentiment Analysis",
+          "description": "Compare customer feedback and concerns across audiences."
+        },
+        {
+          "name": "Customer Propensity Modelling",
+          "description": "Estimate likelihood of conversion or another decision-relevant action."
         },
         {
           "name": "Anomaly Detection",
           "description": "Flag unusual behaviour for investigation."
         },
         {
-          "name": "Scenario Simulation",
-          "description": "Estimate how results can change under different assumptions."
+          "name": "Statistical Modelling",
+          "description": "Estimate associations, uncertainty and variation with statistical methods."
+        },
+        {
+          "name": "Collaborative Filtering",
+          "description": "Learn recommendation patterns from user–item interactions."
         },
         {
           "name": "Model Evaluation",
-          "description": "Compare models against baselines and examine where they fail."
+          "description": "Compare candidates against baselines and check failure cases, leakage and segment performance."
+        },
+        {
+          "name": "Scenario Simulation",
+          "description": "Estimate how results can change under different assumptions."
         }
       ]
     },
@@ -237,8 +270,8 @@
       "question": "How do we turn intelligence into action?",
       "problem": "Manual handoffs, reports and undeployed models slow decisions down.",
       "approach": "Build secure workflows and monitored production services with clear ownership and recovery paths.",
-      "deliverables": "Workflow applications, alerts, assistants, model endpoints, monitoring and handover material.",
-      "tools": "Power Apps, Power Automate, FastAPI, Docker and Azure services",
+      "deliverables": "Workflow applications, alerts, assistants, batch inference, serving endpoints, monitoring and handover material.",
+      "tools": "Microsoft Fabric, MLflow, Power Apps, Power Automate, FastAPI, Docker and Azure services",
       "value": "Reduce manual work and put insights and predictions where teams act on them.",
       "services": [
         {
@@ -273,6 +306,46 @@
         {
           "name": "Training & Handover",
           "description": "Give owners the documentation and practice they need to operate the solution."
+        },
+        {
+          "name": "MLOps",
+          "description": "Define the controls and ownership needed to operate models in production."
+        },
+        {
+          "name": "Model Deployment",
+          "description": "Release an approved and versioned model into batch scoring or online serving."
+        },
+        {
+          "name": "Production Inference",
+          "description": "Generate scheduled or on-demand predictions for downstream use."
+        },
+        {
+          "name": "Model Monitoring",
+          "description": "Track accuracy where labels arrive, along with drift, freshness and service health."
+        },
+        {
+          "name": "Model Retraining",
+          "description": "Evaluate candidates against the incumbent and promote an approved new version."
+        },
+        {
+          "name": "MLflow",
+          "description": "Track experiments and preserve lineage between model versions and runs."
+        },
+        {
+          "name": "Scheduled Data Pipelines",
+          "description": "Run repeatable ingestion, validation, transformation or scoring on a schedule."
+        },
+        {
+          "name": "Intelligent Alerts",
+          "description": "Route flagged cases and explain why follow-up is needed."
+        },
+        {
+          "name": "Business Process Automation",
+          "description": "Connect operational decisions to approvals, updates and follow-up actions."
+        },
+        {
+          "name": "AI-Powered Applications",
+          "description": "Embed model or assistant outputs in the application that supports the decision."
         }
       ]
     }
@@ -316,7 +389,7 @@
       ]
     },
     {
-      "name": "Storage and Governance",
+      "name": "Storage",
       "title": "Make trusted data available to the right people.",
       "purpose": "Set up storage layers, shared models, access controls and ownership.",
       "tools": "Microsoft Fabric, Delta Lake, PostgreSQL and SQL",
@@ -329,7 +402,7 @@
       ]
     },
     {
-      "name": "Business Intelligence and Analytics",
+      "name": "Analytics",
       "title": "Explain what happened and why.",
       "purpose": "Build shared measures and reporting views that help teams investigate performance.",
       "tools": "Power BI, DAX, Metabase, SQL, Python and R",
@@ -341,52 +414,53 @@
       ]
     },
     {
-      "name": "Machine Learning and AI",
+      "name": "Machine Learning",
       "title": "Estimate what might happen and evaluate the result.",
-      "purpose": "Train models or test assistants, then compare them against baselines and representative data.",
-      "tools": "Python, scikit-learn, SARIMAX and retrieval-augmented generation",
+      "purpose": "Use Spark or PySpark to build features at scale, train candidates and evaluate them against baselines and representative data.",
+      "tools": "Apache Spark, PySpark, Python, scikit-learn, SARIMAX, MLflow and retrieval-augmented generation",
       "deliverables": "Forecasts, scores, assistant evaluations and acceptance criteria.",
       "value": "Helps teams prioritize action and understand uncertainty.",
       "next": "Deployment takes an evaluated model or assistant and its acceptance criteria into production.",
       "disciplines": [
-        "forecast"
+        "predict"
       ]
     },
     {
-      "name": "Deployment and MLOps",
-      "title": "Make analytical models reproducible and operable.",
-      "purpose": "Version data, code and models, record evaluation results, deploy for batch or online use, then monitor and roll back where needed.",
-      "tools": "FastAPI, Docker, Azure services and model registries",
-      "deliverables": "Versioned artifacts, batch jobs or endpoints, release criteria and runbooks.",
-      "value": "Makes releases traceable and easier to maintain.",
-      "next": "Activation delivers managed predictions and outputs into the workflow.",
+      "name": "Deployment",
+      "title": "Release reliable scoring workflows.",
+      "purpose": "Use a scheduled pipeline for batch scores, or an endpoint when a decision needs a response immediately. Write production predictions and version information to governed tables.",
+      "tools": "Fabric Data Factory, Fabric batch scoring, FastAPI and Docker",
+      "deliverables": "Batch jobs, serving endpoints where needed, release criteria and rollback procedures.",
+      "value": "Makes predictions available at the cadence and reliability the business needs.",
+      "next": "MLOps and monitoring track production runs, model versions and performance.",
       "disciplines": [
-        "forecast",
+        "predict",
         "automate"
       ]
     },
     {
-      "name": "Activation and Automation",
-      "title": "Put insights where the team takes action.",
-      "purpose": "Use approvals, alerts, applications and review steps to connect analytics to the business process.",
-      "tools": "Power Automate, Power Apps, APIs and notifications",
-      "deliverables": "Workflow applications, KPI alerts and feedback capture.",
-      "value": "Reduces delays between an insight and a decision.",
-      "next": "Monitoring uses operational events and outcomes to evaluate the workflow.",
+      "name": "MLOps & Monitoring",
+      "title": "Keep models reliable after release.",
+      "purpose": "Record lineage and model versions, monitor job health, performance and drift, and send observed outcomes back to evaluation and retraining.",
+      "tools": "MLflow, model registries, Lakehouse tables, Grafana and Azure Monitor",
+      "deliverables": "Run histories, drift reviews, alerts, approved retraining criteria and model versions.",
+      "value": "Makes degraded models easier to detect and safer to improve or roll back.",
+      "next": "Activation uses current, monitored outputs. Observed outcomes feed model evaluation and retraining.",
       "disciplines": [
+        "predict",
         "automate"
       ]
     },
     {
-      "name": "Monitoring and Continuous Improvement",
-      "title": "Keep the system useful after launch.",
-      "purpose": "Track pipeline quality, model drift, usage and business outcomes, then plan improvements with the owners.",
-      "tools": "Grafana, Azure Monitor, quality checks and model monitoring",
-      "deliverables": "Service dashboards, incident procedures, drift reports and an improvement backlog.",
-      "value": "Detects degradation before users lose confidence in the system.",
-      "next": "New questions and operational feedback refresh the data-source and discovery plan.",
+      "name": "Activation",
+      "title": "Put intelligence into the business workflow.",
+      "purpose": "Expose decisions and predictions through reporting, applications, approvals and alerts. Capture the result of each action where feasible.",
+      "tools": "Power BI, Power Automate, Power Apps and APIs",
+      "deliverables": "Workflow applications, KPI alerts, governed reporting and a feedback dataset.",
+      "value": "Shortens the time between an insight and a decision.",
+      "next": "New records and observed outcomes return to ingestion, monitoring and model evaluation.",
       "disciplines": [
-        "discover",
+        "analyse",
         "automate"
       ]
     }

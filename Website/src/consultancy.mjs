@@ -14,9 +14,9 @@ export function renderHero({link, label, action, inline}, expertise) {
   return '<section id="home" class="hero"><div class="shell hero-layout"><div class="hero-copy">' +
     label('Data · Intelligence · Action') +
     '<h1><span>Your data.</span><span>One unified system.</span><em>Better decisions.</em></h1>' +
-    '<p>I help businesses connect fragmented data sources, automate reporting and build intelligent analytics solutions — from data engineering and business intelligence to machine learning and AI.</p>' +
-    '<p class="hero-context">Whether your business relies on spreadsheets, ERP systems, CRM platforms, databases or APIs, I build solutions that bring your information together and turn it into actionable intelligence.</p>' +
-    '<p class="hero-context-short">I connect the systems you already use, from spreadsheets and ERP to databases and APIs.</p>' +
+    '<p>I help businesses turn fragmented data into unified, intelligent systems that support better decisions and automate business operations.</p>' +
+    '<p class="hero-context">From data engineering and business intelligence to machine learning and AI, I build with open-source, enterprise or mixed technology stacks that fit your business.</p>' +
+    '<p class="hero-context-short">I build with open-source or enterprise tools that fit your business.</p>' +
     '<div class="actions">' + action('Let’s build something', link('lets-talk/'), true) + inline('Explore my work', link('work/')) + '</div></div>' +
     '<div class="orbit-visual" data-orbit><div class="orbit-stage" id="stage" aria-label="Services orbiting the robot">' +
     '<svg class="orbit-contours" viewBox="0 0 640 560" fill="none" aria-hidden="true" preserveAspectRatio="none">' +
@@ -36,6 +36,7 @@ export function renderExpertise({label, sectionTitle}, expertise) {
   const facts = [['Approach','approach'],['Typical deliverables','deliverables'],['Tools','tools'],['Business value','value']];
   return '<section id="expertise" class="section soft"><div class="shell">' + sectionTitle('Expertise', 'What I build.') +
     '<div class="disciplines">' + expertise.disciplines.map((item) =>
+      (item.id === 'predict' ? '<span id="forecast" class="legacy-anchor" aria-hidden="true"></span>' : '') +
       '<article class="discipline" id="' + h(item.id) + '" style="--category:' + h(item.color) + ';--category-dark:' + h(item.darkColor) + '">' +
       '<div><span class="discipline-mark" aria-hidden="true"></span><h3>' + h(item.name) + '</h3><p>' + h(item.question) + '</p></div>' +
       '<div><p>' + h(item.problem) + '</p><dl class="discipline-facts">' + facts.map(([title,key]) =>
@@ -64,13 +65,13 @@ export function renderTestimonials({sectionTitle, link}, entries) {
 
 export function renderArchitecture({sectionTitle, link, inline}) {
   const options = [
-    ['Enterprise', 'Microsoft Fabric, Power BI, Dynamics 365 Business Central, Power Apps, Power Automate and Azure services.'],
-    ['Open source', 'Python, R, Apache Spark, PostgreSQL, FastAPI, Docker, scikit-learn, Metabase, StyleBI, Grafana, and open-source orchestration and monitoring tools.'],
+    ['Enterprise ecosystem', 'Microsoft Fabric, OneLake, Fabric Lakehouse, Apache Spark, PySpark, MLflow, Fabric Data Factory, Power BI, Power Apps, Power Automate, Business Central integration and Azure services.'],
+    ['Open-source ecosystem', 'Python, R, SQL, Apache Spark, scikit-learn, MLflow, FastAPI, Docker, PostgreSQL and open-source analytical technologies such as Metabase, StyleBI and Grafana.'],
     ['Additional visualization', 'Flourish for interactive storytelling and publication.']
   ];
   return '<section id="portfolio" class="section soft"><div class="shell split"><div>' +
     sectionTitle('Technology options', 'The right architecture. Not just the familiar one.') +
-    '<p>I weigh your existing infrastructure, licensing and budget, data volume, security, and the scale you need. The final choice should also suit the skills of the team that will run it.</p>' +
+    '<p>I select the architecture around your existing infrastructure, budget, governance requirements and business objectives. Delivery can combine enterprise and open-source tools where that fits your team and workloads.</p>' +
     inline('Explore selected work', link('work/')) + '</div><dl class="architecture-options">' +
     options.map(([name, tools]) => '<div><dt>' + h(name) + '</dt><dd>' + h(tools) + '</dd></div>').join('') + '</dl></div></section>';
 }

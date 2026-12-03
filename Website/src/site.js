@@ -44,9 +44,6 @@ markNavigation();
 addEventListener('hashchange', markNavigation);
 
 const theme = document.querySelector('.theme-toggle');
-const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-let chosenTheme;
-try { chosenTheme = localStorage.getItem('jayswork-theme'); } catch {}
 function setTheme(name) {
   document.documentElement.dataset.theme = name;
   const next = name === 'dark' ? 'light' : 'dark';
@@ -56,12 +53,9 @@ function setTheme(name) {
 setTheme(document.documentElement.dataset.theme || 'light');
 theme.hidden = false;
 theme.addEventListener('click', () => {
-  chosenTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  const chosenTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   setTheme(chosenTheme);
   try { localStorage.setItem('jayswork-theme', chosenTheme); } catch {}
-});
-systemTheme.addEventListener('change', (event) => {
-  if (!chosenTheme) setTheme(event.matches ? 'dark' : 'light');
 });
 
 const filters = [...document.querySelectorAll('[data-filter]')];
@@ -87,7 +81,7 @@ function setFilter(key, writeUrl = false) {
 }
 function restoreFilter() {
   const requested = new URLSearchParams(location.search).get('discipline');
-  const aliases = {engineering:'engineer',bi:'analyse',science:'forecast',ai:'automate',automation:'automate',consulting:'discover'};
+  const aliases = {engineering:'engineer',bi:'analyse',science:'predict',forecast:'predict',ai:'automate',automation:'automate',consulting:'discover'};
   setFilter(aliases[requested] ?? requested);
 }
 if (filters.length) {
@@ -96,27 +90,42 @@ if (filters.length) {
   for (const filter of filters) filter.addEventListener('click', () => setFilter(filter.dataset.filter, true));
 }
 
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-function activateTab(index, focus = false) {
-  tabs.forEach((tab, position) => {
-    const selected = index === position;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+for (const tabset of document.querySelectorAll('[data-tabset]')) {
+  const tabs = [...tabset.querySelectorAll('[role="tab"]')];
+  function activateTab(index, focus = false) {
+    tabs.forEach((tab, position) => {
+      const selected = index === position;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+    });
+    if (focus) tabs[index].focus();
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateTab(index));
+    tab.addEventListener('keydown', (event) => {
+      const direction = {ArrowRight:1, ArrowLeft:-1, ArrowDown:1, ArrowUp:-1}[event.key];
+      if (!direction && event.key !== 'Home' && event.key !== 'End') return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 :
+        (index + direction + tabs.length) % tabs.length;
+      activateTab(next, true);
+    });
   });
-  if (focus) tabs[index].focus();
 }
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => activateTab(index));
-  tab.addEventListener('keydown', (event) => {
-    const direction = {ArrowRight:1, ArrowLeft:-1, ArrowDown:1, ArrowUp:-1}[event.key];
-    if (!direction && event.key !== 'Home' && event.key !== 'End') return;
-    event.preventDefault();
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 :
-      (index + direction + tabs.length) % tabs.length;
-    activateTab(next, true);
+
+for (const chart of document.querySelectorAll('[data-chart]')) {
+  const toggles = [...chart.querySelectorAll('[data-chart-toggle]')];
+  chart.addEventListener('click', (event) => {
+    const selected = event.target.closest('[data-chart-toggle]');
+    if (!selected) return;
+    for (const toggle of toggles) {
+      const active = toggle === selected;
+      toggle.setAttribute('aria-pressed', String(active));
+      document.getElementById(toggle.getAttribute('aria-controls')).hidden = !active;
+    }
   });
-});
+}
 
 const previousContact = document.querySelector('[data-legacy-contact]');
 if (previousContact) location.replace(location.hash === '#faq' ? previousContact.dataset.faqUrl : previousContact.dataset.talkUrl);
