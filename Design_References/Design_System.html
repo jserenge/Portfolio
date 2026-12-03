@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — Jeremiah Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blueprint-white': '#F5F8FA',
+        'soft-technical-grey': '#E6EDF1',
+        'carbon-black': '#17212B',
+        'electric-cyan': '#00BCE4',
+        'signal-orange': '#FF5722',
+        'muted-slate': '#64748B',
+        'slate-ink': '#475569',
+        'cyan-ink': '#00677E',
+        'blueprint-grid': '#D5E3EC',
+        'light-primary': '#17212B',
+        'light-on-primary': '#F5F8FA',
+        'light-surface': '#F5F8FA',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#E6EDF1',
+        'light-on-surface-container': '#17212B',
+        'light-accent': '#00BCE4',
+        'light-on-accent': '#17212B',
+        'light-highlight': '#FF5722',
+        'light-on-highlight': '#17212B',
+        'light-outline': '#D5E3EC',
+        'light-muted': '#64748B',
+        'dark-primary': '#00BCE4',
+        'dark-on-primary': '#17212B',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F5F8FA',
+        'dark-surface-container': '#212E3B',
+        'dark-on-surface-container': '#F5F8FA',
+        'dark-accent': '#00BCE4',
+        'dark-on-accent': '#17212B',
+        'dark-highlight': '#FF5722',
+        'dark-on-highlight': '#17212B',
+        'dark-outline': '#2C3B4A',
+        'dark-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'blueprint-draw': '900ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'blueprint-draw': '100ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'blueprint-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-blueprint-white text-carbon-black font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Shell -->
+    <header class="sticky top-0 z-40 bg-blueprint-white border-b border-blueprint-grid">
+      <div class="max-w-7xl mx-auto px-md lg:px-2xl h-20 flex items-center justify-between gap-lg">
+        <a href="../home-desktop/Home_Desktop.html" class="flex items-center gap-sm shrink-0">
+          <span class="w-2.5 h-2.5 bg-electric-cyan inline-block" aria-hidden="true"></span>
+          <span class="font-label text-label-lg text-carbon-black tracking-wider uppercase">JEREMIAH</span>
+          <span class="font-label text-label-md text-slate-ink hidden xl:inline">/ DESIGN SYSTEM</span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-lg">
+          <a href="../home-desktop/Home_Desktop.html" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Home</a>
+          <a href="../selected-work/Selected_Work.html" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Selected Work</a>
+          <a href="../career-journey/Career_Journey.html" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Career Journey</a>
+          <a href="../faq-contact/FAQ_Contact.html" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">FAQ &amp; Contact</a>
+          <a href="Design_System.html" class="font-label text-label-md text-cyan-ink border-b-2 border-electric-cyan pb-1 uppercase whitespace-nowrap">Design System</a>
+        </nav>
+        <a href="../faq-contact/FAQ_Contact.html#contact" class="shrink-0 whitespace-nowrap inline-flex items-center gap-sm px-md py-sm border border-carbon-black text-carbon-black rounded-sm hover:bg-electric-cyan hover:border-electric-cyan transition-colors">
+          <span class="w-1.5 h-1.5 bg-signal-orange inline-block" aria-hidden="true"></span>
+          <span class="font-label text-label-md uppercase">Let&#39;s Talk</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto w-full px-md lg:px-2xl py-2xl lg:py-3xl flex flex-col gap-3xl">
+
+      <!-- Overview -->
+      <section class="border-b border-blueprint-grid pb-2xl flex flex-col gap-md">
+        <span class="font-label text-label-md text-slate-ink uppercase">SPECIFICATION // V1.0</span>
+        <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-carbon-black">Blueprint Editorial Design System</h1>
+        <p class="font-body text-body-lg text-slate-ink max-w-3xl">
+          Visual tokens, typographic hierarchy, spacing rhythm, navigation shell, locked image treatment, and restrained motion rules governing the portfolio prototype.
+        </p>
+      </section>
+
+      <!-- 01. Colours -->
+      <section class="flex flex-col gap-lg">
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black border-b border-blueprint-grid pb-sm">01. Colour System</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+          <div class="border border-blueprint-grid bg-blueprint-white p-md flex flex-col gap-sm">
+            <div class="h-16 bg-blueprint-white border border-blueprint-grid"></div>
+            <span class="font-title text-title-md">Blueprint White</span>
+            <span class="font-label text-label-sm text-slate-ink">#F5F8FA • Primary Background</span>
+          </div>
+          <div class="border border-blueprint-grid bg-blueprint-white p-md flex flex-col gap-sm">
+            <div class="h-16 bg-soft-technical-grey border border-blueprint-grid"></div>
+            <span class="font-title text-title-md">Soft Technical Grey</span>
+            <span class="font-label text-label-sm text-slate-ink">#E6EDF1 • Secondary Panels</span>
+          </div>
+          <div class="border border-blueprint-grid bg-blueprint-white p-md flex flex-col gap-sm">
+            <div class="h-16 bg-carbon-black"></div>
+            <span class="font-title text-title-md">Carbon Black</span>
+            <span class="font-label text-label-sm text-slate-ink">#17212B • Typography &amp; Footer</span>
+          </div>
+          <div class="border border-blueprint-grid bg-blueprint-white p-md flex flex-col gap-sm">
+            <div class="h-16 bg-electric-cyan"></div>
+            <span class="font-title text-title-md">Electric Cyan</span>
+            <span class="font-label text-label-sm text-slate-ink">#00BCE4 • Primary Accent</span>
+          </div>
+          <div class="border border-blueprint-grid bg-blueprint-white p-md flex flex-col gap-sm">
+            <div class="h-16 bg-signal-orange"></div>
+            <span class="font-title text-title-md">Signal Orange</span>
+            <span class="font-label text-label-sm text-slate-ink">#FF5722 • Sparingly Highlight</span>
+          </div>
+          <div class="border border-blueprint-grid bg-blueprint-white p-md flex flex-col gap-sm">
+            <div class="h-16 bg-muted-slate"></div>
+            <span class="font-title text-title-md">Muted Slate</span>
+            <span class="font-label text-label-sm text-slate-ink">#64748B • Supporting Metadata</span>
+          </div>
+          <div class="border border-blueprint-grid bg-blueprint-white p-md flex flex-col gap-sm">
+            <div class="h-16 bg-blueprint-grid"></div>
+            <span class="font-title text-title-md">Blueprint Grid</span>
+            <span class="font-label text-label-sm text-slate-ink">#D5E3EC • 1px Rules &amp; Grids</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Typography -->
+      <section class="flex flex-col gap-lg">
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black border-b border-blueprint-grid pb-sm">02. Typography</h2>
+        <div class="divide-y divide-blueprint-grid border border-blueprint-grid bg-soft-technical-grey px-lg">
+          <div class="py-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-md">
+            <span class="lg:col-span-3 font-label text-label-md text-slate-ink">Instrument Serif / Display</span>
+            <span class="lg:col-span-7 font-display text-display-lg-mobile lg:text-display-lg text-carbon-black">Making sense of data.</span>
+            <span class="lg:col-span-2 font-label text-label-sm text-slate-ink lg:text-right">64px / 48px</span>
+          </div>
+          <div class="py-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-md">
+            <span class="lg:col-span-3 font-label text-label-md text-slate-ink">Inter / Body &amp; UI</span>
+            <span class="lg:col-span-7 font-body text-body-lg text-carbon-black">End-to-end analytics solutions from ingestion to automation.</span>
+            <span class="lg:col-span-2 font-label text-label-sm text-slate-ink lg:text-right">18px / 16px</span>
+          </div>
+          <div class="py-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-md">
+            <span class="lg:col-span-3 font-label text-label-md text-slate-ink">IBM Plex Mono / Labels</span>
+            <span class="lg:col-span-7 font-label text-label-lg text-cyan-ink">01 INGEST → 02 ENGINEER → 06 ACTIVATE</span>
+            <span class="lg:col-span-2 font-label text-label-sm text-slate-ink lg:text-right">14px / 12px</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Spacing, Buttons & Interactive States -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-2xl">
+        <div class="flex flex-col gap-md border border-blueprint-grid p-xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">03. Spacing &amp; Grid</h2>
+          <p class="font-body text-body-md text-slate-ink">8px base scale (4px, 8px, 16px, 24px, 32px, 48px, 64px, 96px). Desktop 12-column Swiss grid bounded to 1280px inside 1440px viewport; mobile single-column 390px.</p>
+        </div>
+        <div class="flex flex-col gap-md border border-blueprint-grid p-xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">04. Buttons &amp; States</h2>
+          <div class="flex flex-wrap gap-md">
+            <button type="button" class="px-lg py-md bg-carbon-black text-blueprint-white rounded-sm font-label text-label-lg hover:bg-electric-cyan hover:text-carbon-black transition-colors whitespace-nowrap">Primary Action</button>
+            <button type="button" class="px-lg py-md border border-carbon-black text-carbon-black rounded-sm font-label text-label-lg hover:border-electric-cyan hover:text-cyan-ink transition-colors whitespace-nowrap">Secondary Action</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. Image Treatment & 06. Animation Behaviour -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-2xl">
+        <div class="flex flex-col gap-md border border-blueprint-grid bg-soft-technical-grey p-xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">05. Locked Image Treatment</h2>
+          <p class="font-body text-body-md text-slate-ink">
+            The hero robot illustration (from-data-to-decisions-robot-poster-774d58.png) is a locked editorial composition. Render at its natural aspect ratio (object-contain), never crop the orange light bulb or integrated labels, and never apply CSS filters that alter its palette.
+          </p>
+        </div>
+        <div class="flex flex-col gap-md border border-blueprint-grid bg-soft-technical-grey p-xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">06. Animation Behaviour</h2>
+          <p class="font-body text-body-md text-slate-ink">
+            All animations (blueprint line drawing, cyan path particles, subtle orange bulb pulse) exist on separate SVG/CSS layers behind or around the artwork. Interactive transitions run at 150ms and honour @media (prefers-reduced-motion: reduce).
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-carbon-black text-blueprint-white border-t border-blueprint-grid">
+      <div class="max-w-7xl mx-auto px-md lg:px-2xl py-2xl flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-electric-cyan uppercase">JEREMIAH</span>
+          <p class="font-headline text-headline-lg-mobile lg:text-headline-lg text-blueprint-white">From raw data to real-world decisions.</p>
+        </div>
+        <span class="font-label text-label-sm text-dark-muted">© 2026 Jeremiah. Portfolio Design Prototype.</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

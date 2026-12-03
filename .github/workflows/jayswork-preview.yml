@@ -1,0 +1,29 @@
+name: Jayswork portfolio preview
+
+on:
+  push:
+    branches:
+      - codex/jayswork-blueprint-redesign
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Build the static portfolio
+        run: node Website/build.mjs
+      - name: Upload the preview build
+        uses: actions/upload-artifact@v4
+        with:
+          name: jayswork-portfolio-site
+          path: Website/dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

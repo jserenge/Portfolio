@@ -1,0 +1,117 @@
+
+import {escapeHtml as h} from './markup.mjs';
+
+export function renderHero({link, label, action, inline}, expertise) {
+  const model = JSON.stringify(expertise.orbit).replaceAll('<', '\\u003c');
+  const colors = (item) => ' style="--category:' + h(item.color) + ';--category-dark:' + h(item.darkColor) + '"';
+  const services = expertise.disciplines.map((item) => ({
+    id:item.id, color:item.color, darkColor:item.darkColor, name:item.name, question:item.question,
+    description:item.value, services:item.services
+  }));
+  const legend = services.map((item) => '<a class="orbit-legend-item" href="#' + h(item.id) +
+    '" data-discipline="' + h(item.id) + '"' + colors(item) + '><i aria-hidden="true"></i>' + h(item.name) + '</a>').join('');
+  const path = (name) => link('media/hero/' + name);
+  return '<section id="home" class="hero"><div class="shell hero-layout"><div class="hero-copy">' +
+    label('Data · Intelligence · Action') +
+    '<h1><span>Your data.</span><span>One unified system.</span><em>Better decisions.</em></h1>' +
+    '<p>I help businesses connect fragmented data sources, automate reporting and build intelligent analytics solutions — from data engineering and business intelligence to machine learning and AI.</p>' +
+    '<p class="hero-context">Whether your business relies on spreadsheets, ERP systems, CRM platforms, databases or APIs, I build solutions that bring your information together and turn it into actionable intelligence.</p>' +
+    '<p class="hero-context-short">I connect the systems you already use, from spreadsheets and ERP to databases and APIs.</p>' +
+    '<div class="actions">' + action('Let’s build something', link('lets-talk/'), true) + inline('Explore my work', link('work/')) + '</div></div>' +
+    '<div class="orbit-visual" data-orbit><div class="orbit-stage" id="stage" aria-label="Services orbiting the robot">' +
+    '<svg class="orbit-contours" viewBox="0 0 640 560" fill="none" aria-hidden="true" preserveAspectRatio="none">' +
+    '<path d="M285 -40C145 72 244 191 466 226S714 386 565 567 M317 -43C164 84 273 179 489 213S742 377 601 569 M350 -47C191 80 292 169 509 201S755 356 639 567 M382 -43C228 71 319 155 534 190S781 343 674 564 M418 -43C270 67 342 143 558 181S799 319 712 562"/>' +
+    '<circle cx="517" cy="205" r="3"/><circle cx="470" cy="228" r="2"/></svg>' +
+    '<canvas id="bg" aria-hidden="true"></canvas><img id="robot" src="' + path('robot-hd.webp') + '" srcset="' + path('robot.webp') + ' 520w, ' + path('robot-hd.webp') +
+    ' 840w" sizes="(max-width: 600px) 74vw, 440px" width="1094" height="1438" alt="Cyan mechanical robot with open arms and a glowing orange light bulb" fetchpriority="high"><canvas id="fg" aria-hidden="true"></canvas></div>' +
+    '<div class="orbit-console"><div class="orbit-key"><div class="orbit-legend" role="group" aria-label="Explore the analytics ecosystem">' +
+    '<button type="button" class="orbit-legend-item orbit-all" data-all aria-pressed="true" hidden>All disciplines</button>' + legend +
+    '</div><button type="button" class="orbit-motion" data-orbit-motion aria-label="Pause orbit" title="Pause orbit" hidden><span aria-hidden="true">Ⅱ</span></button></div>' +
+    '<div class="orbit-detail" aria-live="polite" id="orbit-detail"><p data-orbit-title>Five disciplines, one analytics ecosystem.</p><p data-orbit-description hidden></p>' +
+    '<a class="text-link" data-orbit-link href="#expertise">Explore all capabilities <span aria-hidden="true">↗</span></a></div></div>' +
+    '<script type="application/json" data-orbit-model>' + '{"settings":' + model + ',"disciplines":' + JSON.stringify(services).replaceAll('<', '\\u003c') + '}</script></div></div></section>';
+}
+
+export function renderExpertise({label, sectionTitle}, expertise) {
+  const facts = [['Approach','approach'],['Typical deliverables','deliverables'],['Tools','tools'],['Business value','value']];
+  return '<section id="expertise" class="section soft"><div class="shell">' + sectionTitle('Expertise', 'What I build.') +
+    '<div class="disciplines">' + expertise.disciplines.map((item) =>
+      '<article class="discipline" id="' + h(item.id) + '" style="--category:' + h(item.color) + ';--category-dark:' + h(item.darkColor) + '">' +
+      '<div><span class="discipline-mark" aria-hidden="true"></span><h3>' + h(item.name) + '</h3><p>' + h(item.question) + '</p></div>' +
+      '<div><p>' + h(item.problem) + '</p><dl class="discipline-facts">' + facts.map(([title,key]) =>
+      '<div><dt>' + title + '</dt><dd>' + h(item[key]) + '</dd></div>').join('') + '</dl><details class="capabilities"><summary>Explore ' + h(item.name.toLowerCase()) +
+      ' capabilities<span aria-hidden="true"></span></summary><dl>' + item.services.map((service) => '<div><dt>' + h(service.name) +
+      (service.aliases?.length ? '<small>' + h(service.aliases.join(' · ')) + '</small>' : '') + '</dt><dd>' + h(service.description) + '</dd></div>').join('') +
+      '</dl></details></div></article>').join('') + '</div></div></section>';
+}
+
+export function renderClientExperience({sectionTitle}, experience) {
+  return '<section id="clients" class="section clients"><div class="shell split"><div>' + sectionTitle('Client experience', 'Organizations I supported through Dataposit.') +
+    '<p>' + h(experience.summary) + '</p></div><ul class="client-names">' + experience.organizations.map((name) => '<li>' + h(name) + '</li>').join('') +
+    '</ul></div></section>';
+}
+
+export function renderTestimonials({sectionTitle, link}, entries) {
+  const published = entries.filter(entry => entry.approved === true && entry.published === true && entry.quote.trim());
+  if (!published.length) return '';
+  return '<section id="testimonials" class="section soft"><div class="shell">' + sectionTitle('Testimonials', 'Good work. Real relationships.') +
+    '<div class="testimonial-list">' + published.map(({name,role,organization,photo,quote}) =>
+    '<figure class="testimonial"><blockquote>' + h(quote) + '</blockquote><figcaption>' +
+    (photo ? '<img src="' + link(photo) + '" width="56" height="56" loading="lazy" alt="">' : '') +
+    '<div><strong>' + h(name) + '</strong><span>' + h([role,organization].filter(Boolean).join(' · ')) + '</span></div></figcaption></figure>').join('') +
+    '</div></div></section>';
+}
+
+export function renderArchitecture({sectionTitle, link, inline}) {
+  const options = [
+    ['Enterprise', 'Microsoft Fabric, Power BI, Dynamics 365 Business Central, Power Apps, Power Automate and Azure services.'],
+    ['Open source', 'Python, R, Apache Spark, PostgreSQL, FastAPI, Docker, scikit-learn, Metabase, StyleBI, Grafana, and open-source orchestration and monitoring tools.'],
+    ['Additional visualization', 'Flourish for interactive storytelling and publication.']
+  ];
+  return '<section id="portfolio" class="section soft"><div class="shell split"><div>' +
+    sectionTitle('Technology options', 'The right architecture. Not just the familiar one.') +
+    '<p>I weigh your existing infrastructure, licensing and budget, data volume, security, and the scale you need. The final choice should also suit the skills of the team that will run it.</p>' +
+    inline('Explore selected work', link('work/')) + '</div><dl class="architecture-options">' +
+    options.map(([name, tools]) => '<div><dt>' + h(name) + '</dt><dd>' + h(tools) + '</dd></div>').join('') + '</dl></div></section>';
+}
+
+export function renderConsultation({link, label, sectionTitle, inline}, {contact, expertise, formKey}) {
+  const email = 'mailto:' + h(contact.email);
+  const field = (title, html, wide = false) => '<label' + (wide ? ' class="wide"' : '') + '><span>' + title + '</span>' + html + '</label>';
+  const select = (name, options) => '<select name="' + name + '" required><option value="">Select an option</option>' +
+    options.map((option) => '<option>' + h(option) + '</option>').join('') + '</select>';
+  const guidance = formKey ?
+    'Your enquiry goes to Jeremiah via Web3Forms. Share a description of the problem and the systems involved. Leave out confidential records and credentials.' :
+    'The form prepares a draft in your email app. You can also copy the enquiry or email me directly.';
+  const steps = [
+    ['Discovery','We discuss the problem, who it affects and what a good outcome looks like.'],
+    ['Data assessment','I review sources, access, data quality and the systems you already use.'],
+    ['Proposal and quotation','We agree on scope, deliverables, milestones and cost.'],
+    ['Implementation','I build and validate the solution with the people who will use it.'],
+    ['Handover and support','We review the solution and agree on documentation, training and support.']
+  ];
+  return '<section class="consultation" id="contact"><div class="shell consultation-layout"><div class="consultation-profile">' + label('Let’s Talk') +
+    '<h1>You bring the problem. <em>I’ll help build the solution.</em></h1><p>Whether your data is scattered across systems, your reporting takes too long, or you have an idea that needs to move into production, tell me what you are trying to achieve.</p>' +
+    '<figure class="consultation-portrait"><img src="' + link('media/portraits/jeremiah-480.webp') + '" srcset="' + link('media/portraits/jeremiah-480.webp') + ' 480w, ' +
+    link('media/portraits/jeremiah-800.webp') + ' 800w" sizes="(max-width:800px) 78vw, 410px" width="1086" height="1448" alt="Jeremiah Daniel Serenge seated in a tailored suit">' +
+    '<figcaption><strong>' + h(contact.name) + '</strong><span>' + h(contact.location) + '</span></figcaption></figure>' +
+    '<address><a href="' + email + '">' + h(contact.email) + '</a><a href="tel:' + h(contact.phoneHref) + '">' + h(contact.phone) + '</a><div class="actions">' +
+    inline('LinkedIn', h(contact.linkedin)) + inline('GitHub', h(contact.github)) + '</div></address></div>' +
+    '<form class="enquiry-form" data-enquiry data-email="' + h(contact.email) + '" method="post"' +
+    (formKey ? ' action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value="' + h(formKey) + '"><input type="checkbox" name="botcheck" hidden tabindex="-1">' : '>') +
+    '<h2>Project enquiry</h2><p class="form-note" id="enquiry-note">' + guidance + '</p><div class="form-fields">' +
+    field('Name', '<input name="name" autocomplete="name" maxlength="100" required>') +
+    field('Organization (optional)', '<input name="organization" autocomplete="organization" maxlength="120">') +
+    field('Email address', '<input name="email" type="email" autocomplete="email" maxlength="150" required>') +
+    field('Project type', select('type', [...expertise.disciplines.map(({name}) => name), 'Multiple disciplines / still exploring'])) +
+    field('Existing systems or technologies (optional)', '<input name="systems" maxlength="250">', true) +
+    field('Describe the business problem', '<textarea name="message" rows="5" maxlength="1500" required></textarea>', true) +
+    field('Budget range (optional)', '<input name="budget" maxlength="120" placeholder="Include a currency if known">') +
+    field('Expected timeline', select('timeline', ['Within a month','1–3 months','3–6 months','Flexible / exploring'])) + '</div>' +
+    '<div class="actions"><button class="button primary" aria-describedby="enquiry-note" type="submit"' + (formKey ? '' : ' disabled') + '>Let’s figure it out <span aria-hidden="true">↗</span></button>' +
+    '<a class="text-link" href="' + email + '">Email directly</a></div><div class="form-result" hidden data-result><p role="status" data-form-status></p>' +
+    '<div class="actions" data-email-alternatives hidden><a class="text-link" data-draft>Open email draft</a><button type="button" class="text-link" data-copy>Copy enquiry</button></div></div></form></div></section>' +
+    '<section class="section soft"><div class="shell">' + sectionTitle('How we work', 'From first conversation to handover.') +
+    '<ol class="engagement">' + steps.map(([title,detail], index) => '<li>' + label(String(index+1).padStart(2,'0')) +
+    '<h3>' + h(title) + '</h3><p>' + h(detail) + '</p></li>').join('') + '</ol></div></section>';
+}
