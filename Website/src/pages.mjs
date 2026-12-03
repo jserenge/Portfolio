@@ -1,8 +1,11 @@
 import {escapeHtml} from './markup.mjs';
 import {renderHero, renderExpertise, renderArchitecture, renderClientExperience, renderTestimonials, renderConsultation} from './consultancy.mjs';
+import {renderAppliedOverview, renderAppliedPage} from './applied-ml.mjs';
+import {renderChart} from './charts.mjs';
+import {renderTabset} from './tabset.mjs';
 export {escapeHtml};
 
-export function createPages(base, { contact, career, expertise, faq, projects, certifications, clientExperience, testimonials, formKey }) {
+export function createPages(base, { contact, career, expertise, faq, projects, certifications, clientExperience, testimonials, formKey, appliedMl }) {
   const h = escapeHtml;
   const link = (path = '') => base + path.split('/').map(encodeURIComponent).join('/');
   const enquiry = link('lets-talk/');
@@ -22,6 +25,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     ['home', 'Home', link()],
     ['about', 'About', link() + '#about'],
     ['expertise', 'Expertise', link() + '#expertise'],
+    ['ml', 'Applied ML', link('applied-ml/')],
     ['work', 'Selected Work', link('work/')],
     ['career', 'Career Journey', link('career/')],
     ['faq', 'Ask Me Anything', link('faq/')],
@@ -49,9 +53,9 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   }
   function stagePanel(stage, index) {
     const facts = [['Tools', stage.tools], ['Typical deliverables', stage.deliverables], ['Business value', stage.value], ['Next handoff', stage.next]];
-    return '<section class="stage-panel" role="tabpanel" id="stage-panel-' + index + '" aria-labelledby="stage-tab-' + index + '" tabindex="0"' +
-      (index === 0 ? '' : ' hidden') + '><div>' + label('Stage ' + String(index + 1).padStart(2, '0')) + '<h3>' + h(stage.title) + '</h3><p>' + h(stage.purpose) +
-      '</p><div class="stage-disciplines">' + stage.disciplines.map(id => inline(expertise.disciplines.find(item => item.id === id).name, link() + '#' + id)).join('') + '</div></div><dl>' + facts.map(([term, description]) => '<div><dt>' + h(term) + '</dt><dd>' + h(description) + '</dd></div>').join('') + '</dl></section>';
+    return '<div>' + label('Stage ' + String(index + 1).padStart(2, '0')) + '<h3>' + h(stage.title) + '</h3><p>' + h(stage.purpose) +
+      '</p><div class="stage-disciplines">' + stage.disciplines.map(id => inline(expertise.disciplines.find(item => item.id === id).name, link() + '#' + id)).join('') +
+      '</div></div><dl>' + facts.map(([term, description]) => '<div><dt>' + h(term) + '</dt><dd>' + h(description) + '</dd></div>').join('') + '</dl>';
   }
 
   const helpers = {link, label, action, inline, sectionTitle};
@@ -62,11 +66,12 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     flow(['Raw sources', 'Reliable data', 'Decision tools', 'Operational action'], 'System evolution') +
     '<div class="actions">' + inline('Explore my career journey', link('career/')) + inline('Archived CV (PDF)', cv) + '</div></div></div></section>';
   const disciplines = renderExpertise(helpers, expertise);
+  const appliedProjects = appliedMl.featured.map(slug => projects.find(project => project.slug === slug));
+  const appliedOverview = renderAppliedOverview(helpers, appliedProjects);
+  const appliedPage = renderAppliedPage(helpers, appliedProjects, appliedMl);
   const lifecycle = '<section id="process" class="section"><div class="shell">' + sectionTitle('Data lifecycle', 'From raw ingestion to operational action.') +
-    '<div class="lifecycle"><div class="stage-tabs" role="tablist" aria-label="Data lifecycle stages">' + expertise.lifecycle.map((stage, i) =>
-      '<button type="button" role="tab" id="stage-tab-' + i + '" aria-controls="stage-panel-' + i + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) +
-      '"><small>' + String(i + 1).padStart(2, '0') + '</small>' + h(stage.name) + '</button>').join('') + '</div>' + expertise.lifecycle.map(stagePanel).join('') +
-    '<noscript><style>.stage-panel[hidden]{display:grid!important}.stage-tabs{display:none!important}</style></noscript></div></div></section>';
+    renderTabset('stage', 'Data lifecycle stages', expertise.lifecycle, stagePanel) +
+    '<p class="lifecycle-feedback">Monitoring and observed business outcomes feed back into data quality checks, model evaluation and retraining.</p></div></section>';
   const ecosystem = renderArchitecture(helpers);
   const clients = renderClientExperience(helpers, clientExperience);
   const endorsements = renderTestimonials(helpers, testimonials);
@@ -87,17 +92,22 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     const tags = project.stack.map(badge).join('');
     const visuals = (project.visuals ?? []).map(({path, alt, caption}) =>
       '<figure class="case-image"><img src="' + link(path) + '" loading="lazy" alt="' + h(alt) + '">' + (caption ? '<figcaption>' + h(caption) + '</figcaption>' : '') + '</figure>').join('');
+    const chart = project.chart ? renderChart(appliedMl.charts[project.chart], project.chart + '-visual') : '';
+    const categories = project.filters.map(id => inline(expertise.disciplines.find(item => item.id === id).name, link('work/') + '?discipline=' + id)).join('');
     return '<section class="page-intro case-intro"><div class="shell"><a class="text-link" href="' + link('work/') + '">← Selected work</a><div class="intro-grid"><div>' +
       label(project.id + ' / ' + project.type) + '<h1>' + h(project.title) + '</h1><p>' + h(project.summary) + '</p></div><div class="case-stack">' +
-      label('Technology stack') + '<div class="tags">' + tags + '</div></div></div></div></section>' +
+      label('Technology stack and methods') + '<div class="tags">' + tags + '</div>' +
+      (project.stackNote ? '<p class="stack-note">' + h(project.stackNote) + '</p>' : '') +
+      '<div class="case-categories">' + label('Service categories') + '<div class="actions">' + categories + '</div></div></div></div></div></section>' +
       '<section class="section soft"><div class="shell text-columns"><div>' + sectionTitle('01 / Business problem', 'The problem') + '<p>' + h(project.problem) +
       '</p></div><div>' + sectionTitle('02 / Solution', 'The approach') + '<p>' + h(project.solution) + '</p></div></div></section>' +
       '<section class="section"><div class="shell">' + sectionTitle('03 / Technical architecture', 'How the system works') +
       '<div class="case-diagram blueprint">' + flow(project.steps, 'Data and decision flow', project.id) + '</div><div class="text-columns case-detail"><div><h3>Data sources</h3><p>' +
-      h(project.sources) + '</p></div><div><h3>Implementation methodology</h3><p>' + h(project.method) + '</p></div></div>' + visuals +
+      h(project.sources) + '</p></div><div><h3>Implementation methodology</h3><p>' + h(project.method) + '</p></div></div>' + chart + visuals +
       (evidence ? '<div class="actions case-evidence">' + evidence + '</div>' : '') + '</div></section>' +
       '<section class="section soft"><div class="shell">' + sectionTitle('04 / Deliverables and impact', 'What the work delivered') + '<div class="detail-grid">' +
-      [['Deliverables', project.deliverables], ['Documented impact', project.impact], ['Lessons learned', project.lesson]].map(([title, body]) =>
+      [['Deliverables', project.deliverables], ['Business application', project.application], ['Deployment approach', project.deployment],
+        ['Documented impact', project.impact], ['Lessons learned', project.lesson]].filter(([, body]) => body).map(([title, body]) =>
         '<div><h3>' + h(title) + '</h3><p>' + h(body) + '</p></div>').join('') + '</div></div></section>' + cta();
   }
 
@@ -121,18 +131,20 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     pageIntro('Jayswork', 'Let’s talk.', 'You can start a project enquiry or find answers to common questions.') +
     '<div class="shell actions error-actions">' + action('Let’s talk', enquiry, true) + action('Ask Me Anything', link('faq/')) + '</div></div>';
 
-  const palette = [['Chalk White','#EFEEE8'],['Mist Blue','#DCE8EB'],['Deep Ink','#19252B'],['Electric Cyan','#00B6DB'],['Ember Orange','#FF6238'],['Deep Teal','#0B7A8F'],['Muted Violet','#8064C6']];
+  const palette = [['Canvas','#F7F8F5'],['Surface','#EAF0F2'],['Primary type','#17252D'],['Secondary type','#52636D'],
+    ['Electric Cyan','#00B6DB'],['Ember Orange','#FF6238'],['Muted Violet','#8064C6'],['Deep Teal','#0B7A8F'],['Border','#D5E0E3']];
   const system = pageIntro('Design system', 'Jayswork design system', 'The colours, typography and motion used across the portfolio.') +
     '<section class="section"><div class="shell"><h2>Colour palette</h2><ul class="palette">' +
     palette.map(([name, hex]) => '<li><span style="--swatch:' + hex + '"></span><strong>' + name + '</strong><code>' + hex + '</code></li>').join('') + '</ul></div></section>' +
-    '<section class="section soft"><div class="shell text-columns"><div><h2>Typography</h2><p class="sample-serif">Source Serif 4</p><p>IBM Plex Sans for body and interface text.</p>' +
-    label('IBM Plex Mono / Technical annotations') + '</div><div><h2>Motion</h2><p>Services orbit in front of and behind the original robot. The legend highlights disciplines, and a pause control and reduced-motion support offer a stationary view.</p><div class="actions">' +
+    '<section class="section soft"><div class="shell text-columns"><div><h2>Typography</h2><p class="sample-display">Satoshi</p><p>Bold for display headings, Regular for body text, Medium for controls and technical detail, and Italic for emphasis.</p>' +
+    label('Tabular figures support numerical comparisons') + '</div><div><h2>Motion</h2><p>Services orbit in front of and behind the original robot. The legend highlights disciplines, and a pause control and reduced-motion support offer a stationary view.</p><div class="actions">' +
     inline('View the original branded robot poster', link('media/analytics-engine-1024.webp')) + '</div></div></div></section>';
 
   return [
-    { route: '', nav: 'home', title: contact.name + ' | Data Engineering, BI & Analytics', description: 'Jeremiah Daniel Serenge builds end-to-end data engineering, business intelligence, machine learning and automation solutions in Nairobi, Kenya.', content: hero + about + disciplines + lifecycle + ecosystem + clients + endorsements + '<div id="contact">' + cta() + '</div>', hero: true },
+    { route: '', nav: 'home', title: contact.name + ' | Data Engineering, BI & Analytics', description: 'Jeremiah Daniel Serenge builds end-to-end data engineering, business intelligence, machine learning and automation solutions in Nairobi, Kenya.', content: hero + about + disciplines + appliedOverview + lifecycle + ecosystem + clients + endorsements + '<div id="contact">' + cta() + '</div>', hero: true, appliedMl: true },
     { route: 'work/', nav: 'work', title: 'Selected Work', description: 'Data engineering, business intelligence, data science, AI and automation case studies by Jeremiah Daniel Serenge.', content: work },
-    ...projects.map((project) => ({ route: 'work/' + project.slug + '/', nav: 'work', title: project.title, description: project.summary, content: projectPage(project), project: true })),
+    ...projects.map((project) => ({ route: 'work/' + project.slug + '/', nav: 'work', title: project.title, description: project.summary, content: projectPage(project), project: true, appliedMl: Boolean(project.chart) })),
+    { route: 'applied-ml/', nav: 'ml', title: 'Applied Machine Learning & Enterprise Data Science', description: 'Case studies in segmentation, recommendations, forecasting, NLP and applied analytics, plus a production ML and MLOps architecture.', content: appliedPage + cta(), appliedMl: true },
     { route: 'career/', nav: 'career', title: 'Career Journey', description: 'Jeremiah Daniel Serenge’s career in statistics, data engineering, production ML, business intelligence and intelligent data platforms.', content: journey },
     { route: 'faq/', nav: 'faq', title: 'Ask Me Anything', description: 'Frequently asked questions about analytics projects, scope, pricing and delivery.', content: faqPage },
     { route: 'lets-talk/', nav: 'talk', title: 'Let’s Talk', description: 'Talk to Jeremiah Daniel Serenge about your data, reporting, machine learning or automation project.', content: consultation },

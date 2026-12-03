@@ -2,7 +2,7 @@
 .hero {
   position:relative;
   border-bottom:1px solid var(--line);
-  background:radial-gradient(ellipse at 79% 45%,var(--hero-haze),transparent 60%);
+  background:radial-gradient(ellipse at 79% 45%,var(--hero-haze),transparent 67%);
 }
 .hero-layout {
   display:grid;
@@ -16,11 +16,12 @@
 .hero-copy h1 {
   margin:19px 0 21px;
   max-width:none;
-  font-size:clamp(2.25rem,3.8vw,3.85rem);
+  font-size:clamp(2.25rem,3.72vw,3.85rem);
   line-height:1.11;
   letter-spacing:-.05em;
 }
 .hero-copy h1 span,.hero-copy h1 em {display:block}
+.hero-copy h1 em {font-weight:400;letter-spacing:-.045em}
 .hero-copy p {max-width:44ch;font-size:clamp(1rem,1.25vw,1.12rem)}
 .hero-copy .hero-context {margin-top:10px;font-size:.98rem}
 .hero-copy .hero-context-short {display:none}
@@ -34,7 +35,7 @@
   pointer-events:none;
 }
 .orbit-stage canvas,.orbit-contours {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.orbit-contours {z-index:0;stroke:var(--accent);stroke-width:1;opacity:.18;overflow:hidden}
+.orbit-contours {z-index:0;stroke:var(--accent);stroke-width:1;opacity:.13;overflow:hidden}
 #bg {z-index:1}
 #fg {z-index:25}
 #robot {
@@ -87,7 +88,7 @@
   .orbit-stage {aspect-ratio:1.18}
 }
 @media(max-width:500px) {
-  .hero-copy h1 {font-size:clamp(2.1rem,9.3vw,2.9rem);margin:13px 0 16px}
+  .hero-copy h1 {font-size:clamp(2rem,8.65vw,2.9rem);margin:13px 0 16px}
   .hero-copy .hero-context {display:none}
   .hero-copy .hero-context-short {display:block;font-size:.91rem;margin-top:8px}
   .hero-copy .actions {gap:10px 15px;margin-top:18px}
