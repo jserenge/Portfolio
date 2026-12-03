@@ -1,0 +1,576 @@
+[
+  {
+    "slug": "tender-radar",
+    "title": "Tender RADAR",
+    "id": "PRJ-15",
+    "filters": [
+      "engineering",
+      "ai",
+      "automation",
+      "bi"
+    ],
+    "type": "Fabric application",
+    "summary": "A Microsoft Fabric application for tender discovery, scoring and commercial follow-up.",
+    "problem": "Commercial teams needed a reproducible way to discover opportunities and prioritize follow-up across several sources.",
+    "solution": "Unify CRM, ERP and external data in a Fabric lakehouse and use the curated data to score and recommend leads.",
+    "sources": "CRM data, Dynamics 365 Business Central and external tender information.",
+    "method": "Use PySpark to clean, validate and standardize Bronze, Silver and Gold layers. Publish commercial KPIs in Power BI and support role-specific access through Fabric agents.",
+    "stack": [
+      "Microsoft Fabric",
+      "PySpark",
+      "Power BI",
+      "Dynamics 365 Business Central"
+    ],
+    "deliverables": "Tender discovery and scoring app, curated lakehouse tables, lead recommender and commercial reporting.",
+    "impact": "The updated CV documents the application and workflow. Commercial impact metrics are pending.",
+    "lesson": "Validate the source data and make scoring rules clear enough for commercial teams to review.",
+    "steps": [
+      "CRM, ERP & tenders",
+      "Fabric lakehouse",
+      "Lead scoring",
+      "Reporting & agents"
+    ],
+    "links": []
+  },
+  {
+    "slug": "enterprise-data-pipeline",
+    "title": "Enterprise Big Data Pipeline",
+    "id": "PRJ-01",
+    "filters": [
+      "engineering",
+      "consulting"
+    ],
+    "type": "Architecture",
+    "summary": "A governed pipeline that turns ERP, transactional and API data into reusable analytical datasets.",
+    "problem": "Operational data arrives from multiple systems and needs a consistent path into analytics.",
+    "solution": "Land source data, validate and transform it with Spark, then publish curated tables and a semantic layer.",
+    "sources": "ERP transactions, operational tables and API feeds.",
+    "method": "Ingest source records into a raw layer, apply validation and standardization in Spark, and publish curated models for reporting or downstream ML.",
+    "stack": [
+      "Hadoop",
+      "Apache Spark",
+      "PySpark",
+      "Azure",
+      "Microsoft Fabric"
+    ],
+    "deliverables": "Documented ingestion and transformation architecture with a governed serving layer.",
+    "impact": "The published architecture shows the complete source-to-serving path. Throughput and latency benchmarks are pending.",
+    "lesson": "Define ownership and validation before adding downstream consumers.",
+    "steps": [
+      "Sources",
+      "Raw landing",
+      "Validated tables",
+      "Serving layer"
+    ],
+    "links": [
+      {
+        "label": "Open original architecture",
+        "path": "assets/flowcharts/bigdata-pipeline-diagram.html"
+      }
+    ]
+  },
+  {
+    "slug": "production-credit-scoring",
+    "title": "Production Credit Scoring Model",
+    "id": "PRJ-02",
+    "filters": [
+      "science",
+      "consulting"
+    ],
+    "type": "Model deployment",
+    "summary": "A credit-risk model that turns borrower and repayment history into default-risk scores.",
+    "problem": "Microfinance underwriting needed a consistent way to assess the probability of default.",
+    "solution": "Compare Logistic Regression and Random Forest, engineer risk features and serve scores through a decision workflow.",
+    "sources": "Loan applications, repayment history, transaction behavior and borrower attributes.",
+    "method": "Build repayment and transaction features, compare models, and integrate the selected scoring logic with underwriting and monitoring.",
+    "stack": [
+      "Python",
+      "Logistic Regression",
+      "Random Forest"
+    ],
+    "deliverables": "Default-risk model, feature pipeline and scoring architecture.",
+    "impact": "The CV reports 96% classification accuracy, a 16.3% improvement in default prediction, 99% uptime and a contribution to a 15% reduction in default rates in the first quarter after deployment. Baseline, sample and monitoring details are pending.",
+    "lesson": "Evaluate false negatives with underwriting stakeholders and monitor for drift after deployment.",
+    "steps": [
+      "Loan data",
+      "Feature checks",
+      "Risk model",
+      "Score delivery"
+    ],
+    "links": [
+      {
+        "label": "Open original architecture",
+        "path": "assets/flowcharts/credit_scoring_architecture.html"
+      }
+    ]
+  },
+  {
+    "slug": "mophones-portfolio-analytics",
+    "title": "MoPhones Portfolio Analytics",
+    "id": "PRJ-03",
+    "filters": [
+      "bi",
+      "science"
+    ],
+    "type": "Interactive analysis",
+    "summary": "Exploratory portfolio analysis of device-financing loans, with an interactive Streamlit dashboard.",
+    "problem": "A device-financing portfolio needed a clearer view of repayment and credit risk.",
+    "solution": "Profile accounts and make the results explorable with Plotly and Streamlit.",
+    "sources": "Device-financing loan account and repayment records.",
+    "method": "Explore distributions and risk segments in Jupyter, then present the analysis as filterable views in Streamlit.",
+    "stack": [
+      "Jupyter",
+      "Python",
+      "Plotly",
+      "Streamlit"
+    ],
+    "deliverables": "Exploratory analysis and an interactive portfolio dashboard.",
+    "impact": "The CV documents 109,702 loan accounts analysed. This is the dataset size.",
+    "lesson": "Keep the exploratory workflow reproducible and make segment definitions visible to dashboard users.",
+    "steps": [
+      "Loan accounts",
+      "Portfolio profiling",
+      "Risk segments",
+      "Dashboard"
+    ],
+    "links": [
+      {
+        "label": "Open Streamlit demo (sign-in may be required)",
+        "url": "https://mophones-ksstnmfcqgr6rjsdpspc8r.streamlit.app/"
+      }
+    ]
+  },
+  {
+    "slug": "predictive-sales-forecasting",
+    "title": "Predictive Sales Forecasting",
+    "id": "PRJ-04",
+    "filters": [
+      "science",
+      "engineering"
+    ],
+    "type": "Forecasting architecture",
+    "summary": "Retail demand forecasting with SARIMAX and scheduled retraining on Azure Databricks.",
+    "problem": "Inventory and replenishment decisions need a forecast that can be refreshed and evaluated as demand changes.",
+    "solution": "Train demand forecasts and document a retraining workflow that evaluates candidates against recent actuals.",
+    "sources": "Historical retail sales and demand observations.",
+    "method": "Prepare the demand history, generate SARIMAX forecasts, evaluate on a holdout window and measure errors as actual sales arrive.",
+    "stack": [
+      "SARIMAX",
+      "Python",
+      "Azure Databricks"
+    ],
+    "deliverables": "Forecasting workflow and retraining architecture.",
+    "impact": "The architecture documents holdout evaluation and monitoring for forecast error and bias. Operational outcomes are pending.",
+    "lesson": "Evaluate error and bias by product and store so aggregate metrics do not hide important misses.",
+    "steps": [
+      "Sales history",
+      "Demand features",
+      "Forecast service",
+      "Actuals feedback"
+    ],
+    "links": [
+      {
+        "label": "Open original architecture",
+        "path": "assets/flowcharts/sales_forecasting_architecture.html"
+      }
+    ]
+  },
+  {
+    "slug": "ai-customer-support",
+    "title": "AI-Powered Customer Support",
+    "id": "PRJ-05",
+    "filters": [
+      "ai",
+      "automation"
+    ],
+    "type": "Support assistant",
+    "summary": "A customer-facing assistant built with FastAPI, Gemini and MongoDB.",
+    "problem": "Support teams need to handle recurring queries while preserving a path to human assistance.",
+    "solution": "Ground responses in approved support material and retain conversation context.",
+    "sources": "Support documentation, knowledge-base articles, customer questions and conversation history.",
+    "method": "Index documentation, retrieve relevant passages at query time and use them to ground Gemini responses delivered through FastAPI.",
+    "stack": [
+      "FastAPI",
+      "Gemini",
+      "MongoDB",
+      "retrieval-augmented generation"
+    ],
+    "deliverables": "Customer-facing assistant and documentation for the retrieval pipeline.",
+    "impact": "The CV reports 86% query resolution without human intervention. The measurement period and sample size are pending.",
+    "lesson": "Separate approved knowledge from conversation history and define when to escalate to staff.",
+    "steps": [
+      "Knowledge base",
+      "Vector retrieval",
+      "Grounded response",
+      "Support channel"
+    ],
+    "links": [
+      {
+        "label": "Open original architecture",
+        "path": "assets/flowcharts/support-copilot-rag-pipeline.html"
+      }
+    ]
+  },
+  {
+    "slug": "enterprise-bi-dashboards",
+    "title": "Enterprise BI Dashboards",
+    "id": "PRJ-06",
+    "filters": [
+      "bi",
+      "engineering",
+      "consulting"
+    ],
+    "type": "Reporting delivery",
+    "summary": "Power BI dashboards with governed measures and automated refresh.",
+    "problem": "Teams relying on repeated Excel exports need a dependable shared view of operations.",
+    "solution": "Build shared semantic models and actionable dashboards, with automatic and incremental refresh as appropriate.",
+    "sources": "Enterprise reporting datasets spanning finance, HR, operations and customer service.",
+    "method": "Align on KPI definitions, model facts and dimensions, author DAX measures and configure refresh and access.",
+    "stack": [
+      "Power BI",
+      "DAX",
+      "Power Query",
+      "Power BI Service"
+    ],
+    "deliverables": "Semantic models, departmental dashboards and refresh configuration.",
+    "impact": "The CV reports automated and incremental refresh and associates the dashboard implementations with 20+ hours saved per week. The calculation details are pending.",
+    "lesson": "Validate KPI definitions with owners and give refresh failures a clear operational owner.",
+    "steps": [
+      "Operational data",
+      "Semantic model",
+      "DAX measures",
+      "Reports"
+    ],
+    "links": []
+  },
+  {
+    "slug": "customer-segmentation",
+    "title": "Customer Segmentation & RFM Analytics",
+    "id": "PRJ-16",
+    "filters": [
+      "science",
+      "consulting"
+    ],
+    "type": "Segmentation",
+    "summary": "Customer segmentation using transactional histories and K-Means on Azure Databricks.",
+    "problem": "Marketing teams needed meaningful groups for targeting and customer value prioritization.",
+    "solution": "Build recency, frequency and monetary features and use them to create explainable customer segments.",
+    "sources": "Transactional sales histories.",
+    "method": "Aggregate RFM features at customer level, cluster with K-Means and profile resulting segments for CRM planning.",
+    "stack": [
+      "Azure Databricks",
+      "Python",
+      "K-Means",
+      "RFM"
+    ],
+    "deliverables": "Segment profiles and recommendations for CRM and next-best-action planning.",
+    "impact": "The updated CV documents delivery of segment profiles and recommendations. Changes in customer value or conversion are pending.",
+    "lesson": "Profile segments in business terms before using model clusters to drive targeting.",
+    "steps": [
+      "Transactions",
+      "RFM features",
+      "K-Means clusters",
+      "CRM actions"
+    ],
+    "links": []
+  },
+  {
+    "slug": "quantitative-fund-flow-research",
+    "title": "Quantitative Fund Flow Research",
+    "id": "PRJ-17",
+    "filters": [
+      "science",
+      "automation"
+    ],
+    "type": "Research pipeline",
+    "summary": "A reproducible analysis of mutual fund and ETF flows during the 2020 market crash.",
+    "problem": "Research stakeholders needed a repeatable way to compare fund flows and risk exposures during a stressed period.",
+    "solution": "Automate ingestion and model execution so the results can be reviewed and reproduced.",
+    "sources": "Mutual fund and ETF fund-period observations.",
+    "method": "Load workbook sheets in parallel, estimate Fama–French and CAPM models with clustered standard errors and export structured results.",
+    "stack": [
+      "Python",
+      "CAPM",
+      "Fama–French models",
+      "Excel"
+    ],
+    "deliverables": "Research pipeline and a structured workbook with more than ten output sheets.",
+    "impact": "The updated CV documents thousands of fund-period observations and automated export. Time savings are pending.",
+    "lesson": "Keep ingestion, modelling and export separate so research assumptions can be checked independently.",
+    "steps": [
+      "Fund observations",
+      "Structured inputs",
+      "Regression models",
+      "Research workbook"
+    ],
+    "links": []
+  },
+  {
+    "slug": "loan-portfolio-dashboard",
+    "title": "Loan Portfolio Dashboard",
+    "id": "PRJ-07",
+    "filters": [
+      "bi",
+      "consulting"
+    ],
+    "type": "Dashboard",
+    "summary": "A Power BI loan portfolio report covering risk, collections, branch and lending performance.",
+    "problem": "Portfolio managers need to compare lending performance and follow changes in credit quality.",
+    "solution": "Organize risk, collections and lending views around a common reporting model.",
+    "sources": "Loan portfolio, branch, repayment and customer lending records.",
+    "method": "Group report pages by decision area and surface summary measures before operational detail.",
+    "stack": [
+      "Power BI",
+      "DAX"
+    ],
+    "deliverables": "Executive, credit quality, collections, branch and customer lending views.",
+    "impact": "The published report documents the delivered views. Operational impact figures are pending.",
+    "lesson": "Use consistent portfolio and delinquency definitions across executive and operational views.",
+    "steps": [
+      "Loan records",
+      "Portfolio model",
+      "Risk measures",
+      "Decision views"
+    ],
+    "links": [
+      {
+        "label": "Open original portfolio walkthrough",
+        "path": "assets/docs/jd-bi-loan-portfolio-dashboard (1).html"
+      }
+    ]
+  },
+  {
+    "slug": "sales-analytics-dashboard",
+    "title": "Sales Analytics Dashboard",
+    "id": "PRJ-08",
+    "filters": [
+      "bi"
+    ],
+    "type": "Dashboard",
+    "summary": "A Power BI report that connects executive sales performance with category, brand and ABC analysis.",
+    "problem": "Sales leaders need to go from overall performance to the products and categories driving it.",
+    "solution": "Provide a sales overview and drilldowns that compare trends, margins and product performance.",
+    "sources": "Sales, invoice, cost, category and product records.",
+    "method": "Define shareable measures, then organize category, brand and Pareto views around the decisions sales teams make.",
+    "stack": [
+      "Power BI",
+      "DAX"
+    ],
+    "deliverables": "Sales overview, category drilldown, brand analysis and ABC analysis pages.",
+    "impact": "The published report shows the analytical views. Sales improvements attributable to the report are pending.",
+    "lesson": "Use the overview to highlight change and drilldowns to explain where it came from.",
+    "steps": [
+      "Sales records",
+      "Sales model",
+      "KPI measures",
+      "Drilldowns"
+    ],
+    "links": [
+      {
+        "label": "Open original portfolio walkthrough",
+        "path": "assets/docs/sales-analytics.html"
+      }
+    ]
+  },
+  {
+    "slug": "hr-management-dashboard",
+    "title": "HR Management Dashboard",
+    "id": "PRJ-09",
+    "filters": [
+      "bi"
+    ],
+    "type": "Dashboard",
+    "summary": "Workforce reporting for headcount, hiring, turnover and demographics.",
+    "problem": "HR stakeholders need to see workforce changes across departments and time periods.",
+    "solution": "Provide a shared Power BI view of workforce composition and movement.",
+    "sources": "Employee lifecycle, department and demographic records.",
+    "method": "Group measures around headcount, movement and composition. Present demographic views at an appropriate aggregation level.",
+    "stack": [
+      "Power BI",
+      "DAX"
+    ],
+    "deliverables": "Workforce management dashboard.",
+    "impact": "The existing portfolio documents the dashboard. Business outcome metrics are pending.",
+    "lesson": "Define headcount and turnover with HR and aggregate sensitive attributes for reporting.",
+    "steps": [
+      "Workforce data",
+      "HR model",
+      "Staff measures",
+      "HR dashboard"
+    ],
+    "links": [
+      {
+        "label": "Open original portfolio walkthrough",
+        "path": "assets/docs/hr-management-dashboard.html"
+      }
+    ]
+  },
+  {
+    "slug": "service-desk-performance",
+    "title": "Service Desk Performance",
+    "id": "PRJ-10",
+    "filters": [
+      "bi",
+      "automation"
+    ],
+    "type": "Dashboard",
+    "summary": "Support operations reporting for service levels, ticket volumes and resolution performance.",
+    "problem": "Service desk leads need visibility into backlog, resolution times and service-level performance.",
+    "solution": "Create a dashboard that brings ticket trends and service metrics into one view.",
+    "sources": "Service desk tickets, status histories and SLA information.",
+    "method": "Summarize ticket activity and report response and resolution signals against agreed service definitions.",
+    "stack": [
+      "Power BI",
+      "DAX"
+    ],
+    "deliverables": "Service desk performance dashboard.",
+    "impact": "The published report documents the measures and presentation. Improvements in service outcomes are pending.",
+    "lesson": "Agree on the start, stop and pause rules for each SLA before reporting attainment.",
+    "steps": [
+      "Ticket data",
+      "Service model",
+      "SLA measures",
+      "Operations view"
+    ],
+    "links": [
+      {
+        "label": "Open original portfolio walkthrough",
+        "path": "assets/docs/servicedesk-performance-review.html"
+      }
+    ]
+  },
+  {
+    "slug": "appraisal-application",
+    "title": "Appraisal Application",
+    "id": "PRJ-11",
+    "filters": [
+      "automation"
+    ],
+    "type": "Workflow prototype",
+    "summary": "A Power Platform appraisal workflow with goal setting and manager review.",
+    "problem": "Appraisal forms and follow-up become hard to track when they are spread across manual processes.",
+    "solution": "Centralize appraisal entry, review and approval in a guided application.",
+    "sources": "Employee goals, review inputs and appraisal status.",
+    "method": "Map the appraisal cycle into steps and show different actions to employees and reviewers.",
+    "stack": [
+      "Power Apps",
+      "Power Automate"
+    ],
+    "deliverables": "Appraisal screens and walkthrough.",
+    "impact": "The published material documents the prototype workflows. Adoption and business impact are pending.",
+    "lesson": "Define who can view each stage and who is responsible for following up on overdue reviews.",
+    "steps": [
+      "Goals",
+      "Employee review",
+      "Manager review",
+      "Appraisal record"
+    ],
+    "links": [
+      {
+        "label": "Open original portfolio walkthrough",
+        "path": "assets/docs/gardaworld-appraisal-manual-application-screens.html"
+      }
+    ]
+  },
+  {
+    "slug": "employee-meal-selection",
+    "title": "Employee Meal Selection",
+    "id": "PRJ-12",
+    "filters": [
+      "automation"
+    ],
+    "type": "Workflow walkthrough",
+    "summary": "A self-service meal selection workflow for employees and operations teams.",
+    "problem": "Manual meal requests are difficult to consolidate and update before preparation.",
+    "solution": "Give employees a place to select meals and record dietary preferences.",
+    "sources": "Meal options, employee selections and dietary preferences.",
+    "method": "Capture selections in a structured workflow and make the consolidated list available for coordination.",
+    "stack": [
+      "Power Apps",
+      "Power Automate"
+    ],
+    "deliverables": "Meal selection workflow and published application walkthrough.",
+    "impact": "The walkthrough documents the solution. Usage and time savings are pending.",
+    "lesson": "Plan for cutoffs and late changes when turning selections into an operations list.",
+    "steps": [
+      "Meal options",
+      "Selection",
+      "Consolidation",
+      "Operations"
+    ],
+    "links": [
+      {
+        "label": "Open original portfolio walkthrough",
+        "path": "assets/docs/dataposit-meals-manual-designed-built.html"
+      }
+    ]
+  },
+  {
+    "slug": "preventive-maintenance-tickets",
+    "title": "PM Ticket Follow-up",
+    "id": "PRJ-13",
+    "filters": [
+      "automation"
+    ],
+    "type": "Workflow walkthrough",
+    "summary": "A preventive-maintenance ticket workflow for tracking follow-ups and resolution.",
+    "problem": "Operations teams need a clear record of ownership and next actions on maintenance tickets.",
+    "solution": "Capture maintenance requests and surface outstanding follow-ups in one workflow.",
+    "sources": "Preventive-maintenance requests, owner assignments and ticket status.",
+    "method": "Structure the ticket lifecycle around intake, assignment, follow-up and closure.",
+    "stack": [
+      "Power Apps",
+      "Power Automate"
+    ],
+    "deliverables": "Ticket tracking workflow and application walkthrough.",
+    "impact": "The published walkthrough documents the workflow. Resolution improvements are pending.",
+    "lesson": "Make the assignee and next action visible throughout the ticket lifecycle.",
+    "steps": [
+      "Ticket intake",
+      "Assignment",
+      "Follow-up",
+      "Resolution"
+    ],
+    "links": [
+      {
+        "label": "Open original portfolio walkthrough",
+        "path": "assets/docs/dataposit-ticketing-manual-designed-built.html"
+      }
+    ]
+  },
+  {
+    "slug": "journey-management-automation",
+    "title": "Journey Management Automation",
+    "id": "PRJ-14",
+    "filters": [
+      "automation",
+      "consulting"
+    ],
+    "type": "Proposal",
+    "summary": "A proposed workflow for travel requests, approvals and journey oversight.",
+    "problem": "Manual travel coordination makes approvals and trip status difficult to track consistently.",
+    "solution": "Plan a structured workflow that records requests, approvals and status changes.",
+    "sources": "Journey requests, approval records and travel status updates.",
+    "method": "Map the proposed approval flow and identify the operational views needed for oversight.",
+    "stack": [
+      "Power Apps",
+      "Power Automate",
+      "Power BI"
+    ],
+    "deliverables": "Published proposal with illustrative screens.",
+    "impact": "The deliverable is a proposal. The published material does not document deployment or outcomes.",
+    "lesson": "Agree on exceptions, escalation and operational ownership during discovery.",
+    "steps": [
+      "Travel request",
+      "Approval",
+      "Journey tracking",
+      "Oversight"
+    ],
+    "links": [
+      {
+        "label": "Open published proposal",
+        "path": "assets/docs/gardaworld-journey-management-automation-proposal.html"
+      }
+    ]
+  }
+]

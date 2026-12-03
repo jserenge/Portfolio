@@ -1,0 +1,111 @@
+{
+  "disciplines": [
+    {
+      "id": "engineering",
+      "name": "Data Engineering",
+      "problem": "Turn fragmented operational data into reliable, documented pipelines and governed datasets.",
+      "tools": "SQL · Python · Spark · Microsoft Fabric · Azure",
+      "deliverables": "Ingestion pipelines, data models, validation rules and operational runbooks."
+    },
+    {
+      "id": "bi",
+      "name": "Business Intelligence",
+      "problem": "Give teams a shared view of performance with consistent definitions and clear reporting.",
+      "tools": "Power BI · DAX · Power Query · Excel · Metabase",
+      "deliverables": "Semantic models, dashboards, KPI dictionaries and refresh schedules."
+    },
+    {
+      "id": "science",
+      "name": "Data Science",
+      "problem": "Measure risk, forecast demand and test decisions against data.",
+      "tools": "Python · R · scikit-learn · Databricks",
+      "deliverables": "Exploratory analysis, validated models, error analysis and reproducible notebooks."
+    },
+    {
+      "id": "ai",
+      "name": "AI & Intelligent Systems",
+      "problem": "Put approved knowledge and operational context to work in assisted workflows.",
+      "tools": "FastAPI · Gemini · MongoDB · Azure AI",
+      "deliverables": "Retrieval pipelines, assistants, evaluation cases and escalation paths."
+    },
+    {
+      "id": "automation",
+      "name": "Automation",
+      "problem": "Replace repetitive reporting and approval steps with traceable workflows.",
+      "tools": "Power Automate · Power Apps · Python",
+      "deliverables": "Workflow applications, scheduled jobs, notifications and exception handling."
+    },
+    {
+      "id": "consulting",
+      "name": "Analytics Consulting",
+      "problem": "Turn an open business question into a measurable problem and a delivery plan.",
+      "tools": "Discovery · KPI design · Data readiness · Governance",
+      "deliverables": "Requirements, priorities, architecture recommendations and handover plans."
+    }
+  ],
+  "lifecycle": [
+    {
+      "name": "Data Sources",
+      "title": "Connecting fragmented source systems reliably.",
+      "purpose": "Identify who owns each source, what it contains and how often it changes.",
+      "tools": "ERP, CRM, SQL, APIs, files",
+      "deliverables": "Source inventory, access plan and data contracts.",
+      "value": "Clarifies ownership and exposes gaps early.",
+      "next": "Ingestion uses the source inventory and contracts to move data reliably."
+    },
+    {
+      "name": "Ingestion",
+      "title": "Moving data on a dependable schedule.",
+      "purpose": "Load the required records and track failures, duplicates and late arrivals.",
+      "tools": "Fabric Data Factory, Spark, Python",
+      "deliverables": "Scheduled connectors, landing tables and alerts.",
+      "value": "Reduces manual exports and makes failures visible.",
+      "next": "Transformation uses the landed records as reproducible inputs."
+    },
+    {
+      "name": "Transformation",
+      "title": "Turning raw records into trusted datasets.",
+      "purpose": "Standardize keys, types and business rules, then test the outputs.",
+      "tools": "SQL, Power Query, PySpark",
+      "deliverables": "Validated tables, quality checks and lineage.",
+      "value": "Teams can compare reports built on consistent definitions.",
+      "next": "Storage organizes the validated data for downstream access."
+    },
+    {
+      "name": "Storage",
+      "title": "Organizing data for reuse and governance.",
+      "purpose": "Structure data in layers and set ownership and access controls.",
+      "tools": "OneLake, Delta Lake, SQL",
+      "deliverables": "Lakehouse layers, star schemas and access policies.",
+      "value": "Makes shared data easier to find, govern and reuse.",
+      "next": "Analytics uses stored models to calculate consistent metrics."
+    },
+    {
+      "name": "Analytics",
+      "title": "Making performance explainable.",
+      "purpose": "Define measures and build views that answer business questions.",
+      "tools": "Power BI, DAX, Metabase, Plotly",
+      "deliverables": "Semantic models, dashboards and KPI definitions.",
+      "value": "Makes trends, exceptions and trade-offs visible.",
+      "next": "Intelligence uses those signals to forecast, score or recommend."
+    },
+    {
+      "name": "Intelligence",
+      "title": "Turning evidence into predictions or assistance.",
+      "purpose": "Evaluate models and assistants against agreed use cases and failure conditions.",
+      "tools": "scikit-learn, SARIMAX, FastAPI, retrieval-augmented generation",
+      "deliverables": "Forecasts, scores, model endpoints and evaluation results.",
+      "value": "Helps teams prioritize actions and understand uncertainty.",
+      "next": "Activation delivers predictions and context where teams make decisions."
+    },
+    {
+      "name": "Activation",
+      "title": "Putting insights into operational workflows.",
+      "purpose": "Deliver outputs with clear ownership, alerts and review steps.",
+      "tools": "Power Automate, Power Apps, APIs",
+      "deliverables": "Notifications, workflows, handover guides and feedback loops.",
+      "value": "Reduces the delay between learning something and acting on it.",
+      "next": "Feedback and outcomes become new sources for the next cycle."
+    }
+  ]
+}

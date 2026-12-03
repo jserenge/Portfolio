@@ -1,0 +1,71 @@
+{
+  "education": {
+    "period": "2018–2023",
+    "title": "BSc Applied Statistics with Computing",
+    "description": "Statistical modelling, probability, regression, data structures, database systems and operations research."
+  },
+  "experience": [
+    {
+      "period": "Jan 2019 – Dec 2023",
+      "title": "Freelance Data Analyst",
+      "organization": "Upwork & Fiverr",
+      "description": "Credit scoring, loan recovery analytics, customer segmentation, quantitative fund-flow research and statistical reporting."
+    },
+    {
+      "period": "Jan 2024 – Aug 2026",
+      "title": "Data Analyst & BI Developer",
+      "organization": "Dataposit Africa · Nairobi, Kenya",
+      "description": "Led analytics engagements across finance, HR and operations. Built ERP data pipelines, predictive models, Power BI reports and conversational analytics tools."
+    },
+    {
+      "period": "Feb 2026 – Aug 2026",
+      "title": "Data Annotator, RLHF and SFT",
+      "organization": "Anuttacon LLC",
+      "description": "Reviewed and ranked model outputs against detailed quality criteria."
+    },
+    {
+      "period": "Apr 2026 – Aug 2026",
+      "title": "Expert Software Engineer, AI Model Evaluation",
+      "organization": "Mercor AI",
+      "description": "Evaluated coding-agent responses for correctness, software quality and data engineering reliability."
+    },
+    {
+      "period": "Sep 2026 – Present",
+      "title": "Data & Analytics Solutions Consultant (Contract)",
+      "organization": "Computer Pride Kenya · Nairobi, Kenya",
+      "description": "Built Tender RADAR and a Microsoft Fabric lakehouse, with PySpark data validation, lead recommendations, commercial reporting and role-specific analytics agents."
+    }
+  ],
+  "milestones": [
+    {
+      "period": "Statistical foundations",
+      "title": "Applied Statistics & Analytical Foundations",
+      "description": "Grounded analysis in regression, probability and experimental reasoning, using spreadsheets, Stata and SPSS."
+    },
+    {
+      "period": "Programmatic analysis",
+      "title": "Programmatic Modelling & Data Collection",
+      "description": "Moved repeatable work into code with R, Python and SQL, connecting operational records to models and reporting."
+    },
+    {
+      "period": "Model development",
+      "title": "Machine Learning & Experimentation",
+      "description": "Compared supervised models, engineered risk features and developed approaches to credit scoring and demand forecasting."
+    },
+    {
+      "period": "Deployment",
+      "title": "Production APIs & Interactive Model Deployment",
+      "description": "Brought models and analysis into interactive Streamlit applications and FastAPI services."
+    },
+    {
+      "period": "Enterprise delivery",
+      "title": "Enterprise BI & Process Automation",
+      "description": "Connected semantic models and operational dashboards with Power Apps and Power Automate workflows."
+    },
+    {
+      "period": "Modern data platforms",
+      "title": "Unified Data Platforms & AI-Enabled Systems",
+      "description": "Combined Fabric, Azure, lakehouse modelling and AI-assisted workflows so teams can use governed data in day-to-day decisions."
+    }
+  ]
+}

@@ -13,3 +13,10 @@ Thumbs.db
 
 # Temporary files
 *.tmp
+
+# Portfolio build and local QA tools
+Website/dist/
+.portfolio-tools/
+
+# Supplied third-party reference is kept locally pending licence confirmation
+Animation_References/FluidTrail.tsx
