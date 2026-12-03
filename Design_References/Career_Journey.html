@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Journey — Jeremiah Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blueprint-white': '#F5F8FA',
+        'soft-technical-grey': '#E6EDF1',
+        'carbon-black': '#17212B',
+        'electric-cyan': '#00BCE4',
+        'signal-orange': '#FF5722',
+        'muted-slate': '#64748B',
+        'slate-ink': '#475569',
+        'cyan-ink': '#00677E',
+        'blueprint-grid': '#D5E3EC',
+        'light-primary': '#17212B',
+        'light-on-primary': '#F5F8FA',
+        'light-surface': '#F5F8FA',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#E6EDF1',
+        'light-on-surface-container': '#17212B',
+        'light-accent': '#00BCE4',
+        'light-on-accent': '#17212B',
+        'light-highlight': '#FF5722',
+        'light-on-highlight': '#17212B',
+        'light-outline': '#D5E3EC',
+        'light-muted': '#64748B',
+        'dark-primary': '#00BCE4',
+        'dark-on-primary': '#17212B',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F5F8FA',
+        'dark-surface-container': '#212E3B',
+        'dark-on-surface-container': '#F5F8FA',
+        'dark-accent': '#00BCE4',
+        'dark-on-accent': '#17212B',
+        'dark-highlight': '#FF5722',
+        'dark-on-highlight': '#17212B',
+        'dark-outline': '#2C3B4A',
+        'dark-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'blueprint-draw': '900ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'blueprint-draw': '100ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'blueprint-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-blueprint-white text-carbon-black font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Shell -->
+    <header class="sticky top-0 z-40 bg-blueprint-white border-b border-blueprint-grid">
+      <div class="max-w-7xl mx-auto px-md lg:px-2xl h-20 flex items-center justify-between gap-lg">
+        <a href="../home-desktop/Home_Desktop.html" class="flex items-center gap-sm shrink-0">
+          <span class="w-2.5 h-2.5 bg-electric-cyan inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-carbon-black tracking-wider uppercase">JEREMIAH</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink hidden xl:inline">/ SYS.03</span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-lg">
+          <a href="../home-desktop/Home_Desktop.html" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Home</a>
+          <a href="../home-desktop/Home_Desktop.html#about" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">About</a>
+          <a href="../home-desktop/Home_Desktop.html#expertise" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Expertise</a>
+          <a href="../selected-work/Selected_Work.html" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Selected Work</a>
+          <a href="Career_Journey.html" class="font-label text-label-md text-cyan-ink border-b-2 border-electric-cyan pb-1 uppercase whitespace-nowrap">Career Journey</a>
+          <a href="../faq-contact/FAQ_Contact.html#faq" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Ask Me Anything</a>
+          <a href="../faq-contact/FAQ_Contact.html#contact" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Contact</a>
+        </nav>
+        <a href="../faq-contact/FAQ_Contact.html#contact" class="shrink-0 whitespace-nowrap inline-flex items-center gap-sm px-md py-sm border border-carbon-black text-carbon-black rounded-sm hover:bg-electric-cyan hover:border-electric-cyan transition-colors">
+          <span class="w-1.5 h-1.5 bg-signal-orange inline-block" aria-hidden="true"></span>
+          <span class="font-label text-label-md uppercase">Let&#39;s Talk</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Header -->
+      <section class="border-b border-blueprint-grid bg-blueprint-white py-2xl lg:py-3xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-end">
+          <div class="lg:col-span-8 flex flex-col gap-md">
+            <span class="font-label text-label-md text-slate-ink uppercase">04 / CAREER JOURNEY</span>
+            <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-carbon-black">From statistical foundations to intelligent data platforms.</h1>
+          </div>
+          <p class="lg:col-span-4 font-body text-body-md text-slate-ink">
+            A continuous engineering evolution across statistics, software deployment, business intelligence, and modern lakehouse architecture.
+          </p>
+        </div>
+      </section>
+
+      <!-- Editorial Timeline -->
+      <section class="border-b border-blueprint-grid bg-soft-technical-grey py-2xl lg:py-3xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl">
+          <div class="border-l-2 border-blueprint-grid pl-lg lg:pl-2xl flex flex-col gap-2xl">
+
+            <div class="relative bg-blueprint-white border border-blueprint-grid p-lg lg:p-xl grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-lg items-baseline">
+              <span class="hidden lg:block absolute -left-[41px] top-8 w-4 h-4 bg-blueprint-white border-2 border-carbon-black"></span>
+              <span class="lg:col-span-3 font-label text-label-lg text-cyan-ink">2018–2019</span>
+              <div class="lg:col-span-9 flex flex-col gap-xs">
+                <h2 class="font-title text-headline-md text-carbon-black">Applied Statistics &amp; Analytical Foundations</h2>
+                <p class="font-body text-body-md text-slate-ink">Excel, SAS, SPSS and applied statistics — grounding business questions in rigorous hypothesis testing, variance analysis, and structured spreadsheets.</p>
+              </div>
+            </div>
+
+            <div class="relative bg-blueprint-white border border-blueprint-grid p-lg lg:p-xl grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-lg items-baseline">
+              <span class="hidden lg:block absolute -left-[41px] top-8 w-4 h-4 bg-blueprint-white border-2 border-carbon-black"></span>
+              <span class="lg:col-span-3 font-label text-label-lg text-cyan-ink">2020</span>
+              <div class="lg:col-span-9 flex flex-col gap-xs">
+                <h2 class="font-title text-headline-md text-carbon-black">Programmatic Modelling &amp; Data Collection</h2>
+                <p class="font-body text-body-md text-slate-ink">R, regression modelling, VBA and web scraping — automating repetitive analytical workflows and acquiring external datasets programmatically.</p>
+              </div>
+            </div>
+
+            <div class="relative bg-blueprint-white border border-blueprint-grid p-lg lg:p-xl grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-lg items-baseline">
+              <span class="hidden lg:block absolute -left-[41px] top-8 w-4 h-4 bg-blueprint-white border-2 border-carbon-black"></span>
+              <span class="lg:col-span-3 font-label text-label-lg text-cyan-ink">2021</span>
+              <div class="lg:col-span-9 flex flex-col gap-xs">
+                <h2 class="font-title text-headline-md text-carbon-black">Machine Learning &amp; Experimentation</h2>
+                <p class="font-body text-body-md text-slate-ink">Machine learning and analytical experimentation — evaluating supervised models, feature engineering, and predictive validation frameworks.</p>
+              </div>
+            </div>
+
+            <div class="relative bg-blueprint-white border border-blueprint-grid p-lg lg:p-xl grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-lg items-baseline">
+              <span class="hidden lg:block absolute -left-[41px] top-8 w-4 h-4 bg-blueprint-white border-2 border-carbon-black"></span>
+              <span class="lg:col-span-3 font-label text-label-lg text-cyan-ink">2022</span>
+              <div class="lg:col-span-9 flex flex-col gap-xs">
+                <h2 class="font-title text-headline-md text-carbon-black">Production APIs &amp; Interactive Model Deployment</h2>
+                <p class="font-body text-body-md text-slate-ink">Python, Streamlit, FastAPI and model deployment — turning notebooks into accessible web services and interactive decision tools.</p>
+              </div>
+            </div>
+
+            <div class="relative bg-blueprint-white border border-blueprint-grid p-lg lg:p-xl grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-lg items-baseline">
+              <span class="hidden lg:block absolute -left-[41px] top-8 w-4 h-4 bg-blueprint-white border-2 border-carbon-black"></span>
+              <span class="lg:col-span-3 font-label text-label-lg text-cyan-ink">2023–2024</span>
+              <div class="lg:col-span-9 flex flex-col gap-xs">
+                <h2 class="font-title text-headline-md text-carbon-black">Enterprise BI &amp; Process Automation</h2>
+                <p class="font-body text-body-md text-slate-ink">Business intelligence, analytical solutions and automation — connecting executive Power BI semantic models with Power Automate and Power Apps.</p>
+              </div>
+            </div>
+
+            <div class="relative bg-carbon-black text-blueprint-white border border-carbon-black p-lg lg:p-xl grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-lg items-baseline">
+              <span class="hidden lg:block absolute -left-[41px] top-8 w-4 h-4 bg-signal-orange border-2 border-carbon-black"></span>
+              <span class="lg:col-span-3 font-label text-label-lg text-electric-cyan">2025–Present</span>
+              <div class="lg:col-span-9 flex flex-col gap-xs">
+                <h2 class="font-title text-headline-md text-blueprint-white">Unified Data Platforms &amp; AI-Enabled Systems</h2>
+                <p class="font-body text-body-md text-dark-muted">Modern data platforms, Microsoft Fabric, end-to-end analytics and AI-enabled solutions — architecting complete ecosystems from ingestion to activation.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-carbon-black text-blueprint-white border-t border-blueprint-grid">
+      <div class="max-w-7xl mx-auto px-md lg:px-2xl py-2xl flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-electric-cyan uppercase">JEREMIAH</span>
+          <p class="font-headline text-headline-lg-mobile lg:text-headline-lg text-blueprint-white">From raw data to real-world decisions.</p>
+        </div>
+        <span class="font-label text-label-sm text-dark-muted">© 2026 Jeremiah. Portfolio Design Prototype.</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,11 @@
+{
+  "name": "jayswork-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node preview.mjs",
+    "dev": "npm run build && npm run preview"
+  }
+}

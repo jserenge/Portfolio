@@ -1,0 +1,146 @@
+import {escapeHtml} from './markup.mjs';
+import {renderHero, renderExpertise, renderArchitecture, renderClientExperience, renderTestimonials, renderConsultation} from './consultancy.mjs';
+export {escapeHtml};
+
+export function createPages(base, { contact, career, expertise, faq, projects, certifications, clientExperience, testimonials, formKey }) {
+  const h = escapeHtml;
+  const link = (path = '') => base + path.split('/').map(encodeURIComponent).join('/');
+  const enquiry = link('lets-talk/');
+  const cv = link(contact.cv);
+  const repo = h(contact.github);
+  const linkedIn = h(contact.linkedin);
+  const label = (text) => '<span class="eyebrow">' + h(text) + '</span>';
+  const badge = (text) => '<span class="badge">' + h(text) + '</span>';
+  const angle = '<span aria-hidden="true">↗</span>';
+  const action = (text, href, primary = false) => '<a class="button' + (primary ? ' primary' : '') + '" href="' + href + '">' + h(text) + angle + '</a>';
+  const inline = (text, href) => '<a class="text-link" href="' + href + '">' + h(text) + ' ' + angle + '</a>';
+  const sectionTitle = (tag, title) => label(tag) + '<h2>' + h(title) + '</h2>';
+  const icon = (path) => '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">' + path + '</svg>';
+  const themeIcon = icon('<circle cx="12" cy="12" r="3.75"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2.1 2.1m9.8 9.8L19 19M5 19l2.1-2.1m9.8-9.8L19 5"/>');
+  const menuIcon = icon('<path d="M4 7h16M4 12h16M4 17h16"/>');
+  const navigation = [
+    ['home', 'Home', link()],
+    ['about', 'About', link() + '#about'],
+    ['expertise', 'Expertise', link() + '#expertise'],
+    ['work', 'Selected Work', link('work/')],
+    ['career', 'Career Journey', link('career/')],
+    ['faq', 'Ask Me Anything', link('faq/')],
+    ['talk', 'Let’s Talk', enquiry]
+  ];
+  const logo = '<a class="brand" href="' + link() + '"><i aria-hidden="true"></i><span>JAYSWORK</span><small>/ SYS.01</small></a>';
+  const cta = () => '<section class="cta blueprint"><div class="shell cta-inner"><div>' + sectionTitle('Project enquiry', 'Let’s talk about what you need.') +
+    '<p>Tell me what you’re building, what’s slowing it down or what decision you need to make.</p></div>' + action("Let's talk", enquiry, true) + '</div></section>';
+  function header(active) {
+    const links = navigation.map(([key, title, href]) => '<a data-nav="' + key + '" href="' + href + '"' + (active === key ? ' aria-current="page"' : '') + '>' + title + '</a>').join('');
+    return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="shell header-inner">' +
+      logo + '<nav id="primary-nav" aria-label="Main navigation">' + links + '</nav><div class="header-actions">' +
+      '<button type="button" class="icon-button theme-toggle" aria-label="Switch to dark theme" hidden>' + themeIcon + '</button>' +
+      '<a class="button nav-cta" href="' + enquiry + '"' + (active === 'talk' ? ' aria-current="page"' : '') + '><i aria-hidden="true"></i> Let’s talk</a>' +
+      '<button type="button" class="icon-button menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation" hidden>' + menuIcon + '</button></div></div></header>';
+  }
+  const footer = '<footer class="site-footer"><div class="shell footer-inner"><div>' + logo + '<p>Data engineering, intelligence and automation.<br>' + h(contact.location) + '</p></div><div class="footer-links">' +
+    inline('GitHub', repo) + inline('LinkedIn', linkedIn) + inline('Archived CV', cv) + '<a href="' + link('design-system/') + '">Design system</a></div></div></footer>';
+  const pageIntro = (eyebrow, title, description) => '<section class="page-intro"><div class="shell intro-grid"><div>' +
+    label(eyebrow) + '<h1>' + h(title) + '</h1></div><p>' + h(description) + '</p></div></section>';
+
+  function flow(steps, title = 'System schematic', id = '') {
+    return '<figure class="schematic"><figcaption>' + label(title) + (id ? label(id) : '') + '</figcaption><ol class="flow" style="--steps:' +
+      steps.length + '">' + steps.map((step, i) => '<li><span class="flow-node">' + label(String(i + 1).padStart(2, '0')) + '<span>' + h(step) + '</span></span></li>').join('') + '</ol></figure>';
+  }
+  function stagePanel(stage, index) {
+    const facts = [['Tools', stage.tools], ['Typical deliverables', stage.deliverables], ['Business value', stage.value], ['Next handoff', stage.next]];
+    return '<section class="stage-panel" role="tabpanel" id="stage-panel-' + index + '" aria-labelledby="stage-tab-' + index + '" tabindex="0"' +
+      (index === 0 ? '' : ' hidden') + '><div>' + label('Stage ' + String(index + 1).padStart(2, '0')) + '<h3>' + h(stage.title) + '</h3><p>' + h(stage.purpose) +
+      '</p><div class="stage-disciplines">' + stage.disciplines.map(id => inline(expertise.disciplines.find(item => item.id === id).name, link() + '#' + id)).join('') + '</div></div><dl>' + facts.map(([term, description]) => '<div><dt>' + h(term) + '</dt><dd>' + h(description) + '</dd></div>').join('') + '</dl></section>';
+  }
+
+  const helpers = {link, label, action, inline, sectionTitle};
+  const hero = renderHero(helpers, expertise);
+  const about = '<section id="about" class="section"><div class="shell split"><div>' + sectionTitle('About', 'From disconnected data to better decisions.') + '</div><div class="about-copy">' +
+    '<div class="text-columns"><p>I’m ' + h(contact.name) + ', a data engineer and analytics solutions professional based in ' + h(contact.location) + '. I started with applied statistics and moved into building data pipelines, analytical models and automated decision tools.</p>' +
+    '<p>I work with teams facing fragmented ERP or CRM data, repetitive reporting and inconsistent measures. I start with the decision they need to make, then build and document the data, reporting and automation that support it.</p></div>' +
+    flow(['Raw sources', 'Reliable data', 'Decision tools', 'Operational action'], 'System evolution') +
+    '<div class="actions">' + inline('Explore my career journey', link('career/')) + inline('Archived CV (PDF)', cv) + '</div></div></div></section>';
+  const disciplines = renderExpertise(helpers, expertise);
+  const lifecycle = '<section id="process" class="section"><div class="shell">' + sectionTitle('Data lifecycle', 'From raw ingestion to operational action.') +
+    '<div class="lifecycle"><div class="stage-tabs" role="tablist" aria-label="Data lifecycle stages">' + expertise.lifecycle.map((stage, i) =>
+      '<button type="button" role="tab" id="stage-tab-' + i + '" aria-controls="stage-panel-' + i + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) +
+      '"><small>' + String(i + 1).padStart(2, '0') + '</small>' + h(stage.name) + '</button>').join('') + '</div>' + expertise.lifecycle.map(stagePanel).join('') +
+    '<noscript><style>.stage-panel[hidden]{display:grid!important}.stage-tabs{display:none!important}</style></noscript></div></div></section>';
+  const ecosystem = renderArchitecture(helpers);
+  const clients = renderClientExperience(helpers, clientExperience);
+  const endorsements = renderTestimonials(helpers, testimonials);
+  function projectRow(project) {
+    const destination = link('work/' + project.slug + '/');
+    return '<article class="project-row" data-project data-categories="' + h(project.filters.join(' ')) + '"><div class="project-copy"><div class="row-meta">' +
+      label(project.id + ' / ' + project.stack[0]) + label(project.type) + '</div><h2><a href="' + destination + '">' + h(project.title) + '</a></h2><p>' +
+      h(project.summary) + '</p><div class="project-bottom"><p class="tech">' + h(project.stack.join(' / ')) + '</p>' + inline('Inspect full case study', destination) +
+      '</div></div><div class="project-visual blueprint">' + flow(project.steps, 'Architecture overview') + '</div></article>';
+  }
+  const work = pageIntro('03 / Selected Work', 'Systems built for decision clarity.', 'Explore case studies, architecture, dashboards and workflow prototypes across the data lifecycle.') +
+    '<div class="filters"><div class="shell filter-inner"><div class="filter-buttons" role="group" aria-label="Filter projects by discipline"><button type="button" data-filter="all" aria-pressed="true">All (' + projects.length + ')</button>' +
+    expertise.disciplines.map((item) => '<button type="button" data-filter="' + h(item.id) + '" aria-pressed="false">' + h(item.name) + '</button>').join('') +
+    '</div><p class="sr-only" role="status" data-project-count></p></div></div><section class="section soft" aria-label="Project catalogue"><div class="shell project-list">' +
+    projects.map(projectRow).join('') + '</div></section>' + clients + endorsements + cta();
+  function projectPage(project) {
+    const evidence = project.links.map(({label: text, path, url}) => inline(text, path ? link(path) : h(url))).join('');
+    const tags = project.stack.map(badge).join('');
+    const visuals = (project.visuals ?? []).map(({path, alt, caption}) =>
+      '<figure class="case-image"><img src="' + link(path) + '" loading="lazy" alt="' + h(alt) + '">' + (caption ? '<figcaption>' + h(caption) + '</figcaption>' : '') + '</figure>').join('');
+    return '<section class="page-intro case-intro"><div class="shell"><a class="text-link" href="' + link('work/') + '">← Selected work</a><div class="intro-grid"><div>' +
+      label(project.id + ' / ' + project.type) + '<h1>' + h(project.title) + '</h1><p>' + h(project.summary) + '</p></div><div class="case-stack">' +
+      label('Technology stack') + '<div class="tags">' + tags + '</div></div></div></div></section>' +
+      '<section class="section soft"><div class="shell text-columns"><div>' + sectionTitle('01 / Business problem', 'The problem') + '<p>' + h(project.problem) +
+      '</p></div><div>' + sectionTitle('02 / Solution', 'The approach') + '<p>' + h(project.solution) + '</p></div></div></section>' +
+      '<section class="section"><div class="shell">' + sectionTitle('03 / Technical architecture', 'How the system works') +
+      '<div class="case-diagram blueprint">' + flow(project.steps, 'Data and decision flow', project.id) + '</div><div class="text-columns case-detail"><div><h3>Data sources</h3><p>' +
+      h(project.sources) + '</p></div><div><h3>Implementation methodology</h3><p>' + h(project.method) + '</p></div></div>' + visuals +
+      (evidence ? '<div class="actions case-evidence">' + evidence + '</div>' : '') + '</div></section>' +
+      '<section class="section soft"><div class="shell">' + sectionTitle('04 / Deliverables and impact', 'What the work delivered') + '<div class="detail-grid">' +
+      [['Deliverables', project.deliverables], ['Documented impact', project.impact], ['Lessons learned', project.lesson]].map(([title, body]) =>
+        '<div><h3>' + h(title) + '</h3><p>' + h(body) + '</p></div>').join('') + '</div></div></section>' + cta();
+  }
+
+  const journey = pageIntro('04 / Career Journey', 'From statistical foundations to intelligent data platforms.', 'The progression from applied statistics to repeatable models, production data systems and enterprise decision tools.') +
+    '<section class="section soft" aria-label="Career milestones"><div class="shell"><ol class="timeline">' +
+    career.milestones.map((item) => '<li>' + label(item.period) + '<div><h2>' + h(item.title) + '</h2><p>' + h(item.description) + '</p></div></li>').join('') +
+    '</ol></div></section><section class="section"><div class="shell split"><div>' + sectionTitle('Professional experience', 'Roles and education.') +
+    inline('Archived CV (PDF)', cv) + '</div><div class="career-record">' + [...career.experience.slice().reverse(), career.education].map((item) =>
+      '<article>' + label(item.period) + '<h3>' + h(item.title) + '</h3>' + (item.organization ? '<strong>' + h(item.organization) + '</strong>' : '') +
+      '<p>' + h(item.description) + '</p></article>').join('') + '</div></div></section>' +
+    '<section class="section soft"><div class="shell split"><div>' + sectionTitle('Professional development', 'Credentials.') + '</div><ul class="credentials">' +
+    certifications.map((item) => '<li><strong>' + h(item.name) + '</strong><span>' + h(item.issuer) + '</span></li>').join('') + '</ul></div></section>' + cta();
+
+  const faqPage = '<div id="faq">' + pageIntro('Ask Me Anything', 'Good questions. Straight answers.', 'A guide to scope, timelines, budgets and how I work with teams.') +
+    '<section class="section faq-section" aria-label="Frequently asked questions"><div class="shell faq-layout"><div class="questions">' + faq.map((entry, i) =>
+      '<details' + (i === 0 ? ' open' : '') + '><summary>' + h(entry.question) + '<span aria-hidden="true"></span></summary><p>' + h(entry.answer) +
+      '</p></details>').join('') + '</div><aside class="question-aside"><h2>Have a different question?</h2><p>Tell me what your team needs to do and what’s getting in the way.</p>' +
+      action('Let’s talk', enquiry, true) + '</aside></div></section></div>';
+  const consultation = renderConsultation(helpers, {contact, expertise, formKey});
+  const oldContact = '<div data-legacy-contact data-faq-url="' + link('faq/') + '" data-talk-url="' + enquiry + '">' +
+    pageIntro('Jayswork', 'Let’s talk.', 'You can start a project enquiry or find answers to common questions.') +
+    '<div class="shell actions error-actions">' + action('Let’s talk', enquiry, true) + action('Ask Me Anything', link('faq/')) + '</div></div>';
+
+  const palette = [['Chalk White','#EFEEE8'],['Mist Blue','#DCE8EB'],['Deep Ink','#19252B'],['Electric Cyan','#00B6DB'],['Ember Orange','#FF6238'],['Deep Teal','#0B7A8F'],['Muted Violet','#8064C6']];
+  const system = pageIntro('Design system', 'Jayswork design system', 'The colours, typography and motion used across the portfolio.') +
+    '<section class="section"><div class="shell"><h2>Colour palette</h2><ul class="palette">' +
+    palette.map(([name, hex]) => '<li><span style="--swatch:' + hex + '"></span><strong>' + name + '</strong><code>' + hex + '</code></li>').join('') + '</ul></div></section>' +
+    '<section class="section soft"><div class="shell text-columns"><div><h2>Typography</h2><p class="sample-serif">Source Serif 4</p><p>IBM Plex Sans for body and interface text.</p>' +
+    label('IBM Plex Mono / Technical annotations') + '</div><div><h2>Motion</h2><p>Services orbit in front of and behind the original robot. The legend highlights disciplines, and a pause control and reduced-motion support offer a stationary view.</p><div class="actions">' +
+    inline('View the original branded robot poster', link('media/analytics-engine-1024.webp')) + '</div></div></div></section>';
+
+  return [
+    { route: '', nav: 'home', title: contact.name + ' | Data Engineering, BI & Analytics', description: 'Jeremiah Daniel Serenge builds end-to-end data engineering, business intelligence, machine learning and automation solutions in Nairobi, Kenya.', content: hero + about + disciplines + lifecycle + ecosystem + clients + endorsements + '<div id="contact">' + cta() + '</div>', hero: true },
+    { route: 'work/', nav: 'work', title: 'Selected Work', description: 'Data engineering, business intelligence, data science, AI and automation case studies by Jeremiah Daniel Serenge.', content: work },
+    ...projects.map((project) => ({ route: 'work/' + project.slug + '/', nav: 'work', title: project.title, description: project.summary, content: projectPage(project), project: true })),
+    { route: 'career/', nav: 'career', title: 'Career Journey', description: 'Jeremiah Daniel Serenge’s career in statistics, data engineering, production ML, business intelligence and intelligent data platforms.', content: journey },
+    { route: 'faq/', nav: 'faq', title: 'Ask Me Anything', description: 'Frequently asked questions about analytics projects, scope, pricing and delivery.', content: faqPage },
+    { route: 'lets-talk/', nav: 'talk', title: 'Let’s Talk', description: 'Talk to Jeremiah Daniel Serenge about your data, reporting, machine learning or automation project.', content: consultation },
+    { route: 'contact/', title: 'Let’s Talk', description: 'Find the project enquiry form and answers to common questions.', content: oldContact, noindex: true },
+    { route: 'design-system/', title: 'Jayswork Design System', description: 'Colour, typography, image and motion standards for Jeremiah Daniel Serenge’s portfolio.', content: system },
+    { route: '404.html', title: 'Page not found', description: 'Find your way back to the portfolio.', content: pageIntro('404 / Page not found', 'This page has moved.', 'Explore the home page or look for the case study in Selected Work.') + '<div class="shell actions error-actions">' + action('Home', link(), true) + action('Selected work', link('work/')) + '</div>', noindex: true }
+  ].map((page) => ({
+    ...page,
+    body: header(page.nav) + '<main id="main">' + page.content + '</main>' + footer
+  }));
+}

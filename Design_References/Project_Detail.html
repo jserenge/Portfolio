@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Detail — Jeremiah Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blueprint-white': '#F5F8FA',
+        'soft-technical-grey': '#E6EDF1',
+        'carbon-black': '#17212B',
+        'electric-cyan': '#00BCE4',
+        'signal-orange': '#FF5722',
+        'muted-slate': '#64748B',
+        'slate-ink': '#475569',
+        'cyan-ink': '#00677E',
+        'blueprint-grid': '#D5E3EC',
+        'light-primary': '#17212B',
+        'light-on-primary': '#F5F8FA',
+        'light-surface': '#F5F8FA',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#E6EDF1',
+        'light-on-surface-container': '#17212B',
+        'light-accent': '#00BCE4',
+        'light-on-accent': '#17212B',
+        'light-highlight': '#FF5722',
+        'light-on-highlight': '#17212B',
+        'light-outline': '#D5E3EC',
+        'light-muted': '#64748B',
+        'dark-primary': '#00BCE4',
+        'dark-on-primary': '#17212B',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F5F8FA',
+        'dark-surface-container': '#212E3B',
+        'dark-on-surface-container': '#F5F8FA',
+        'dark-accent': '#00BCE4',
+        'dark-on-accent': '#17212B',
+        'dark-highlight': '#FF5722',
+        'dark-on-highlight': '#17212B',
+        'dark-outline': '#2C3B4A',
+        'dark-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'blueprint-draw': '900ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'blueprint-draw': '100ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'blueprint-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-blueprint-white text-carbon-black font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Shell -->
+    <header class="sticky top-0 z-40 bg-blueprint-white border-b border-blueprint-grid">
+      <div class="max-w-7xl mx-auto px-md lg:px-2xl h-20 flex items-center justify-between gap-lg">
+        <a href="../home-desktop/Home_Desktop.html" class="flex items-center gap-sm shrink-0">
+          <span class="w-2.5 h-2.5 bg-electric-cyan inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-carbon-black tracking-wider uppercase">JEREMIAH</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink hidden xl:inline">/ PRJ-01</span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-lg">
+          <a href="../home-desktop/Home_Desktop.html" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Home</a>
+          <a href="../home-desktop/Home_Desktop.html#about" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">About</a>
+          <a href="../home-desktop/Home_Desktop.html#expertise" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Expertise</a>
+          <a href="../selected-work/Selected_Work.html" class="font-label text-label-md text-cyan-ink border-b-2 border-electric-cyan pb-1 uppercase whitespace-nowrap">Selected Work</a>
+          <a href="../career-journey/Career_Journey.html" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Career Journey</a>
+          <a href="../faq-contact/FAQ_Contact.html#faq" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Ask Me Anything</a>
+          <a href="../faq-contact/FAQ_Contact.html#contact" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Contact</a>
+        </nav>
+        <a href="../faq-contact/FAQ_Contact.html#contact" class="shrink-0 whitespace-nowrap inline-flex items-center gap-sm px-md py-sm border border-carbon-black text-carbon-black rounded-sm hover:bg-electric-cyan hover:border-electric-cyan transition-colors">
+          <span class="w-1.5 h-1.5 bg-signal-orange inline-block" aria-hidden="true"></span>
+          <span class="font-label text-label-md uppercase">Let&#39;s Talk</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Project Overview Header -->
+      <section class="border-b border-blueprint-grid bg-blueprint-white py-2xl lg:py-3xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl flex flex-col gap-xl">
+          <a href="../selected-work/Selected_Work.html" class="font-label text-label-md text-slate-ink hover:text-cyan-ink self-start">← Back to Selected Work</a>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-end">
+            <div class="lg:col-span-8 flex flex-col gap-md">
+              <span class="font-label text-label-md text-cyan-ink uppercase">CASE STUDY PRJ-01 // [CLIENT PLACEHOLDER]</span>
+              <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-carbon-black">Enterprise Lakehouse &amp; Executive Margin Cockpit</h1>
+              <p class="font-body text-body-lg text-slate-ink max-w-2xl">
+                End-to-end Microsoft Fabric data engineering and Power BI semantic architecture designed to unify multi-system sales, inventory, and financial reporting.
+              </p>
+            </div>
+            <div class="lg:col-span-4 border border-blueprint-grid bg-soft-technical-grey p-lg flex flex-col gap-sm">
+              <span class="font-label text-label-sm text-slate-ink uppercase">PROJECT METADATA</span>
+              <div class="flex justify-between gap-sm border-b border-blueprint-grid pb-xs font-body text-body-sm">
+                <span class="text-slate-ink">Domain</span>
+                <span class="text-carbon-black">Data Engineering &amp; BI</span>
+              </div>
+              <div class="flex justify-between gap-sm border-b border-blueprint-grid pb-xs font-body text-body-sm">
+                <span class="text-slate-ink">Timeline</span>
+                <span class="text-carbon-black">[Timeline Placeholder]</span>
+              </div>
+              <div class="flex justify-between gap-sm font-body text-body-sm">
+                <span class="text-slate-ink">Role</span>
+                <span class="text-carbon-black">Lead Architect &amp; Developer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Business Problem & 3. Proposed Solution -->
+      <section class="border-b border-blueprint-grid bg-soft-technical-grey py-2xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl grid grid-cols-1 lg:grid-cols-2 gap-xl">
+          <div class="bg-blueprint-white border border-blueprint-grid p-lg lg:p-2xl flex flex-col gap-md">
+            <span class="font-label text-label-md text-carbon-black uppercase flex items-center gap-xs"><span class="w-1.5 h-1.5 bg-signal-orange inline-block"></span>02 / BUSINESS PROBLEM</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">Fragmented spreadsheets and conflicting KPIs.</h2>
+            <p class="font-body text-body-md text-slate-ink">
+              Operational teams relied on manual CSV exports from ERP and CRM systems, resulting in duplicated reconciliation effort and inconsistent definitions of gross margin and stock turnover across departments.
+            </p>
+          </div>
+          <div class="bg-blueprint-white border border-blueprint-grid p-lg lg:p-2xl flex flex-col gap-md">
+            <span class="font-label text-label-md text-cyan-ink uppercase">03 / PROPOSED SOLUTION</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">A single governed lakehouse and semantic layer.</h2>
+            <p class="font-body text-body-md text-slate-ink">
+              Implemented an automated Bronze–Silver–Gold medallion pipeline in Microsoft Fabric paired with a certified Power BI star schema, ensuring every executive report draws from the same validated definitions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Technical Architecture -->
+      <section class="border-b border-blueprint-grid bg-blueprint-white py-2xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl flex flex-col gap-xl">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-slate-ink uppercase">04 / TECHNICAL ARCHITECTURE</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">System Blueprint Schematic</h2>
+            </div>
+            <span class="font-label text-label-sm text-slate-ink">SCHEMATIC REF. ARCH-01</span>
+          </div>
+
+          <div class="border border-blueprint-grid bg-soft-technical-grey p-lg lg:p-2xl">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-md items-stretch">
+              <div class="bg-blueprint-white border border-blueprint-grid p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-ink">SOURCES</span>
+                <span class="font-title text-title-md text-carbon-black">ERP / CRM / APIs</span>
+                <span class="font-body text-body-sm text-slate-ink">Incremental extract</span>
+              </div>
+              <div class="bg-blueprint-white border border-blueprint-grid p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-slate-ink">BRONZE LAYER</span>
+                <span class="font-title text-title-md text-carbon-black">OneLake Raw</span>
+                <span class="font-body text-body-sm text-slate-ink">Immutable landing</span>
+              </div>
+              <div class="bg-blueprint-white border border-blueprint-grid p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-cyan-ink">SILVER LAYER</span>
+                <span class="font-title text-title-md text-carbon-black">Delta Cleansing</span>
+                <span class="font-body text-body-sm text-slate-ink">PySpark &amp; SQL checks</span>
+              </div>
+              <div class="bg-blueprint-white border border-electric-cyan p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-cyan-ink">GOLD LAYER</span>
+                <span class="font-title text-title-md text-carbon-black">Star Schema</span>
+                <span class="font-body text-body-sm text-slate-ink">DirectLake semantic</span>
+              </div>
+              <div class="bg-carbon-black text-blueprint-white p-md flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-signal-orange">CONSUMPTION</span>
+                <span class="font-title text-title-md">Power BI &amp; Alerts</span>
+                <span class="font-body text-body-sm text-dark-muted">Executive cockpit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Tools & Technologies + 6. Implementation Approach -->
+      <section class="border-b border-blueprint-grid bg-soft-technical-grey py-2xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl">
+          <div class="lg:col-span-5 bg-blueprint-white border border-blueprint-grid p-lg lg:p-2xl flex flex-col gap-md">
+            <span class="font-label text-label-md text-slate-ink uppercase">05 / TOOLS &amp; TECHNOLOGIES</span>
+            <ul class="divide-y divide-blueprint-grid font-body text-body-md text-carbon-black">
+              <li class="py-sm flex justify-between gap-md"><span class="min-w-0">Platform</span><span class="font-label text-label-md text-slate-ink shrink-0">Microsoft Fabric</span></li>
+              <li class="py-sm flex justify-between gap-md"><span class="min-w-0">Engineering</span><span class="font-label text-label-md text-slate-ink shrink-0">Python, SQL, Delta</span></li>
+              <li class="py-sm flex justify-between gap-md"><span class="min-w-0">Analytics</span><span class="font-label text-label-md text-slate-ink shrink-0">Power BI, DAX</span></li>
+              <li class="py-sm flex justify-between gap-md"><span class="min-w-0">Automation</span><span class="font-label text-label-md text-slate-ink shrink-0">Power Automate</span></li>
+            </ul>
+          </div>
+          <div class="lg:col-span-7 bg-blueprint-white border border-blueprint-grid p-lg lg:p-2xl flex flex-col gap-md">
+            <span class="font-label text-label-md text-slate-ink uppercase">06 / IMPLEMENTATION APPROACH</span>
+            <ol class="flex flex-col gap-md font-body text-body-md text-slate-ink">
+              <li><strong class="text-carbon-black">1. Discovery &amp; Metric Alignment:</strong> Audited existing spreadsheets and locked canonical KPI formulas with finance and operations leads.</li>
+              <li><strong class="text-carbon-black">2. Pipeline &amp; Model Build:</strong> Engineered incremental ingestion notebooks, automated data quality assertions, and a DirectLake star schema.</li>
+              <li><strong class="text-carbon-black">3. Validation &amp; Handover:</strong> Ran parallel reconciliation checks against legacy reports, followed by documentation and stakeholder training.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Results & Business Impact + 8. Visual Demonstration -->
+      <section class="bg-blueprint-white py-2xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl">
+          <div class="lg:col-span-5 border border-blueprint-grid bg-soft-technical-grey p-lg lg:p-2xl flex flex-col gap-md">
+            <span class="font-label text-label-md text-carbon-black uppercase flex items-center gap-xs"><span class="w-1.5 h-1.5 bg-signal-orange inline-block"></span>07 / RESULTS &amp; BUSINESS IMPACT</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">[Verified Impact Placeholder]</h2>
+            <p class="font-body text-body-md text-slate-ink">
+              Actual performance improvements, financial savings, and stakeholder quotes are intentionally omitted until verified project figures are supplied.
+            </p>
+          </div>
+          <div class="lg:col-span-7 border border-blueprint-grid bg-blueprint-white p-lg lg:p-2xl flex flex-col gap-md">
+            <div class="flex items-center justify-between border-b border-blueprint-grid pb-sm">
+              <span class="font-label text-label-md text-slate-ink uppercase">08 / VISUAL DEMONSTRATION</span>
+              <span class="font-label text-label-sm text-cyan-ink">WIREFRAME PREVIEW</span>
+            </div>
+            <div class="bg-soft-technical-grey border border-blueprint-grid p-lg grid grid-cols-1 sm:grid-cols-3 gap-md">
+              <div class="bg-blueprint-white border border-blueprint-grid p-md">
+                <span class="font-label text-label-sm text-slate-ink block">GROSS MARGIN</span>
+                <span class="font-headline text-headline-md text-carbon-black">[Metric Placeholder]</span>
+              </div>
+              <div class="bg-blueprint-white border border-blueprint-grid p-md">
+                <span class="font-label text-label-sm text-slate-ink block">INVENTORY TURN</span>
+                <span class="font-headline text-headline-md text-carbon-black">[Metric Placeholder]</span>
+              </div>
+              <div class="bg-blueprint-white border border-electric-cyan p-md">
+                <span class="font-label text-label-sm text-slate-ink block">PIPELINE HEALTH</span>
+                <span class="font-headline text-headline-md text-cyan-ink">Verified</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-carbon-black text-blueprint-white border-t border-blueprint-grid">
+      <div class="max-w-7xl mx-auto px-md lg:px-2xl py-2xl flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-electric-cyan uppercase">JEREMIAH</span>
+          <p class="font-headline text-headline-lg-mobile lg:text-headline-lg text-blueprint-white">From raw data to real-world decisions.</p>
+        </div>
+        <span class="font-label text-label-sm text-dark-muted">© 2026 Jeremiah. Portfolio Design Prototype.</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

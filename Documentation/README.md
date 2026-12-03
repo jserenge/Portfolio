@@ -1,0 +1,25 @@
+# Jayswork portfolio
+
+The analytics consultancy site uses static HTML, CSS and browser-native JavaScript. A Node.js build produces 25 routes, including the 17 existing case studies and separate Ask Me Anything and Let’s Talk pages. The original site is kept at the repository root.
+
+## Local preview
+
+From the repository root with Node.js 22 or newer, run npm.cmd --prefix Website run dev, then open http://127.0.0.1:4173/Portfolio/. Rebuild with npm.cmd --prefix Website run build when editing content. To choose a different port, set $env:PORTFOLIO_PORT before starting the server.
+
+| Path | Contents |
+| --- | --- |
+| Brand_Assets/ | Original artwork, portrait, asset directories and design system |
+| Design_References/ | Six original Stitch exports and the supplied SYS.01 hero prototype |
+| Animation_References/ | Earlier animation source references and attribution |
+| Portfolio_Content/ | Services, lifecycle, case studies, career, credentials, FAQ, client names and testimonial approvals |
+| Website/ | Static templates, browser scripts, styles and responsive media |
+| Website/dist/ | Generated site for the /Portfolio/ URL prefix |
+| Documentation/Screenshots/ | Review captures for desktop and mobile |
+
+## Source notes
+
+The supplied CV and published portfolio support the career history and project summaries. The CV remains private and the public CV link is labelled as an archive. Project outcomes with numbers are attributed to the CV when the supporting evidence does not include baselines, sample sizes or monitoring periods. The public MoPhones demo may require Streamlit sign-in.
+
+The six organizations in Client Experience were served through Dataposit. Names are displayed as text because approved logos were not supplied. Placeholder testimonial records are excluded from the published HTML.
+
+See [how to maintain the content and orbit](CONTENT_GUIDE.md) and [deployment instructions](DEPLOYMENT.md).

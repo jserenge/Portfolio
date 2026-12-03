@@ -1,0 +1,624 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeremiah — Data Science, Engineering &amp; Analytics Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blueprint-white': '#F5F8FA',
+        'soft-technical-grey': '#E6EDF1',
+        'carbon-black': '#17212B',
+        'electric-cyan': '#00BCE4',
+        'signal-orange': '#FF5722',
+        'muted-slate': '#64748B',
+        'slate-ink': '#475569',
+        'cyan-ink': '#00677E',
+        'blueprint-grid': '#D5E3EC',
+        'light-primary': '#17212B',
+        'light-on-primary': '#F5F8FA',
+        'light-surface': '#F5F8FA',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#E6EDF1',
+        'light-on-surface-container': '#17212B',
+        'light-accent': '#00BCE4',
+        'light-on-accent': '#17212B',
+        'light-highlight': '#FF5722',
+        'light-on-highlight': '#17212B',
+        'light-outline': '#D5E3EC',
+        'light-muted': '#64748B',
+        'dark-primary': '#00BCE4',
+        'dark-on-primary': '#17212B',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F5F8FA',
+        'dark-surface-container': '#212E3B',
+        'dark-on-surface-container': '#F5F8FA',
+        'dark-accent': '#00BCE4',
+        'dark-on-accent': '#17212B',
+        'dark-highlight': '#FF5722',
+        'dark-on-highlight': '#17212B',
+        'dark-outline': '#2C3B4A',
+        'dark-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'blueprint-draw': '900ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'blueprint-draw': '100ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'blueprint-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .blueprint-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(213, 227, 236, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(213, 227, 236, 0.55) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    @keyframes drawLine {
+      from { stroke-dashoffset: 600; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bulbPulse {
+      0%, 100% { opacity: 0.25; transform: scale(0.96); }
+      50% { opacity: 0.55; transform: scale(1.04); }
+    }
+    .anim-draw {
+      stroke-dasharray: 600;
+      stroke-dashoffset: 600;
+      animation: drawLine 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    }
+    .anim-enter {
+      opacity: 0;
+      animation: fadeSlideUp 0.7s cubic-bezier(0.2, 0, 0, 1) 0.1s forwards;
+    }
+    .anim-bulb {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bulbPulse 4s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-draw { animation: none; stroke-dashoffset: 0; }
+      .anim-enter { animation: none; opacity: 1; transform: none; }
+      .anim-bulb { animation: none; opacity: 0.35; }
+      .anim-particle { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-blueprint-white text-carbon-black font-body min-h-[1024px] antialiased selection:bg-electric-cyan selection:text-carbon-black" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navigation Shell -->
+    <header class="sticky top-0 z-40 bg-blueprint-white border-b border-blueprint-grid">
+      <div class="max-w-7xl mx-auto px-md lg:px-2xl h-20 flex items-center justify-between gap-lg">
+        <a href="Home_Desktop.html" class="flex items-center gap-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cyan">
+          <span class="w-2.5 h-2.5 bg-electric-cyan inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-carbon-black tracking-wider uppercase">JEREMIAH</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink hidden xl:inline">/ SYS.01</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-lg">
+          <a href="Home_Desktop.html" data-design-text-token="label-md" class="font-label text-label-md text-cyan-ink border-b-2 border-electric-cyan pb-1 uppercase whitespace-nowrap">Home</a>
+          <a href="#about" data-design-text-token="label-md" class="font-label text-label-md text-carbon-black hover:text-cyan-ink transition-colors duration-state-change uppercase whitespace-nowrap">About</a>
+          <a href="#expertise" data-design-text-token="label-md" class="font-label text-label-md text-carbon-black hover:text-cyan-ink transition-colors duration-state-change uppercase whitespace-nowrap">Expertise</a>
+          <a href="../selected-work/Selected_Work.html" data-design-text-token="label-md" class="font-label text-label-md text-carbon-black hover:text-cyan-ink transition-colors duration-state-change uppercase whitespace-nowrap">Selected Work</a>
+          <a href="../career-journey/Career_Journey.html" data-design-text-token="label-md" class="font-label text-label-md text-carbon-black hover:text-cyan-ink transition-colors duration-state-change uppercase whitespace-nowrap">Career Journey</a>
+          <a href="../faq-contact/FAQ_Contact.html#faq" data-design-text-token="label-md" class="font-label text-label-md text-carbon-black hover:text-cyan-ink transition-colors duration-state-change uppercase whitespace-nowrap">Ask Me Anything</a>
+          <a href="../faq-contact/FAQ_Contact.html#contact" data-design-text-token="label-md" class="font-label text-label-md text-carbon-black hover:text-cyan-ink transition-colors duration-state-change uppercase whitespace-nowrap">Contact</a>
+        </nav>
+
+        <a href="../faq-contact/FAQ_Contact.html#contact" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="secondary" class="shrink-0 whitespace-nowrap inline-flex items-center gap-sm px-md py-sm border border-carbon-black text-carbon-black rounded-sm hover:bg-electric-cyan hover:border-electric-cyan transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cyan">
+          <span class="w-1.5 h-1.5 bg-signal-orange inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Let&#39;s Talk</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 01. HERO SECTION -->
+      <section class="relative border-b border-blueprint-grid blueprint-grid-bg overflow-hidden">
+        <!-- Layered SVG Blueprint Construction Lines & Data Particles -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 820" fill="none" aria-hidden="true">
+          <line x1="80" y1="0" x2="80" y2="820" stroke="#D5E3EC" stroke-width="1" class="anim-draw"></line>
+          <line x1="760" y1="0" x2="760" y2="820" stroke="#D5E3EC" stroke-width="1" class="anim-draw"></line>
+          <line x1="0" y1="680" x2="1440" y2="680" stroke="#D5E3EC" stroke-width="1" class="anim-draw"></line>
+          <path id="data-path-1" d="M 80 140 L 760 140 L 760 320" stroke="#00BCE4" stroke-width="1" stroke-opacity="0.35" class="anim-draw"></path>
+          <circle r="3" fill="#00BCE4" class="anim-particle">
+            <animateMotion dur="7s" repeatCount="indefinite" path="M 80 140 L 760 140 L 760 320"></animateMotion>
+          </circle>
+          <circle cx="760" cy="140" r="4" fill="#F5F8FA" stroke="#00BCE4" stroke-width="1.5"></circle>
+        </svg>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-md lg:px-2xl py-2xl lg:py-3xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+          <!-- Left Column: Editorial Positioning -->
+          <div class="lg:col-span-7 flex flex-col gap-xl anim-enter">
+            <div class="flex flex-wrap items-center gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-carbon-black bg-soft-technical-grey border border-blueprint-grid px-md py-xs tracking-wider uppercase">
+                DATA SCIENCE / ENGINEERING / ANALYTICS
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink">REF.001</span>
+            </div>
+
+            <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-carbon-black text-balance max-w-2xl">
+              Making sense of data. Building what comes next.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-slate-ink text-pretty max-w-xl">
+              I design and build end-to-end analytics solutions — from data ingestion and engineering to business intelligence, machine learning and intelligent automation.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-md pt-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="../selected-work/Selected_Work.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-sm px-lg py-md bg-carbon-black text-blueprint-white rounded-sm border border-carbon-black hover:bg-electric-cyan hover:text-carbon-black hover:border-electric-cyan transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cyan">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore my work →</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="../faq-contact/FAQ_Contact.html#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-sm px-lg py-md bg-blueprint-white text-carbon-black rounded-sm border border-carbon-black hover:border-electric-cyan hover:text-cyan-ink transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cyan">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Let&#39;s build something →</span>
+              </a>
+            </div>
+
+            <!-- Subtle Technical Notebook Annotations -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-lg pt-xl border-t border-blueprint-grid max-w-xl">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink uppercase">DISCIPLINE</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-carbon-black">Full-Lifecycle Data</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink uppercase">ORIENTATION</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-carbon-black">Reproducible Systems</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink uppercase">STATUS</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-carbon-black flex items-center gap-xs">
+                  <span class="w-2 h-2 bg-electric-cyan rounded-full inline-block" aria-hidden="true"></span>
+                  Available for advisory
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Locked Hero Robot Artwork -->
+          <div class="lg:col-span-5 relative flex items-center justify-center">
+            <!-- Separate Orange Light Pulse Layer near Bulb -->
+            <svg class="absolute top-6 left-1/2 -translate-x-1/2 w-56 h-56 pointer-events-none z-0" viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="68" stroke="#FF5722" stroke-width="1" stroke-dasharray="4 6" class="anim-bulb" fill="none"></circle>
+              <circle cx="100" cy="100" r="46" fill="#FF5722" fill-opacity="0.14" class="anim-bulb"></circle>
+            </svg>
+
+            <figure class="relative z-10 w-full max-w-md border border-blueprint-grid bg-blueprint-white p-sm">
+              <div class="flex items-center justify-between gap-sm pb-xs mb-xs border-b border-blueprint-grid">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink whitespace-nowrap">FIG.01 — ANALYTICS ENGINE</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-ink whitespace-nowrap">LOCKED ASSET</span>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8b1NIfQrDfaK0Ad_fbqpKFY9_WCjsC2eYTvImLiY47S7whyJncgiItIVRloYwFBUCoCmh8md9og_UVMm95f7ML-iz1mbKjYQmJLwV0ZJIr16tSy108B01yA2ueCXJnIX9dfvSyv2YFNZC3t39LFwuH2lAWjWaM7EyRDCT8f8gd34jT21jPgZKJ3nl-luhx1UWlg4ZRwf-4EZ8JkGsC9YoaiyHWxQ34tm49n5iLtS74-GEqV4q9Le2bKbt" alt="Blue mechanical robot with a glowing orange light bulb, red mechanical eyes, technical blueprint detailing, and From Data to Decisions labels" class="w-full h-auto object-contain block">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. PROFESSIONAL INTRODUCTION: BEYOND THE DASHBOARD -->
+      <section id="about" class="border-b border-blueprint-grid bg-blueprint-white py-2xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink uppercase">01 / INTRODUCTION</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-carbon-black text-balance">
+              Beyond the dashboard.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col gap-xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-carbon-black text-pretty">
+                My journey began with statistics, spreadsheets and traditional analytical tools. Over time, it evolved into building complete data pipelines, analytical models, intelligent applications and automated decision-support systems.
+              </p>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-slate-ink text-pretty">
+                Today, my work connects data engineering, business intelligence, data science and automation to solve practical business problems.
+              </p>
+            </div>
+
+            <!-- Simple Visual Representation of the Data Lifecycle -->
+            <div class="border border-blueprint-grid bg-soft-technical-grey p-lg">
+              <div class="flex flex-wrap items-center justify-between gap-sm pb-md mb-md border-b border-blueprint-grid">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-carbon-black uppercase">SYSTEM EVOLUTION SCHEMATIC</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink">RAW INPUTS → OPERATIONAL ACTION</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+                <div class="bg-blueprint-white border border-blueprint-grid p-md flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink">01 / FOUNDATION</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-carbon-black">Raw Sources</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-ink">ERPs, APIs, spreadsheets, operational logs</span>
+                </div>
+                <div class="bg-blueprint-white border border-blueprint-grid p-md flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink">02 / STRUCTURE</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-carbon-black">Data Pipelines</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-ink">Lakehouse models, governed semantics</span>
+                </div>
+                <div class="bg-blueprint-white border border-electric-cyan p-md flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-cyan-ink">03 / INTELLIGENCE</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-carbon-black">Models &amp; BI</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-slate-ink">Forecasting, NLP, executive telemetry</span>
+                </div>
+                <div class="bg-carbon-black text-blueprint-white border border-carbon-black p-md flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-signal-orange">04 / OUTCOME</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-blueprint-white">Decisions</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-blueprint-grid">Alerts, workflows, automated actions</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. AREAS OF EXPERTISE (Numbered Editorial Rows) -->
+      <section id="expertise" class="border-b border-blueprint-grid bg-soft-technical-grey py-2xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl flex flex-col gap-2xl">
+          <div class="flex flex-wrap items-end justify-between gap-md border-b border-blueprint-grid pb-lg">
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink uppercase">02 / AREAS OF EXPERTISE</span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-carbon-black">Six disciplines, one connected practice.</h2>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink">INDEX 01—06</span>
+          </div>
+
+          <div class="divide-y divide-blueprint-grid border-b border-blueprint-grid bg-blueprint-white px-md lg:px-xl">
+            <div class="py-xl grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-lg items-baseline group">
+              <span data-design-text-token="label-lg" class="lg:col-span-1 font-label text-label-lg text-cyan-ink">01</span>
+              <h3 data-design-text-token="headline-md" class="lg:col-span-4 font-title text-headline-md text-carbon-black group-hover:text-cyan-ink transition-colors duration-state-change">Data Engineering</h3>
+              <p data-design-text-token="body-md" class="lg:col-span-6 font-body text-body-md text-slate-ink">Data ingestion, API integration, ETL/ELT, data warehouses, lakehouses and scalable data pipelines.</p>
+              <span data-design-text-token="label-sm" class="lg:col-span-1 font-label text-label-sm text-slate-ink lg:text-right">INFRA</span>
+            </div>
+
+            <div class="py-xl grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-lg items-baseline group">
+              <span data-design-text-token="label-lg" class="lg:col-span-1 font-label text-label-lg text-cyan-ink">02</span>
+              <h3 data-design-text-token="headline-md" class="lg:col-span-4 font-title text-headline-md text-carbon-black group-hover:text-cyan-ink transition-colors duration-state-change">Business Intelligence</h3>
+              <p data-design-text-token="body-md" class="lg:col-span-6 font-body text-body-md text-slate-ink">Executive dashboards, semantic modelling, DAX, performance monitoring and decision-support systems.</p>
+              <span data-design-text-token="label-sm" class="lg:col-span-1 font-label text-label-sm text-slate-ink lg:text-right">BI</span>
+            </div>
+
+            <div class="py-xl grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-lg items-baseline group">
+              <span data-design-text-token="label-lg" class="lg:col-span-1 font-label text-label-lg text-cyan-ink">03</span>
+              <h3 data-design-text-token="headline-md" class="lg:col-span-4 font-title text-headline-md text-carbon-black group-hover:text-cyan-ink transition-colors duration-state-change">Data Science</h3>
+              <p data-design-text-token="body-md" class="lg:col-span-6 font-body text-body-md text-slate-ink">Statistical modelling, exploratory analysis, forecasting, predictive analytics and machine learning.</p>
+              <span data-design-text-token="label-sm" class="lg:col-span-1 font-label text-label-sm text-slate-ink lg:text-right">ML</span>
+            </div>
+
+            <div class="py-xl grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-lg items-baseline group">
+              <span data-design-text-token="label-lg" class="lg:col-span-1 font-label text-label-lg text-cyan-ink">04</span>
+              <h3 data-design-text-token="headline-md" class="lg:col-span-4 font-title text-headline-md text-carbon-black group-hover:text-cyan-ink transition-colors duration-state-change">AI &amp; Intelligent Systems</h3>
+              <p data-design-text-token="body-md" class="lg:col-span-6 font-body text-body-md text-slate-ink">Natural language processing, recommendation systems, LLM integration and intelligent business applications.</p>
+              <span data-design-text-token="label-sm" class="lg:col-span-1 font-label text-label-sm text-carbon-black lg:text-right flex items-center lg:justify-end gap-xs"><span class="w-1.5 h-1.5 bg-signal-orange inline-block"></span>AI</span>
+            </div>
+
+            <div class="py-xl grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-lg items-baseline group">
+              <span data-design-text-token="label-lg" class="lg:col-span-1 font-label text-label-lg text-cyan-ink">05</span>
+              <h3 data-design-text-token="headline-md" class="lg:col-span-4 font-title text-headline-md text-carbon-black group-hover:text-cyan-ink transition-colors duration-state-change">Automation</h3>
+              <p data-design-text-token="body-md" class="lg:col-span-6 font-body text-body-md text-slate-ink">Workflow automation, KPI-based alerts, low-code applications and operational process improvement.</p>
+              <span data-design-text-token="label-sm" class="lg:col-span-1 font-label text-label-sm text-slate-ink lg:text-right">OPS</span>
+            </div>
+
+            <div class="py-xl grid grid-cols-1 lg:grid-cols-12 gap-md lg:gap-lg items-baseline group">
+              <span data-design-text-token="label-lg" class="lg:col-span-1 font-label text-label-lg text-cyan-ink">06</span>
+              <h3 data-design-text-token="headline-md" class="lg:col-span-4 font-title text-headline-md text-carbon-black group-hover:text-cyan-ink transition-colors duration-state-change">Analytics Consulting</h3>
+              <p data-design-text-token="body-md" class="lg:col-span-6 font-body text-body-md text-slate-ink">Requirements gathering, analytical solution architecture, stakeholder engagement and translating business challenges into technical solutions.</p>
+              <span data-design-text-token="label-sm" class="lg:col-span-1 font-label text-label-sm text-slate-ink lg:text-right">ARCH</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. THE COMPLETE DATA LIFECYCLE (Interactive Technical Schematic) -->
+      <section class="border-b border-blueprint-grid bg-blueprint-white py-2xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl flex flex-col gap-2xl">
+          <div class="flex flex-wrap items-end justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink uppercase">03 / THE COMPLETE DATA LIFECYCLE</span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-carbon-black">From raw ingestion to operational action.</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink">SELECT A STAGE TO INSPECT</span>
+          </div>
+
+          <!-- 6-Stage Interactive Schematic Strip -->
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border border-blueprint-grid bg-soft-technical-grey divide-y md:divide-y-0 md:divide-x divide-blueprint-grid" role="tablist" aria-label="Data lifecycle stages">
+            <button type="button" data-stage="0" class="lifecycle-tab p-lg text-left bg-carbon-black text-blueprint-white transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cyan">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-electric-cyan block mb-xs">01</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">INGEST</span>
+            </button>
+            <button type="button" data-stage="1" class="lifecycle-tab p-lg text-left bg-blueprint-white text-carbon-black hover:bg-soft-technical-grey transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cyan">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink block mb-xs">02</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">ENGINEER</span>
+            </button>
+            <button type="button" data-stage="2" class="lifecycle-tab p-lg text-left bg-blueprint-white text-carbon-black hover:bg-soft-technical-grey transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cyan">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink block mb-xs">03</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">ANALYSE</span>
+            </button>
+            <button type="button" data-stage="3" class="lifecycle-tab p-lg text-left bg-blueprint-white text-carbon-black hover:bg-soft-technical-grey transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cyan">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink block mb-xs">04</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">MODEL</span>
+            </button>
+            <button type="button" data-stage="4" class="lifecycle-tab p-lg text-left bg-blueprint-white text-carbon-black hover:bg-soft-technical-grey transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cyan">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink block mb-xs">05</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">DEPLOY</span>
+            </button>
+            <button type="button" data-stage="5" class="lifecycle-tab p-lg text-left bg-blueprint-white text-carbon-black hover:bg-soft-technical-grey transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cyan">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-cyan-ink block mb-xs">06</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">ACTIVATE</span>
+            </button>
+          </div>
+
+          <!-- Schematic Detail Panel -->
+          <div id="lifecycle-detail" class="border border-blueprint-grid bg-soft-technical-grey p-lg lg:p-2xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-md">
+              <span id="stage-code" data-design-text-token="label-md" class="font-label text-label-md text-cyan-ink uppercase">STAGE 01 // INGESTION LAYER</span>
+              <h3 id="stage-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">Connecting fragmented source systems reliably.</h3>
+              <p id="stage-desc" data-design-text-token="body-lg" class="font-body text-body-lg text-slate-ink max-w-2xl">
+                Automated extraction from ERPs, CRMs, REST APIs, and operational spreadsheets with schema validation and incremental sync.
+              </p>
+            </div>
+            <div class="lg:col-span-5 lg:border-l border-blueprint-grid lg:pl-xl flex flex-col gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink uppercase">CORE CAPABILITIES</span>
+              <ul id="stage-caps" class="flex flex-col gap-xs font-label text-label-md text-carbon-black">
+                <li>• API &amp; Webhook Connectors</li>
+                <li>• Incremental Batch &amp; CDC Sync</li>
+                <li>• Source Schema Auditing</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. TECHNOLOGY ECOSYSTEM -->
+      <section class="border-b border-blueprint-grid bg-soft-technical-grey py-2xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl flex flex-col gap-2xl">
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink uppercase">04 / TECHNOLOGY ECOSYSTEM</span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-carbon-black">Tools organized by capability.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+            <div class="bg-blueprint-white border border-blueprint-grid p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-blueprint-grid pb-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-carbon-black uppercase">Engineering</span>
+                <span class="material-symbols-outlined text-slate-ink text-title-md" aria-hidden="true">database</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-ink">SQL, Python, Microsoft Fabric, APIs, Delta Lakehouse</p>
+            </div>
+
+            <div class="bg-blueprint-white border border-blueprint-grid p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-blueprint-grid pb-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-carbon-black uppercase">Analytics</span>
+                <span class="material-symbols-outlined text-slate-ink text-title-md" aria-hidden="true">analytics</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-ink">Power BI, DAX, Excel, R, SAS, SPSS</p>
+            </div>
+
+            <div class="bg-blueprint-white border border-blueprint-grid p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-blueprint-grid pb-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-carbon-black uppercase">Machine Learning</span>
+                <span class="material-symbols-outlined text-slate-ink text-title-md" aria-hidden="true">neurology</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-ink">Python, scikit-learn, forecasting, NLP</p>
+            </div>
+
+            <div class="bg-blueprint-white border border-blueprint-grid p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-blueprint-grid pb-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-carbon-black uppercase">Deployment</span>
+                <span class="material-symbols-outlined text-slate-ink text-title-md" aria-hidden="true">deployed_code</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-ink">FastAPI, Streamlit, Docker</p>
+            </div>
+
+            <div class="bg-blueprint-white border border-blueprint-grid p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-blueprint-grid pb-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-carbon-black uppercase">Automation</span>
+                <span class="material-symbols-outlined text-slate-ink text-title-md" aria-hidden="true">bolt</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-ink">Power Apps, Power Automate</p>
+            </div>
+
+            <div class="bg-blueprint-white border border-blueprint-grid p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-blueprint-grid pb-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-carbon-black uppercase">AI</span>
+                <span class="material-symbols-outlined text-signal-orange text-title-md" aria-hidden="true">lightbulb</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-slate-ink">LLM integration and intelligent analytical systems</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. EDITORIAL CLOSING CTA -->
+      <section class="bg-blueprint-white py-2xl lg:py-section">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-xl">
+          <div class="flex flex-col gap-md max-w-2xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-carbon-black uppercase flex items-center gap-xs">
+              <span class="w-2 h-2 bg-signal-orange inline-block" aria-hidden="true"></span>
+              05 / NEXT STEP
+            </span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-carbon-black">Have data. Need direction?</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-slate-ink">
+              Whether you&#39;re building your first dashboard, modernizing your data infrastructure or exploring what AI can do for your business, let&#39;s talk.
+            </p>
+          </div>
+          <div class="flex items-center gap-md">
+            <a href="../faq-contact/FAQ_Contact.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-sm px-lg py-md bg-carbon-black text-blueprint-white rounded-sm border border-carbon-black hover:bg-electric-cyan hover:text-carbon-black hover:border-electric-cyan transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-cyan">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Start a project enquiry →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Shell -->
+    <footer class="bg-carbon-black text-blueprint-white border-t border-blueprint-grid">
+      <div class="max-w-7xl mx-auto px-md lg:px-2xl py-2xl flex flex-col gap-xl">
+        <div class="flex flex-col lg:flex-row items-start justify-between gap-2xl pb-xl border-b border-dark-outline">
+          <div class="flex flex-col gap-sm max-w-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-electric-cyan uppercase">JEREMIAH // ANALYTICS &amp; ENGINEERING</span>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-blueprint-white">
+              From raw data to real-world decisions.
+            </p>
+          </div>
+          <div class="flex gap-3xl">
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted uppercase">Navigation</span>
+              <a href="Home_Desktop.html" class="font-body text-body-sm text-blueprint-white hover:text-electric-cyan">Home</a>
+              <a href="../selected-work/Selected_Work.html" class="font-body text-body-sm text-blueprint-white hover:text-electric-cyan">Selected Work</a>
+              <a href="../career-journey/Career_Journey.html" class="font-body text-body-sm text-blueprint-white hover:text-electric-cyan">Career Journey</a>
+              <a href="../faq-contact/FAQ_Contact.html" class="font-body text-body-sm text-blueprint-white hover:text-electric-cyan">FAQ &amp; Contact</a>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted uppercase">Connect</span>
+              <a href="mailto:hello@jeremiah-analytics.placeholder" class="font-body text-body-sm text-blueprint-white hover:text-electric-cyan">Email</a>
+              <a href="#linkedin-placeholder" class="font-body text-body-sm text-blueprint-white hover:text-electric-cyan">LinkedIn</a>
+              <a href="#github-placeholder" class="font-body text-body-sm text-blueprint-white hover:text-electric-cyan">GitHub</a>
+              <a href="../design-system/Design_System.html" class="font-body text-body-sm text-electric-cyan hover:underline">Design System</a>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted">© 2026 Jeremiah. Portfolio Design Prototype.</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted">BLUEPRINT WHITE / CARBON BLACK / ELECTRIC CYAN</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var stages = [
+        {
+          code: "STAGE 01 // INGESTION LAYER",
+          title: "Connecting fragmented source systems reliably.",
+          desc: "Automated extraction from ERPs, CRMs, REST APIs, and operational spreadsheets with schema validation and incremental sync.",
+          caps: ["API & Webhook Connectors", "Incremental Batch & CDC Sync", "Source Schema Auditing"]
+        },
+        {
+          code: "STAGE 02 // ENGINEERING LAYER",
+          title: "Structuring raw records into governed lakehouses.",
+          desc: "Medallion architecture, SQL and Python transformations, and Microsoft Fabric pipelines built for reproducibility and scale.",
+          caps: ["ETL / ELT Pipelines", "Delta Lakehouse Modelling", "Data Quality & Lineage"]
+        },
+        {
+          code: "STAGE 03 // ANALYTICAL LAYER",
+          title: "Turning curated datasets into executive clarity.",
+          desc: "Semantic modelling, DAX measures, and decision-support dashboards that establish a single source of truth.",
+          caps: ["Executive Power BI", "Semantic Star Schemas", "KPI & Variance Telemetry"]
+        },
+        {
+          code: "STAGE 04 // MODELLING LAYER",
+          title: "Forecasting, classifying, and uncovering patterns.",
+          desc: "Statistical inference, time-series forecasting, NLP, and recommendation engines tailored to real business constraints.",
+          caps: ["Predictive Forecasting", "NLP & Classification", "Recommendation Logic"]
+        },
+        {
+          code: "STAGE 05 // DEPLOYMENT LAYER",
+          title: "Shipping models into dependable production tools.",
+          desc: "Packaging analytical services with FastAPI, Streamlit, and Docker so teams can interact with intelligence directly.",
+          caps: ["FastAPI Microservices", "Interactive Streamlit Apps", "Containerized Delivery"]
+        },
+        {
+          code: "STAGE 06 // ACTIVATION LAYER",
+          title: "Analytics must result in measurable business action.",
+          desc: "Closing the loop with automated KPI alerts, workflow triggers, recommendations, and clear operational decisions.",
+          caps: ["Automated KPI Alerts", "Power Automate Workflows", "Decision-Support Actions"]
+        }
+      ];
+
+      var tabs = document.querySelectorAll(".lifecycle-tab");
+      var codeEl = document.getElementById("stage-code");
+      var titleEl = document.getElementById("stage-title");
+      var descEl = document.getElementById("stage-desc");
+      var capsEl = document.getElementById("stage-caps");
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var idx = parseInt(tab.getAttribute("data-stage"), 10);
+          var data = stages[idx];
+          tabs.forEach(function (t) {
+            t.classList.remove("bg-carbon-black", "text-blueprint-white");
+            t.classList.add("bg-blueprint-white", "text-carbon-black");
+          });
+          tab.classList.remove("bg-blueprint-white", "text-carbon-black");
+          tab.classList.add("bg-carbon-black", "text-blueprint-white");
+          codeEl.textContent = data.code;
+          titleEl.textContent = data.title;
+          descEl.textContent = data.desc;
+          capsEl.innerHTML = data.caps.map(function (c) {
+            return "<li>&bull; " + c + "</li>";
+          }).join("");
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,50 @@
+[
+  {
+    "question": "What types of businesses do you work with?",
+    "answer": "I work with teams that need more reliable visibility across sales, finance, inventory or operations. That includes teams consolidating several systems, replacing manual reporting or moving an analytics idea into production."
+  },
+  {
+    "question": "Can you connect multiple ERP and CRM systems?",
+    "answer": "Yes. I assess the available APIs, database access and exports, agree how to reconcile shared records and validate how the data will be refreshed."
+  },
+  {
+    "question": "Can you work with our existing infrastructure?",
+    "answer": "Yes. Discovery starts with your systems, access rules, skills and operating budget. We identify which parts can be reused and where changes would deliver value."
+  },
+  {
+    "question": "Do we need Microsoft Fabric or Power BI?",
+    "answer": "That depends on what you need to integrate, who operates it and which licenses you already hold. I can recommend Microsoft, open-source or mixed environments according to those constraints."
+  },
+  {
+    "question": "Can you build a completely open-source solution?",
+    "answer": "Yes, where it meets your needs. Options include Python, PostgreSQL, Apache Spark, Metabase and Docker. We compare licensing, hosting, support and maintenance before deciding."
+  },
+  {
+    "question": "How long does a typical project take?",
+    "answer": "Discovery establishes an estimate. A focused report with ready data can move faster than a multi-system platform that needs security review, cleanup, testing and handover. The plan accounts for integration complexity, infrastructure, scope and stakeholder availability."
+  },
+  {
+    "question": "How much does a project cost?",
+    "answer": "I propose a quotation after reviewing the data, integrations, scope and infrastructure. The proposal identifies deliverables, assumptions, milestones, licensing and any agreed support."
+  },
+  {
+    "question": "Can you automate our existing reporting?",
+    "answer": "Yes. I map the manual steps, agree the business rules and automate suitable refreshes, distribution, approvals or alerts with traceable exceptions."
+  },
+  {
+    "question": "Can you deploy and maintain machine learning models?",
+    "answer": "I can scope versioned deployment, reproducible evaluation, uptime and drift monitoring, and retraining or rollback criteria. Ongoing support is agreed during discovery."
+  },
+  {
+    "question": "How do you handle data security and confidentiality?",
+    "answer": "We agree what information is needed, who may access it and how it will be handled. I work with approved environments and least-privilege access. Share a description or redacted sample during discovery."
+  },
+  {
+    "question": "Will our team receive documentation and training?",
+    "answer": "Handover can include data definitions, architecture notes, runbooks and walkthroughs tailored to the teams that use and maintain the system."
+  },
+  {
+    "question": "What happens after project delivery?",
+    "answer": "We review adoption, confirm ownership and close out the agreed deliverables. Monitoring, ongoing support and future improvements can be scoped separately."
+  }
+]
