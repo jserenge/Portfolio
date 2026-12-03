@@ -17,6 +17,8 @@ Thumbs.db
 # Portfolio build and local QA tools
 Website/dist/
 .portfolio-tools/
+FontshareKit-2612000335/
+Website/public/fonts/satoshi/
 
 # Supplied third-party reference is kept locally pending licence confirmation
 Animation_References/FluidTrail.tsx

@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - codex/jayswork-blueprint-redesign
+      - codex/applied-ml-portfolio
   workflow_dispatch:
 
 permissions:

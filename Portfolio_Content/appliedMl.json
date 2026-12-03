@@ -1,0 +1,538 @@
+{
+  "featured": [
+    "customer-segmentation",
+    "pareto-cost-intelligence",
+    "predictive-sales-forecasting",
+    "student-course-recommendation",
+    "als-product-recommendation",
+    "sentiment-demographic-intelligence",
+    "customer-churn-acquisition"
+  ],
+  "phases": [
+    {
+      "name": "Ingest & integrate",
+      "group": "01 / Data & features",
+      "title": "Bring source records into a repeatable pipeline.",
+      "description": "Fabric Data Factory can ingest ERP, CRM, API and file data. Validate keys and freshness, record lineage and handle retries before source data reaches the Lakehouse.",
+      "output": "Versioned source snapshots and ingestion audit logs."
+    },
+    {
+      "name": "Store in the Lakehouse",
+      "group": "01 / Data & features",
+      "title": "Create a governed foundation for training and scoring.",
+      "description": "Store raw and curated Delta tables in a Fabric Lakehouse on OneLake. Apply permissions and capture the table versions used by training and inference.",
+      "output": "Curated, access-controlled Lakehouse tables."
+    },
+    {
+      "name": "Engineer features",
+      "group": "01 / Data & features",
+      "title": "Build reusable features with Apache Spark and PySpark.",
+      "description": "Define joins, aggregates and point-in-time windows in versioned PySpark transformations. Check missing values and leakage, and reuse the feature logic for scoring.",
+      "output": "Versioned feature transformations and quality checks."
+    },
+    {
+      "name": "Develop models",
+      "group": "02 / Train & register",
+      "title": "Compare candidate models against a baseline.",
+      "description": "Use the model and validation split that suit the problem. For example, evaluate time-series candidates chronologically and measure performance by business segment.",
+      "output": "Baseline, candidate models and evaluation datasets."
+    },
+    {
+      "name": "Track experiments",
+      "group": "02 / Train & register",
+      "title": "Record what produced each result.",
+      "description": "Use MLflow to log parameters, metrics, datasets, code references and artifacts. Keep dependencies and the feature snapshot traceable so runs can be reproduced.",
+      "output": "Comparable MLflow runs with lineage."
+    },
+    {
+      "name": "Evaluate & register",
+      "group": "02 / Train & register",
+      "title": "Approve a reproducible model version.",
+      "description": "Review holdout performance, segment behaviour and failure cases before registering a model version. Record its input signature and approval criteria.",
+      "output": "Registered model version, evaluation evidence and rollback target."
+    },
+    {
+      "name": "Run production inference",
+      "group": "03 / Score & operate",
+      "title": "Deliver scheduled scores or serve requests on demand.",
+      "description": "A scheduled Fabric pipeline can score Lakehouse data and write predictions to governed tables. Use a real-time endpoint, such as FastAPI in Docker, when a decision needs an immediate response.",
+      "output": "Versioned predictions for downstream use, with timestamps and model lineage."
+    },
+    {
+      "name": "Monitor performance",
+      "group": "03 / Score & operate",
+      "title": "Watch the pipeline and the model after release.",
+      "description": "Track run success, data freshness, response latency where relevant and model quality once observed outcomes arrive. Define owners and escalation thresholds.",
+      "output": "Operational dashboard, alerts and known failure thresholds."
+    },
+    {
+      "name": "Assess drift",
+      "group": "03 / Score & operate",
+      "title": "Detect changes in inputs or prediction quality.",
+      "description": "Compare feature and score distributions with a reference period. Check outcomes and business context before treating a shift as a reason to retrain.",
+      "output": "Drift assessment with affected cohorts and triage notes."
+    },
+    {
+      "name": "Retrain & version",
+      "group": "04 / Improve & activate",
+      "title": "Use monitoring evidence to improve the next version.",
+      "description": "Feed alerts and observed outcomes back into model evaluation. Retrain with approved data, compare the candidate with the incumbent, and promote or roll back against agreed criteria.",
+      "output": "Reviewed model version and a traceable release record."
+    },
+    {
+      "name": "Integrate with BI",
+      "group": "04 / Improve & activate",
+      "title": "Make predictions available in operational reporting.",
+      "description": "Expose governed prediction tables through a Power BI semantic model where appropriate. Show score dates and business context so teams can interpret predictions correctly.",
+      "output": "Refreshable Power BI reporting and traceable prediction history."
+    },
+    {
+      "name": "Activate workflows",
+      "group": "04 / Improve & activate",
+      "title": "Put predictions where decisions happen.",
+      "description": "Use applications, APIs, Power Apps or Power Automate to route recommendations, alerts or approvals. Capture the decisions and observed outcomes for the next evaluation cycle.",
+      "output": "Decision workflow with human review where appropriate and a feedback dataset."
+    }
+  ],
+  "capabilities": [
+    {
+      "title": "Customer lifetime value modelling",
+      "description": "Estimate future customer contribution to guide servicing and retention priorities."
+    },
+    {
+      "title": "Market basket analysis",
+      "description": "Find products purchased together to inform assortment and cross-selling."
+    },
+    {
+      "title": "Lead conversion propensity",
+      "description": "Prioritise outreach using calibrated likelihood of conversion."
+    },
+    {
+      "title": "Demand and inventory optimisation",
+      "description": "Connect demand estimates to stock, capacity and replenishment decisions."
+    },
+    {
+      "title": "Financial anomaly detection",
+      "description": "Flag unusual transactions or reconciliation patterns for review."
+    },
+    {
+      "title": "Price elasticity modelling",
+      "description": "Estimate how demand might respond to price changes and compare scenarios."
+    },
+    {
+      "title": "Predictive maintenance",
+      "description": "Use equipment signals and maintenance history to prioritise inspections."
+    },
+    {
+      "title": "NLP-based enquiry classification",
+      "description": "Route incoming enquiries by intent, topic or urgency."
+    },
+    {
+      "title": "Intelligent document processing",
+      "description": "Extract, validate and route information from operational documents."
+    },
+    {
+      "title": "AI-powered business assistants",
+      "description": "Ground assistants in approved information and connect them to reviewed workflows."
+    }
+  ],
+  "charts": {
+    "segmentation": {
+      "kind": "scatter",
+      "title": "Customer clusters",
+      "description": "Three example segments plotted by purchase frequency and annual spend. The chart illustrates how clustering can reveal different commercial profiles.",
+      "xLabel": "Purchases per year",
+      "yLabel": "Annual spend (illustrative units)",
+      "series": [
+        {
+          "label": "Occasional",
+          "points": [
+            [
+              2,
+              12
+            ],
+            [
+              3,
+              22
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              4,
+              28
+            ],
+            [
+              5,
+              19
+            ],
+            [
+              6,
+              31
+            ],
+            [
+              7,
+              25
+            ]
+          ]
+        },
+        {
+          "label": "Regular",
+          "points": [
+            [
+              9,
+              37
+            ],
+            [
+              10,
+              48
+            ],
+            [
+              11,
+              43
+            ],
+            [
+              12,
+              54
+            ],
+            [
+              13,
+              48
+            ],
+            [
+              13,
+              38
+            ],
+            [
+              14,
+              60
+            ]
+          ]
+        },
+        {
+          "label": "High value",
+          "points": [
+            [
+              15,
+              75
+            ],
+            [
+              16,
+              63
+            ],
+            [
+              17,
+              82
+            ],
+            [
+              18,
+              74
+            ],
+            [
+              19,
+              94
+            ],
+            [
+              20,
+              69
+            ],
+            [
+              21,
+              85
+            ]
+          ]
+        }
+      ]
+    },
+    "pareto": {
+      "kind": "pareto",
+      "title": "Contribution by category",
+      "description": "Sorted bars show each category’s share. The line adds those shares cumulatively to show where the largest contributions concentrate.",
+      "views": [
+        {
+          "label": "Product revenue",
+          "values": [
+            [
+              "A",
+              38
+            ],
+            [
+              "B",
+              24
+            ],
+            [
+              "C",
+              17
+            ],
+            [
+              "D",
+              10
+            ],
+            [
+              "E",
+              7
+            ],
+            [
+              "F",
+              4
+            ]
+          ]
+        },
+        {
+          "label": "Operating cost",
+          "values": [
+            [
+              "A",
+              31
+            ],
+            [
+              "B",
+              28
+            ],
+            [
+              "C",
+              15
+            ],
+            [
+              "D",
+              13
+            ],
+            [
+              "E",
+              9
+            ],
+            [
+              "F",
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    "forecast": {
+      "kind": "forecast",
+      "title": "Historical sales and forecast",
+      "description": "Example monthly sales lead into a forward forecast with an illustrative uncertainty band. The band widens farther out.",
+      "actual": [
+        45,
+        49,
+        47,
+        54,
+        52,
+        60,
+        55,
+        63
+      ],
+      "predicted": [
+        61,
+        67,
+        70,
+        65
+      ],
+      "low": [
+        54,
+        58,
+        58,
+        51
+      ],
+      "high": [
+        68,
+        76,
+        82,
+        79
+      ],
+      "periods": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
+    },
+    "courses": {
+      "kind": "pathways",
+      "title": "Suggested learning pathways",
+      "description": "Select a completed course to see an example recommendation and how it could support the next step in a student’s progression.",
+      "views": [
+        {
+          "label": "Intro to SQL",
+          "nodes": [
+            "Intro to SQL",
+            "Data modelling",
+            "Power BI fundamentals"
+          ],
+          "reason": "SQL and data modelling prepare a student to build a reporting dataset."
+        },
+        {
+          "label": "Python foundations",
+          "nodes": [
+            "Python foundations",
+            "Applied statistics",
+            "Machine learning introduction"
+          ],
+          "reason": "Statistics and Python together support a first supervised learning course."
+        },
+        {
+          "label": "Business reporting",
+          "nodes": [
+            "Business reporting",
+            "Data visualisation",
+            "Operational analytics"
+          ],
+          "reason": "Visualisation extends reporting skills before applying them to operational decisions."
+        }
+      ]
+    },
+    "als": {
+      "kind": "matrix",
+      "title": "Customer–product interaction matrix",
+      "description": "Darker cells show more example interactions. The outlined cell illustrates a candidate recommendation for a customer who has yet to interact with that product.",
+      "rows": [
+        "Customer A",
+        "Customer B",
+        "Customer C",
+        "Customer D"
+      ],
+      "columns": [
+        "Product A",
+        "Product B",
+        "Product C",
+        "Product D",
+        "Product E"
+      ],
+      "values": [
+        [
+          5,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          4,
+          5,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          5,
+          4
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          5
+        ]
+      ],
+      "candidate": [
+        0,
+        2
+      ]
+    },
+    "sentiment": {
+      "kind": "sentiment",
+      "title": "Sentiment by customer group",
+      "description": "Example message classifications show how the mix of positive, neutral and negative feedback can vary by segment.",
+      "segments": [
+        [
+          "Group A",
+          54,
+          27,
+          19
+        ],
+        [
+          "Group B",
+          40,
+          28,
+          32
+        ],
+        [
+          "Group C",
+          64,
+          22,
+          14
+        ]
+      ],
+      "labels": [
+        "Positive",
+        "Neutral",
+        "Negative"
+      ]
+    },
+    "churn": {
+      "kind": "churn",
+      "title": "Churn risk and acquisition opportunities",
+      "description": "Switch between example churn scores for retention prioritisation and relative opportunity scores for acquisition planning.",
+      "views": [
+        {
+          "label": "Churn distribution",
+          "xLabel": "Example risk band",
+          "yLabel": "Customers",
+          "values": [
+            [
+              "0–20%",
+              42
+            ],
+            [
+              "20–40%",
+              28
+            ],
+            [
+              "40–60%",
+              16
+            ],
+            [
+              "60–80%",
+              9
+            ],
+            [
+              "80–100%",
+              5
+            ]
+          ]
+        },
+        {
+          "label": "Acquisition by segment",
+          "xLabel": "Example customer cohort",
+          "yLabel": "Opportunity score",
+          "values": [
+            [
+              "A",
+              74
+            ],
+            [
+              "B",
+              63
+            ],
+            [
+              "C",
+              47
+            ],
+            [
+              "D",
+              36
+            ],
+            [
+              "E",
+              25
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
