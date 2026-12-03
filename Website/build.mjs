@@ -3,18 +3,22 @@ import {cp, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createPages, escapeHtml as h} from './src/pages.mjs';
+import {getWebfonts} from './src/local-fonts.mjs';
 
 const website = fileURLToPath(new URL('.', import.meta.url));
 const repository = path.resolve(website, '..');
 const dist = path.resolve(website, 'dist');
 const canonicalBase = new URL('https://jserenge.github.io/Portfolio/');
 const base = process.env.PORTFOLIO_BASE ?? canonicalBase.pathname;
+const fontDirectory = process.env.PORTFOLIO_FONT_DIRECTORY ??
+  path.join(repository, 'FontshareKit-2612000335', 'Satoshi', 'Fonts', 'WEB', 'fonts');
+const webfonts = await getWebfonts(fontDirectory);
 
 if (!/^\/(?:[a-zA-Z0-9][a-zA-Z0-9._-]*\/)*$/.test(base)) {
   throw new Error('PORTFOLIO_BASE must be an absolute URL path with a trailing slash.');
 }
 const load = async (key) => JSON.parse(await readFile(path.join(repository, 'Portfolio_Content', key + '.json'), 'utf8'));
-const keys = ['contact', 'career', 'expertise', 'faq', 'projects', 'certifications', 'clientExperience', 'testimonials'];
+const keys = ['contact', 'career', 'expertise', 'faq', 'projects', 'certifications', 'clientExperience', 'testimonials', 'appliedMl'];
 const data = Object.fromEntries(await Promise.all(keys.map(async (key) => [key, await load(key)])));
 // Web3Forms designates this value as a public inbox-routing token. Reuse the legacy form's token.
 const legacy = await readFile(path.join(repository, 'index.html'), 'utf8');
@@ -23,7 +27,6 @@ data.formKey = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(configuredK
 if (process.env.PORTFOLIO_REQUIRE_FORM === '1' && !data.formKey) {
   throw new Error('Configure a verified Web3Forms access key before deploying.');
 }
-const pages = createPages(base, data);
 const validFilters = new Set(data.expertise.disciplines.map(({id}) => id));
 const projectFields = ['title','id','type','summary','problem','solution','sources','method','deliverables','impact','lesson'];
 const projectIds = new Set();
@@ -32,11 +35,17 @@ for (const project of data.projects) {
       projectFields.some((key) => typeof project[key] !== 'string' || !project[key].trim()) ||
       !project.filters.length || project.filters.some((filter) => !validFilters.has(filter)) ||
       project.steps.length < 2 || project.steps.length > 5 || !project.stack.length ||
-      projectIds.has(project.id)) {
+      projectIds.has(project.id) || (project.chart && !data.appliedMl.charts[project.chart])) {
     throw new Error('Invalid case-study configuration: ' + JSON.stringify({slug:project.slug, id:project.id}));
   }
   projectIds.add(project.id);
 }
+for (const slug of data.appliedMl.featured) {
+  if (!data.projects.some(project => project.slug === slug && project.chart)) {
+    throw new Error('Applied ML case study requires a configured chart: ' + slug);
+  }
+}
+const pages = createPages(base, data);
 if (new Set(pages.map(({route}) => route)).size !== pages.length) throw new Error('A route is declared twice.');
 
 async function write(relative, value) {
@@ -55,9 +64,10 @@ await rm(dist, {recursive:true, force:true});
 await cp(path.join(website, 'public'), dist, {recursive:true});
 await cp(path.join(website, 'src', 'site.js'), path.join(dist, 'site.js'));
 await cp(path.join(website, 'src', 'animation'), path.join(dist, 'animation'), {recursive:true});
+for (const [filename, bytes] of webfonts) await write('fonts/satoshi/' + filename, bytes);
 
 const art = new URL('media/social-cover.jpg', canonicalBase).href;
-const themeScript = "(()=>{let theme;try{theme=localStorage.getItem('jayswork-theme')}catch{}if(theme!=='dark'&&theme!=='light')theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=theme})()";
+const themeScript = "(()=>{let theme='light';try{if(localStorage.getItem('jayswork-theme')==='dark')theme='dark'}catch{}document.documentElement.dataset.theme=theme})()";
 const brand = 'JAYSWORK';
 for (const page of pages) {
   const title = page.route ? page.title + ' | ' + brand : page.title;
@@ -76,10 +86,13 @@ for (const page of pages) {
   const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + h(title) + '</title><meta name="description" content="' + h(page.description) + '">' + meta +
     '<script>' + themeScript + '</script><link rel="icon" href="' + base + 'favicon.svg" type="image/svg+xml">' +
-    '<link rel="preload" href="' + base + 'fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>' +
+    (webfonts.length ? '<link rel="preload" href="' + base + 'fonts/satoshi/Satoshi-Bold.woff2" as="font" type="font/woff2" crossorigin>' +
+      '<link rel="stylesheet" href="' + base + 'fonts/satoshi.css">' : '') +
     '<link rel="stylesheet" href="' + base + 'site.css"><link rel="stylesheet" href="' + base + 'consultancy.css">' +
     (page.hero ? '<link rel="stylesheet" href="' + base + 'hero.css">' : '') +
-    '<script type="module" src="' + base + 'site.js"></script></head><body>\n' +
+    (page.appliedMl ? '<link rel="stylesheet" href="' + base + 'applied-ml.css">' : '') +
+    '<script type="module" src="' + base + 'site.js"></script>' +
+    '<noscript><style>.tabset .stage-panel[hidden]{display:grid!important}.tabset .stage-tabs,.chart-toggles{display:none!important}[data-chart-view][hidden]{display:block!important}</style></noscript></head><body>\n' +
     page.body + '\n</body></html>\n';
   await write(page.route.endsWith('.html') ? page.route : page.route + 'index.html', html);
 }

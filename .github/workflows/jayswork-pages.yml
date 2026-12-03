@@ -27,6 +27,12 @@ jobs:
         with:
           node-version: '22'
       - name: Build the static portfolio
+        env:
+          PORTFOLIO_REQUIRE_FONTS: '1'
+          SATOSHI_REGULAR_WOFF2: ${{ secrets.SATOSHI_REGULAR_WOFF2 }}
+          SATOSHI_MEDIUM_WOFF2: ${{ secrets.SATOSHI_MEDIUM_WOFF2 }}
+          SATOSHI_BOLD_WOFF2: ${{ secrets.SATOSHI_BOLD_WOFF2 }}
+          SATOSHI_ITALIC_WOFF2: ${{ secrets.SATOSHI_ITALIC_WOFF2 }}
         run: node Website/build.mjs
       - name: Upload the Pages artifact
         uses: actions/upload-pages-artifact@v4

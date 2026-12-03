@@ -6,7 +6,7 @@
     "filters": [
       "engineer",
       "analyse",
-      "forecast",
+      "predict",
       "automate"
     ],
     "type": "Fabric application",
@@ -74,7 +74,7 @@
     "title": "Production Credit Scoring Model",
     "id": "PRJ-02",
     "filters": [
-      "forecast",
+      "predict",
       "analyse"
     ],
     "type": "Model deployment",
@@ -110,7 +110,7 @@
     "id": "PRJ-03",
     "filters": [
       "analyse",
-      "forecast"
+      "predict"
     ],
     "type": "Interactive analysis",
     "summary": "Exploratory portfolio analysis of device-financing loans, with an interactive Streamlit dashboard.",
@@ -145,7 +145,7 @@
     "title": "Predictive Sales Forecasting",
     "id": "PRJ-04",
     "filters": [
-      "forecast",
+      "predict",
       "engineer"
     ],
     "type": "Forecasting architecture",
@@ -153,7 +153,7 @@
     "problem": "Inventory and replenishment decisions need a forecast that can be refreshed and evaluated as demand changes.",
     "solution": "Train demand forecasts and document a retraining workflow that evaluates candidates against recent actuals.",
     "sources": "Historical retail sales and demand observations.",
-    "method": "Prepare the demand history, generate SARIMAX forecasts, evaluate on a holdout window and measure errors as actual sales arrive.",
+    "method": "Prepare the demand history, generate SARIMAX forecasts, evaluate on a holdout window and measure errors as actual sales arrive. Use time-series regression and seasonal patterns to compare forecasts with simpler baselines.",
     "stack": [
       "SARIMAX",
       "Python",
@@ -173,7 +173,10 @@
         "label": "Open original architecture",
         "path": "assets/flowcharts/sales_forecasting_architecture.html"
       }
-    ]
+    ],
+    "chart": "forecast",
+    "application": "Use forecasts and uncertainty estimates for sales planning, demand estimation, replenishment and budgeting.",
+    "deployment": "The documented architecture uses scheduled forecasting and evaluates predictions as actuals arrive, with retraining built into the workflow."
   },
   {
     "slug": "ai-customer-support",
@@ -247,7 +250,7 @@
     "title": "Customer Segmentation & RFM Analytics",
     "id": "PRJ-16",
     "filters": [
-      "forecast",
+      "predict",
       "discover"
     ],
     "type": "Segmentation",
@@ -255,7 +258,7 @@
     "problem": "Marketing teams needed meaningful groups for targeting and customer value prioritization.",
     "solution": "Build recency, frequency and monetary features and use them to create explainable customer segments.",
     "sources": "Transactional sales histories.",
-    "method": "Aggregate RFM features at customer level, cluster with K-Means and profile resulting segments for CRM planning.",
+    "method": "Aggregate RFM features at customer level, cluster with K-Means and profile resulting segments for CRM planning. Compare behavioural and demographic profiles where those attributes are available and appropriate.",
     "stack": [
       "Azure Databricks",
       "Python",
@@ -271,7 +274,9 @@
       "K-Means clusters",
       "CRM actions"
     ],
-    "links": []
+    "links": [],
+    "chart": "segmentation",
+    "application": "Use interpretable customer groups to tailor commercial and marketing actions and to inform CRM prioritisation."
   },
   {
     "slug": "quantitative-fund-flow-research",
@@ -571,5 +576,171 @@
         "path": "assets/docs/gardaworld-journey-management-automation-proposal.html"
       }
     ]
+  },
+  {
+    "slug": "pareto-cost-intelligence",
+    "id": "PRJ-18",
+    "title": "Pareto & Cost Intelligence",
+    "filters": [
+      "analyse"
+    ],
+    "type": "Applied analytics",
+    "summary": "A concentration analysis that shows which products or cost categories account for the largest share.",
+    "problem": "A long tail of product and cost categories can hide the few drivers that matter most to expenditure or revenue.",
+    "solution": "Rank contributions, measure the cumulative share and use ABC groups where they support an inventory or cost decision.",
+    "sources": "Product, revenue and cost records at the level relevant to the business decision.",
+    "method": "Use Pareto and cost concentration analysis. Sort categories by contribution, calculate cumulative share and apply ABC thresholds where useful.",
+    "stack": [
+      "Power BI",
+      "DAX",
+      "Pareto analysis",
+      "ABC classification"
+    ],
+    "deliverables": "A prioritised concentration view and category breakdown for commercial or finance review.",
+    "impact": "The published sales analytics walkthrough documents an ABC analysis view. Verified savings or revenue changes are pending.",
+    "lesson": "Review how the measure and cutoffs are defined before using a concentration chart to make trade-offs.",
+    "steps": [
+      "Revenue or cost records",
+      "Ranked contributions",
+      "Cumulative share",
+      "Review priorities"
+    ],
+    "links": [
+      {
+        "label": "Open related sales analytics walkthrough",
+        "path": "assets/docs/sales-analytics.html"
+      }
+    ],
+    "application": "Prioritise review of the products or costs that may have the largest effect on budgets, margins or inventory.",
+    "chart": "pareto"
+  },
+  {
+    "slug": "student-course-recommendation",
+    "id": "PRJ-19",
+    "title": "Student Course Recommendation Engine",
+    "filters": [
+      "predict",
+      "analyse"
+    ],
+    "type": "Recommendation system",
+    "summary": "Use enrolment history and course relationships to suggest relevant next steps for students.",
+    "problem": "Students and advisers need a practical way to identify suitable next courses from a broad catalogue.",
+    "solution": "Rank possible next courses with learning patterns and course relationships, while accounting for prerequisites.",
+    "sources": "Historical student enrolments, course relationships and learning progression patterns.",
+    "method": "Examine course enrolment sequences and student learning patterns. Build recommendation candidates from related courses and rank them for relevance.",
+    "stack": [
+      "Recommendation algorithms",
+      "Enrolment sequences",
+      "Course relationships"
+    ],
+    "deliverables": "Course recommendations and pathways that can support student guidance.",
+    "impact": "Verified business outcomes and deployment details are pending.",
+    "lesson": "Check prerequisites and the needs of students with limited history before surfacing a recommendation.",
+    "steps": [
+      "Enrolment history",
+      "Course relationships",
+      "Candidate ranking",
+      "Student guidance"
+    ],
+    "links": [],
+    "application": "Support learning progression and identify relevant cross-selling opportunities in an education catalogue.",
+    "chart": "courses"
+  },
+  {
+    "slug": "als-product-recommendation",
+    "id": "PRJ-20",
+    "title": "ALS Product Recommendation Engine",
+    "filters": [
+      "predict",
+      "engineer"
+    ],
+    "type": "Recommendation system",
+    "summary": "A collaborative filtering approach that ranks products from patterns in customer interactions.",
+    "problem": "Commercial teams need relevant product suggestions for individual customers beyond popularity rankings.",
+    "solution": "Factorise a sparse user–item matrix to estimate affinity for products a customer has yet to interact with.",
+    "sources": "Customer–product interaction histories.",
+    "method": "Construct a user–item interaction matrix and use Alternating Least Squares to learn customer and item latent factors. Rank unseen candidates using predicted affinity.",
+    "stack": [
+      "Alternating Least Squares",
+      "Collaborative filtering",
+      "Latent factor modelling"
+    ],
+    "stackNote": "Apache Spark MLlib is an implementation option for distributed ALS.",
+    "deliverables": "Ranked product candidates for a personalisation or cross-selling workflow.",
+    "impact": "Verified business outcomes and deployment details are pending.",
+    "lesson": "Measure recommendation relevance on held-out interactions and account for new users and items.",
+    "steps": [
+      "Customer interactions",
+      "User–item matrix",
+      "ALS latent factors",
+      "Ranked candidates"
+    ],
+    "links": [],
+    "application": "Support personalised recommendations and product cross-selling decisions.",
+    "chart": "als"
+  },
+  {
+    "slug": "sentiment-demographic-intelligence",
+    "id": "PRJ-21",
+    "title": "Sentiment & Demographic Intelligence",
+    "filters": [
+      "predict",
+      "analyse"
+    ],
+    "type": "Applied NLP",
+    "summary": "Analyse customer messages and compare sentiment and recurring concerns across groups.",
+    "problem": "Overall sentiment can obscure concerns that matter to particular customer groups.",
+    "solution": "Classify messages and compare aggregate sentiment across relevant demographic segments.",
+    "sources": "Customer messages linked to appropriate customer cohort attributes.",
+    "method": "Prepare text for natural language processing, classify sentiment and summarise concerns. Aggregate results across demographic segments to support comparisons.",
+    "stack": [
+      "Natural language processing",
+      "Sentiment classification",
+      "Demographic segmentation"
+    ],
+    "deliverables": "Sentiment breakdowns and a comparison of concerns across audience groups.",
+    "impact": "Verified business outcomes and deployment details are pending.",
+    "lesson": "Review examples with ambiguous language and use suitably aggregated groups to protect privacy.",
+    "steps": [
+      "Customer messages",
+      "Text preparation",
+      "Sentiment classification",
+      "Cohort comparison"
+    ],
+    "links": [],
+    "application": "Help customer-facing teams recognise recurring concerns and investigate differences in feedback.",
+    "chart": "sentiment"
+  },
+  {
+    "slug": "customer-churn-acquisition",
+    "id": "PRJ-22",
+    "title": "Customer Churn & Acquisition Intelligence",
+    "filters": [
+      "predict",
+      "analyse"
+    ],
+    "type": "Customer modelling",
+    "summary": "Model churn risk and examine which customer segments present acquisition opportunities.",
+    "problem": "Retention teams need to focus follow-up, and acquisition teams need evidence about which audiences to investigate.",
+    "solution": "Identify at-risk customers from behavioural signals and profile segments for acquisition planning.",
+    "sources": "Customer behaviour, historical churn and appropriate demographic attributes.",
+    "method": "Define a churn target, build behavioural features and evaluate risk predictions on held-out examples. Compare demographic segments for acquisition potential.",
+    "stack": [
+      "Churn prediction",
+      "Behavioural features",
+      "Demographic profiling"
+    ],
+    "deliverables": "A risk distribution for retention prioritisation and cohort profiles for acquisition planning.",
+    "impact": "Verified business outcomes and deployment details are pending.",
+    "lesson": "Evaluate risk scores by cohort and review how the model will inform treatment before activation.",
+    "steps": [
+      "Customer behaviours",
+      "Risk features",
+      "Churn prediction",
+      "Retention and cohort review"
+    ],
+    "links": [],
+    "application": "Help teams prioritise retention outreach and identify customer cohorts for further acquisition research.",
+    "chart": "churn"
   }
 ]

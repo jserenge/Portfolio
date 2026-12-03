@@ -12,9 +12,15 @@
 ## Add a case study
 
 1. Add approved images to assets/images and architecture files to assets/flowcharts or assets/docs.
-2. Append a record to Portfolio_Content/projects.json. Keep a unique slug and id, and use one or more discipline ids for filters. Include the business problem, solution, sources, method, tools, deliverables, impact, lessons and two to five short diagram steps.
+2. Append a record to Portfolio_Content/projects.json. Keep a unique slug and id, and use one or more discipline ids for filters. Include the business problem, solution, sources, method, tools, deliverables, verified impact where available, lessons and two to five short diagram steps. Add application and deployment details when supported by the source.
 3. Use links for supporting material and visuals for approved images with path, alt and optional caption. The order in the JSON is the public catalogue order. The build copies declared assets and images referenced by linked local walkthroughs.
 4. Rebuild and review the project in Selected Work and at /Portfolio/work/YOUR-SLUG/. Verify the filters, links and case metrics before publishing.
+
+## Applied machine learning
+
+- Edit Portfolio_Content/appliedMl.json for the featured case-study order, twelve production ML stages and available enterprise capabilities. An applied case references a chart key from that file in its project record. Keep the case summary separate from the illustrative dataset that explains its method.
+- Each chart shows an illustrative data label. Use approved data only with a documented source. Keep measured results in the case’s impact field, and omit unsupported deployment claims.
+- Update the production lifecycle and its feedback loop when changing how evaluation, registration, monitoring and retraining connect. The nine-stage technical data lifecycle remains in expertise.json.
 
 ## Client experience and testimonials
 

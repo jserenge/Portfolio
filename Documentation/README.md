@@ -1,10 +1,12 @@
 # Jayswork portfolio
 
-The analytics consultancy site uses static HTML, CSS and browser-native JavaScript. A Node.js build produces 25 routes, including the 17 existing case studies and separate Ask Me Anything and Let’s Talk pages. The original site is kept at the repository root.
+The analytics consultancy site uses static HTML, CSS and browser-native JavaScript. A Node.js build produces 31 routes, including 22 case studies and separate Applied ML, Ask Me Anything and Let’s Talk pages. The original site is kept at the repository root.
 
 ## Local preview
 
 From the repository root with Node.js 22 or newer, run npm.cmd --prefix Website run dev, then open http://127.0.0.1:4173/Portfolio/. Rebuild with npm.cmd --prefix Website run build when editing content. To choose a different port, set $env:PORTFOLIO_PORT before starting the server.
+
+The local build uses Satoshi WOFF2 files from the original Fontshare kit in the workspace. Review builds without the kit use a system typeface. See the deployment guide for production font setup.
 
 | Path | Contents |
 | --- | --- |
