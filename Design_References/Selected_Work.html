@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Work — Jeremiah Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blueprint-white': '#F5F8FA',
+        'soft-technical-grey': '#E6EDF1',
+        'carbon-black': '#17212B',
+        'electric-cyan': '#00BCE4',
+        'signal-orange': '#FF5722',
+        'muted-slate': '#64748B',
+        'slate-ink': '#475569',
+        'cyan-ink': '#00677E',
+        'blueprint-grid': '#D5E3EC',
+        'light-primary': '#17212B',
+        'light-on-primary': '#F5F8FA',
+        'light-surface': '#F5F8FA',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#E6EDF1',
+        'light-on-surface-container': '#17212B',
+        'light-accent': '#00BCE4',
+        'light-on-accent': '#17212B',
+        'light-highlight': '#FF5722',
+        'light-on-highlight': '#17212B',
+        'light-outline': '#D5E3EC',
+        'light-muted': '#64748B',
+        'dark-primary': '#00BCE4',
+        'dark-on-primary': '#17212B',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F5F8FA',
+        'dark-surface-container': '#212E3B',
+        'dark-on-surface-container': '#F5F8FA',
+        'dark-accent': '#00BCE4',
+        'dark-on-accent': '#17212B',
+        'dark-highlight': '#FF5722',
+        'dark-on-highlight': '#17212B',
+        'dark-outline': '#2C3B4A',
+        'dark-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'blueprint-draw': '900ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'blueprint-draw': '100ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'blueprint-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-blueprint-white text-carbon-black font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Shell -->
+    <header class="sticky top-0 z-40 bg-blueprint-white border-b border-blueprint-grid">
+      <div class="max-w-7xl mx-auto px-md lg:px-2xl h-20 flex items-center justify-between gap-lg">
+        <a href="../home-desktop/Home_Desktop.html" class="flex items-center gap-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-cyan">
+          <span class="w-2.5 h-2.5 bg-electric-cyan inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-carbon-black tracking-wider uppercase">JEREMIAH</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink hidden xl:inline">/ SYS.02</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-lg">
+          <a href="../home-desktop/Home_Desktop.html" data-design-text-token="label-md" class="font-label text-label-md text-carbon-black hover:text-cyan-ink transition-colors duration-state-change uppercase whitespace-nowrap">Home</a>
+          <a href="../home-desktop/Home_Desktop.html#about" data-design-text-token="label-md" class="font-label text-label-md text-carbon-black hover:text-cyan-ink transition-colors duration-state-change uppercase whitespace-nowrap">About</a>
+          <a href="../home-desktop/Home_Desktop.html#expertise" data-design-text-token="label-md" class="font-label text-label-md text-carbon-black hover:text-cyan-ink transition-colors duration-state-change uppercase whitespace-nowrap">Expertise</a>
+          <a href="Selected_Work.html" data-design-text-token="label-md" class="font-label text-label-md text-cyan-ink border-b-2 border-electric-cyan pb-1 uppercase whitespace-nowrap">Selected Work</a>
+          <a href="../career-journey/Career_Journey.html" data-design-text-token="label-md" class="font-label text-label-md text-carbon-black hover:text-cyan-ink transition-colors duration-state-change uppercase whitespace-nowrap">Career Journey</a>
+          <a href="../faq-contact/FAQ_Contact.html#faq" data-design-text-token="label-md" class="font-label text-label-md text-carbon-black hover:text-cyan-ink transition-colors duration-state-change uppercase whitespace-nowrap">Ask Me Anything</a>
+          <a href="../faq-contact/FAQ_Contact.html#contact" data-design-text-token="label-md" class="font-label text-label-md text-carbon-black hover:text-cyan-ink transition-colors duration-state-change uppercase whitespace-nowrap">Contact</a>
+        </nav>
+
+        <a href="../faq-contact/FAQ_Contact.html#contact" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="secondary" class="shrink-0 whitespace-nowrap inline-flex items-center gap-sm px-md py-sm border border-carbon-black text-carbon-black rounded-sm hover:bg-electric-cyan hover:border-electric-cyan transition-colors duration-state-change">
+          <span class="w-1.5 h-1.5 bg-signal-orange inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Let&#39;s Talk</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Page Header & Filter Strip -->
+      <section class="border-b border-blueprint-grid bg-blueprint-white py-2xl lg:py-3xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl flex flex-col gap-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-end">
+            <div class="lg:col-span-8 flex flex-col gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink uppercase">03 / SELECTED WORK</span>
+              <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-carbon-black">Systems built for decision clarity.</h1>
+            </div>
+            <p data-design-text-token="body-md" class="lg:col-span-4 font-body text-body-md text-slate-ink">
+              Representative architecture and analytical case studies across engineering, BI, predictive modelling, and automation. Specific client figures are replaced with structural placeholders.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm pt-md border-t border-blueprint-grid" role="group" aria-label="Filter projects by capability">
+            <button type="button" data-filter="all" class="filter-btn px-md py-xs bg-carbon-black text-blueprint-white font-label text-label-md rounded-sm border border-carbon-black uppercase whitespace-nowrap">All (04)</button>
+            <button type="button" data-filter="bi" class="filter-btn px-md py-xs bg-blueprint-white text-carbon-black font-label text-label-md rounded-sm border border-blueprint-grid hover:border-electric-cyan uppercase whitespace-nowrap">Business Intelligence</button>
+            <button type="button" data-filter="engineering" class="filter-btn px-md py-xs bg-blueprint-white text-carbon-black font-label text-label-md rounded-sm border border-blueprint-grid hover:border-electric-cyan uppercase whitespace-nowrap">Data Engineering</button>
+            <button type="button" data-filter="ml" class="filter-btn px-md py-xs bg-blueprint-white text-carbon-black font-label text-label-md rounded-sm border border-blueprint-grid hover:border-electric-cyan uppercase whitespace-nowrap">Predictive &amp; AI</button>
+            <button type="button" data-filter="automation" class="filter-btn px-md py-xs bg-blueprint-white text-carbon-black font-label text-label-md rounded-sm border border-blueprint-grid hover:border-electric-cyan uppercase whitespace-nowrap">Automation</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Case Study Showcase -->
+      <section class="bg-soft-technical-grey py-2xl lg:py-3xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl flex flex-col gap-2xl">
+
+          <!-- Case Study 01 -->
+          <article data-category="engineering bi" class="project-row bg-blueprint-white border border-blueprint-grid grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-5 p-lg lg:p-2xl flex flex-col justify-between gap-lg lg:border-r border-blueprint-grid">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-cyan-ink uppercase">PRJ-01 // MICROSOFT FABRIC</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink whitespace-nowrap">PLACEHOLDER CASE</span>
+                </div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">
+                  Enterprise Lakehouse &amp; Executive Margin Cockpit
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-slate-ink">
+                  Unified medallion data engineering pipeline in Microsoft Fabric feeding a governed Power BI semantic model for sales, inventory, and financial reporting.
+                </p>
+              </div>
+              <div class="flex flex-col gap-md pt-md border-t border-blueprint-grid">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink">STACK: MICROSOFT FABRIC / DELTA LAKE / SQL / POWER BI / DAX</span>
+                <a href="../project-detail/Project_Detail.html" class="inline-flex items-center gap-sm font-label text-label-lg text-carbon-black hover:text-cyan-ink transition-colors">
+                  <span>Inspect full case study →</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-7 bg-soft-technical-grey p-lg lg:p-xl flex items-center justify-center">
+              <div class="w-full bg-blueprint-white border border-blueprint-grid p-lg flex flex-col gap-md">
+                <div class="flex items-center justify-between border-b border-blueprint-grid pb-xs">
+                  <span class="font-label text-label-sm text-slate-ink">SCHEMATIC // MEDALLION + SEMANTIC LAYER</span>
+                  <span class="font-label text-label-sm text-cyan-ink">FIG. 01</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm items-center">
+                  <div class="border border-blueprint-grid p-sm text-center">
+                    <span class="font-label text-label-sm text-slate-ink block">BRONZE</span>
+                    <span class="font-body text-body-sm text-carbon-black">ERP &amp; API Raw</span>
+                  </div>
+                  <div class="border border-blueprint-grid p-sm text-center">
+                    <span class="font-label text-label-sm text-slate-ink block">SILVER</span>
+                    <span class="font-body text-body-sm text-carbon-black">Validated Delta</span>
+                  </div>
+                  <div class="border border-electric-cyan p-sm text-center bg-soft-technical-grey">
+                    <span class="font-label text-label-sm text-cyan-ink block">GOLD</span>
+                    <span class="font-body text-body-sm text-carbon-black">Star Schema</span>
+                  </div>
+                  <div class="bg-carbon-black text-blueprint-white p-sm text-center">
+                    <span class="font-label text-label-sm text-signal-orange block">BI</span>
+                    <span class="font-body text-body-sm">Executive View</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 02 -->
+          <article data-category="ml" class="project-row bg-blueprint-white border border-blueprint-grid grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-5 p-lg lg:p-2xl flex flex-col justify-between gap-lg lg:border-r border-blueprint-grid">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-cyan-ink uppercase">PRJ-02 // PREDICTIVE MODELLING</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink whitespace-nowrap">PLACEHOLDER CASE</span>
+                </div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">
+                  Demand Forecasting &amp; Inventory Replenishment Engine
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-slate-ink">
+                  Time-series forecasting pipeline built with Python and scikit-learn, served via FastAPI to flag stockout risks and overstock exposure before procurement cycles.
+                </p>
+              </div>
+              <div class="flex flex-col gap-md pt-md border-t border-blueprint-grid">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink">STACK: PYTHON / SCIKIT-LEARN / FASTAPI / DOCKER / SQL</span>
+                <a href="../project-detail/Project_Detail.html" class="inline-flex items-center gap-sm font-label text-label-lg text-carbon-black hover:text-cyan-ink transition-colors">
+                  <span>Inspect full case study →</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-7 bg-soft-technical-grey p-lg lg:p-xl flex items-center justify-center">
+              <div class="w-full bg-blueprint-white border border-blueprint-grid p-lg flex flex-col gap-md">
+                <div class="flex items-center justify-between border-b border-blueprint-grid pb-xs">
+                  <span class="font-label text-label-sm text-slate-ink">FORECAST ENVELOPE // [PLACEHOLDER SERIES]</span>
+                  <span class="font-label text-label-sm text-carbon-black flex items-center gap-xs"><span class="w-1.5 h-1.5 bg-signal-orange inline-block"></span>ALERT THRESHOLD</span>
+                </div>
+                <svg viewBox="0 0 480 120" class="w-full h-28" fill="none" aria-hidden="true">
+                  <line x1="0" y1="90" x2="480" y2="90" stroke="#D5E3EC" stroke-width="1" stroke-dasharray="4 4"></line>
+                  <path d="M 10 85 L 90 72 L 170 78 L 250 52 L 330 60" stroke="#17212B" stroke-width="2"></path>
+                  <path d="M 330 60 L 400 38 L 470 30" stroke="#00BCE4" stroke-width="2" stroke-dasharray="5 3"></path>
+                  <circle cx="330" cy="60" r="4" fill="#FF5722"></circle>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 03 -->
+          <article data-category="ml" class="project-row bg-blueprint-white border border-blueprint-grid grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-5 p-lg lg:p-2xl flex flex-col justify-between gap-lg lg:border-r border-blueprint-grid">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-carbon-black uppercase flex items-center gap-xs"><span class="w-1.5 h-1.5 bg-signal-orange inline-block"></span>PRJ-03 // AI &amp; NLP</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink whitespace-nowrap">PLACEHOLDER CASE</span>
+                </div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">
+                  AI-Powered Analytical Assistant &amp; Recommendation System
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-slate-ink">
+                  LLM-assisted analytical workbench pairing natural-language querying with governed SQL semantics and product recommendation logic in Streamlit.
+                </p>
+              </div>
+              <div class="flex flex-col gap-md pt-md border-t border-blueprint-grid">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink">STACK: PYTHON / LLM INTEGRATION / NLP / STREAMLIT / FASTAPI</span>
+                <a href="../project-detail/Project_Detail.html" class="inline-flex items-center gap-sm font-label text-label-lg text-carbon-black hover:text-cyan-ink transition-colors">
+                  <span>Inspect full case study →</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-7 bg-soft-technical-grey p-lg lg:p-xl flex items-center justify-center">
+              <div class="w-full bg-blueprint-white border border-blueprint-grid p-lg flex flex-col gap-sm">
+                <span class="font-label text-label-sm text-slate-ink border-b border-blueprint-grid pb-xs">INTERFACE // NATURAL LANGUAGE TO GOVERNED QUERY</span>
+                <div class="bg-soft-technical-grey p-sm font-label text-label-sm text-carbon-black">&gt; Query: &#34;Compare regional margin variance for Q3 [Placeholder]&#34;</div>
+                <div class="bg-carbon-black text-blueprint-white p-sm font-label text-label-sm">→ Validated SQL executed against semantic layer • Recommendations ranked</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 04 -->
+          <article data-category="automation bi" class="project-row bg-blueprint-white border border-blueprint-grid grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-5 p-lg lg:p-2xl flex flex-col justify-between gap-lg lg:border-r border-blueprint-grid">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-cyan-ink uppercase">PRJ-04 // AUTOMATION</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink whitespace-nowrap">PLACEHOLDER CASE</span>
+                </div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">
+                  KPI Threshold Alerting &amp; Operational Workflow App
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-slate-ink">
+                  Automated exception detection linking Power BI metrics to Power Automate approvals and a lightweight Power Apps operational review log.
+                </p>
+              </div>
+              <div class="flex flex-col gap-md pt-md border-t border-blueprint-grid">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-slate-ink">STACK: POWER BI / POWER AUTOMATE / POWER APPS / APIs</span>
+                <a href="../project-detail/Project_Detail.html" class="inline-flex items-center gap-sm font-label text-label-lg text-carbon-black hover:text-cyan-ink transition-colors">
+                  <span>Inspect full case study →</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-7 bg-soft-technical-grey p-lg lg:p-xl flex items-center justify-center">
+              <div class="w-full bg-blueprint-white border border-blueprint-grid p-lg flex flex-col sm:flex-row items-center justify-between gap-md">
+                <div class="border border-blueprint-grid p-sm flex-1 text-center font-label text-label-sm w-full">KPI BREACH</div>
+                <span class="font-label text-label-md text-cyan-ink">→</span>
+                <div class="border border-electric-cyan p-sm flex-1 text-center font-label text-label-sm w-full">AUTOMATED ALERT</div>
+                <span class="font-label text-label-md text-cyan-ink">→</span>
+                <div class="bg-carbon-black text-blueprint-white p-sm flex-1 text-center font-label text-label-sm w-full">LOGGED ACTION</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-carbon-black text-blueprint-white border-t border-blueprint-grid">
+      <div class="max-w-7xl mx-auto px-md lg:px-2xl py-2xl flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-electric-cyan uppercase">JEREMIAH</span>
+          <p class="font-headline text-headline-lg-mobile lg:text-headline-lg text-blueprint-white">From raw data to real-world decisions.</p>
+        </div>
+        <span class="font-label text-label-sm text-dark-muted">© 2026 Jeremiah. Portfolio Design Prototype.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll(".filter-btn");
+      var rows = document.querySelectorAll(".project-row");
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var filter = btn.getAttribute("data-filter");
+          btns.forEach(function (b) {
+            b.classList.remove("bg-carbon-black", "text-blueprint-white", "border-carbon-black");
+            b.classList.add("bg-blueprint-white", "text-carbon-black", "border-blueprint-grid");
+          });
+          btn.classList.remove("bg-blueprint-white", "text-carbon-black", "border-blueprint-grid");
+          btn.classList.add("bg-carbon-black", "text-blueprint-white", "border-carbon-black");
+          rows.forEach(function (row) {
+            var cats = row.getAttribute("data-category") || "";
+            if (filter === "all" || cats.indexOf(filter) !== -1) {
+              row.classList.remove("hidden");
+            } else {
+              row.classList.add("hidden");
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

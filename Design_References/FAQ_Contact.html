@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask Me Anything &amp; Contact — Jeremiah Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'blueprint-white': '#F5F8FA',
+        'soft-technical-grey': '#E6EDF1',
+        'carbon-black': '#17212B',
+        'electric-cyan': '#00BCE4',
+        'signal-orange': '#FF5722',
+        'muted-slate': '#64748B',
+        'slate-ink': '#475569',
+        'cyan-ink': '#00677E',
+        'blueprint-grid': '#D5E3EC',
+        'light-primary': '#17212B',
+        'light-on-primary': '#F5F8FA',
+        'light-surface': '#F5F8FA',
+        'light-on-surface': '#17212B',
+        'light-surface-container': '#E6EDF1',
+        'light-on-surface-container': '#17212B',
+        'light-accent': '#00BCE4',
+        'light-on-accent': '#17212B',
+        'light-highlight': '#FF5722',
+        'light-on-highlight': '#17212B',
+        'light-outline': '#D5E3EC',
+        'light-muted': '#64748B',
+        'dark-primary': '#00BCE4',
+        'dark-on-primary': '#17212B',
+        'dark-surface': '#17212B',
+        'dark-on-surface': '#F5F8FA',
+        'dark-surface-container': '#212E3B',
+        'dark-on-surface-container': '#F5F8FA',
+        'dark-accent': '#00BCE4',
+        'dark-on-accent': '#17212B',
+        'dark-highlight': '#FF5722',
+        'dark-on-highlight': '#17212B',
+        'dark-outline': '#2C3B4A',
+        'dark-muted': '#94A3B8',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'blueprint-draw': '900ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'blueprint-draw': '100ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'blueprint-draw': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-blueprint-white text-carbon-black font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Shell -->
+    <header class="sticky top-0 z-40 bg-blueprint-white border-b border-blueprint-grid">
+      <div class="max-w-7xl mx-auto px-md lg:px-2xl h-20 flex items-center justify-between gap-lg">
+        <a href="../home-desktop/Home_Desktop.html" class="flex items-center gap-sm shrink-0">
+          <span class="w-2.5 h-2.5 bg-electric-cyan inline-block" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-carbon-black tracking-wider uppercase">JEREMIAH</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-slate-ink hidden xl:inline">/ SYS.04</span>
+        </a>
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-lg">
+          <a href="../home-desktop/Home_Desktop.html" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Home</a>
+          <a href="../home-desktop/Home_Desktop.html#about" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">About</a>
+          <a href="../home-desktop/Home_Desktop.html#expertise" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Expertise</a>
+          <a href="../selected-work/Selected_Work.html" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Selected Work</a>
+          <a href="../career-journey/Career_Journey.html" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Career Journey</a>
+          <a href="#faq" class="font-label text-label-md text-cyan-ink border-b-2 border-electric-cyan pb-1 uppercase whitespace-nowrap">Ask Me Anything</a>
+          <a href="#contact" class="font-label text-label-md text-carbon-black hover:text-cyan-ink uppercase whitespace-nowrap">Contact</a>
+        </nav>
+        <a href="#contact" class="shrink-0 whitespace-nowrap inline-flex items-center gap-sm px-md py-sm border border-carbon-black text-carbon-black rounded-sm hover:bg-electric-cyan hover:border-electric-cyan transition-colors">
+          <span class="w-1.5 h-1.5 bg-signal-orange inline-block" aria-hidden="true"></span>
+          <span class="font-label text-label-md uppercase">Let&#39;s Talk</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- ASK ME ANYTHING — INTERACTIVE FAQ -->
+      <section id="faq" class="border-b border-blueprint-grid bg-blueprint-white py-2xl lg:py-3xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl">
+
+          <div class="lg:col-span-4 flex flex-col gap-md">
+            <span class="font-label text-label-md text-slate-ink uppercase">05 / ASK ME ANYTHING</span>
+            <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-carbon-black">Good questions. Straight answers.</h1>
+            <p class="font-body text-body-lg text-slate-ink">
+              Before we build something together, here&#39;s what you might want to know.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col gap-2xl">
+            <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-blueprint-grid border-y border-blueprint-grid">
+
+              <details class="group py-lg" open>
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <div class="flex items-baseline gap-md">
+                    <span class="font-label text-label-md text-cyan-ink">01.</span>
+                    <span class="font-title text-title-md text-carbon-black group-hover:text-cyan-ink transition-colors">What kind of projects do you work on?</span>
+                  </div>
+                  <span class="material-symbols-outlined text-slate-ink group-open:text-cyan-ink group-open:rotate-45 transition-transform" aria-hidden="true">add</span>
+                </summary>
+                <p class="pt-md pl-xl font-body text-body-md text-slate-ink">I work on data engineering, business intelligence, data science, AI-enabled applications and business process automation — from individual analytical solutions to complete data ecosystems.</p>
+              </details>
+
+              <details class="group py-lg">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <div class="flex items-baseline gap-md">
+                    <span class="font-label text-label-md text-cyan-ink">02.</span>
+                    <span class="font-title text-title-md text-carbon-black group-hover:text-cyan-ink transition-colors">How long does a typical project take?</span>
+                  </div>
+                  <span class="material-symbols-outlined text-slate-ink group-open:text-cyan-ink group-open:rotate-45 transition-transform" aria-hidden="true">add</span>
+                </summary>
+                <p class="pt-md pl-xl font-body text-body-md text-slate-ink">Timelines depend on project complexity, data readiness and the number of systems involved. A focused dashboard or analytical prototype may take one to two weeks, while integrated data platforms and more complex solutions may require several weeks or longer. A realistic timeline is agreed upon after requirements gathering.</p>
+              </details>
+
+              <details class="group py-lg">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <div class="flex items-baseline gap-md">
+                    <span class="font-label text-label-md text-cyan-ink">03.</span>
+                    <span class="font-title text-title-md text-carbon-black group-hover:text-cyan-ink transition-colors">What does your project delivery process look like?</span>
+                  </div>
+                  <span class="material-symbols-outlined text-slate-ink group-open:text-cyan-ink group-open:rotate-45 transition-transform" aria-hidden="true">add</span>
+                </summary>
+                <p class="pt-md pl-xl font-body text-body-md text-slate-ink">Projects typically move through discovery, requirements gathering, data assessment, solution design, development, testing, stakeholder validation and handover.</p>
+              </details>
+
+              <details class="group py-lg">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <div class="flex items-baseline gap-md">
+                    <span class="font-label text-label-md text-cyan-ink">04.</span>
+                    <span class="font-title text-title-md text-carbon-black group-hover:text-cyan-ink transition-colors">Can you work with our existing systems?</span>
+                  </div>
+                  <span class="material-symbols-outlined text-slate-ink group-open:text-cyan-ink group-open:rotate-45 transition-transform" aria-hidden="true">add</span>
+                </summary>
+                <p class="pt-md pl-xl font-body text-body-md text-slate-ink">Yes. Solutions can be designed around existing ERP systems, CRM platforms, databases, APIs, spreadsheets and cloud environments, subject to available access and integration capabilities.</p>
+              </details>
+
+              <details class="group py-lg">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <div class="flex items-baseline gap-md">
+                    <span class="font-label text-label-md text-cyan-ink">05.</span>
+                    <span class="font-title text-title-md text-carbon-black group-hover:text-cyan-ink transition-colors">Do we need clean data before starting?</span>
+                  </div>
+                  <span class="material-symbols-outlined text-slate-ink group-open:text-cyan-ink group-open:rotate-45 transition-transform" aria-hidden="true">add</span>
+                </summary>
+                <p class="pt-md pl-xl font-body text-body-md text-slate-ink">Not necessarily. Data assessment, cleaning, transformation and modelling can form part of the project scope.</p>
+              </details>
+
+              <details class="group py-lg">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <div class="flex items-baseline gap-md">
+                    <span class="font-label text-label-md text-cyan-ink">06.</span>
+                    <span class="font-title text-title-md text-carbon-black group-hover:text-cyan-ink transition-colors">Can you build an MVP before committing to a full solution?</span>
+                  </div>
+                  <span class="material-symbols-outlined text-slate-ink group-open:text-cyan-ink group-open:rotate-45 transition-transform" aria-hidden="true">add</span>
+                </summary>
+                <p class="pt-md pl-xl font-body text-body-md text-slate-ink">Yes. A minimum viable product can validate the business requirements, technical feasibility and expected value before investing in a larger implementation.</p>
+              </details>
+
+              <details class="group py-lg">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <div class="flex items-baseline gap-md">
+                    <span class="font-label text-label-md text-cyan-ink">07.</span>
+                    <span class="font-title text-title-md text-carbon-black group-hover:text-cyan-ink transition-colors">How do you determine project costs?</span>
+                  </div>
+                  <span class="material-symbols-outlined text-slate-ink group-open:text-cyan-ink group-open:rotate-45 transition-transform" aria-hidden="true">add</span>
+                </summary>
+                <p class="pt-md pl-xl font-body text-body-md text-slate-ink">Pricing depends on the scope, complexity, integration requirements, expected deliverables and ongoing support needs. A quotation can be prepared after an initial discovery session.</p>
+              </details>
+
+              <details class="group py-lg">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <div class="flex items-baseline gap-md">
+                    <span class="font-label text-label-md text-cyan-ink">08.</span>
+                    <span class="font-title text-title-md text-carbon-black group-hover:text-cyan-ink transition-colors">Will we receive documentation and training?</span>
+                  </div>
+                  <span class="material-symbols-outlined text-slate-ink group-open:text-cyan-ink group-open:rotate-45 transition-transform" aria-hidden="true">add</span>
+                </summary>
+                <p class="pt-md pl-xl font-body text-body-md text-slate-ink">Documentation, handover sessions and user training can be included in the agreed project deliverables.</p>
+              </details>
+
+              <details class="group py-lg">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <div class="flex items-baseline gap-md">
+                    <span class="font-label text-label-md text-cyan-ink">09.</span>
+                    <span class="font-title text-title-md text-carbon-black group-hover:text-cyan-ink transition-colors">Do you provide support after delivery?</span>
+                  </div>
+                  <span class="material-symbols-outlined text-slate-ink group-open:text-cyan-ink group-open:rotate-45 transition-transform" aria-hidden="true">add</span>
+                </summary>
+                <p class="pt-md pl-xl font-body text-body-md text-slate-ink">Post-delivery support, maintenance and enhancements can be arranged based on the project&#39;s requirements.</p>
+              </details>
+
+              <details class="group py-lg">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <div class="flex items-baseline gap-md">
+                    <span class="font-label text-label-md text-cyan-ink">10.</span>
+                    <span class="font-title text-title-md text-carbon-black group-hover:text-cyan-ink transition-colors">Can you work remotely or collaborate with an existing technical team?</span>
+                  </div>
+                  <span class="material-symbols-outlined text-slate-ink group-open:text-cyan-ink group-open:rotate-45 transition-transform" aria-hidden="true">add</span>
+                </summary>
+                <p class="pt-md pl-xl font-body text-body-md text-slate-ink">Yes. I can collaborate remotely with business stakeholders, developers, analysts and technical teams, subject to agreed availability and project arrangements.</p>
+              </details>
+
+            </div>
+
+            <!-- Question Submission Prototype -->
+            <div class="border border-blueprint-grid bg-soft-technical-grey p-lg lg:p-xl flex flex-col gap-lg">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">Didn&#39;t find the answer you were looking for?</h2>
+                <span class="font-label text-label-sm text-slate-ink">UI PROTOTYPE ONLY</span>
+              </div>
+
+              <form id="faq-question-form" class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-carbon-black uppercase">Name</span>
+                  <input type="text" placeholder="Your name" class="px-md py-sm bg-blueprint-white border border-blueprint-grid rounded-sm font-body text-body-md focus:border-electric-cyan focus:ring-1 focus:ring-electric-cyan focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-carbon-black uppercase">Email address</span>
+                  <input type="email" placeholder="you@company.com" class="px-md py-sm bg-blueprint-white border border-blueprint-grid rounded-sm font-body text-body-md focus:border-electric-cyan focus:ring-1 focus:ring-electric-cyan focus:outline-none">
+                </label>
+                <label class="md:col-span-2 flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-carbon-black uppercase">Your question</span>
+                  <textarea rows="3" placeholder="Ask about data architecture, timelines, or collaboration..." class="px-md py-sm bg-blueprint-white border border-blueprint-grid rounded-sm font-body text-body-md focus:border-electric-cyan focus:ring-1 focus:ring-electric-cyan focus:outline-none"></textarea>
+                </label>
+                <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-md pt-sm">
+                  <span id="faq-proto-note" class="font-label text-label-sm text-slate-ink">Design prototype: form does not transmit messages to a backend.</span>
+                  <button type="submit" class="shrink-0 whitespace-nowrap px-lg py-md bg-carbon-black text-blueprint-white rounded-sm font-label text-label-lg hover:bg-electric-cyan hover:text-carbon-black transition-colors">
+                    Send question
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="bg-soft-technical-grey py-2xl lg:py-3xl">
+        <div class="max-w-7xl mx-auto px-md lg:px-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl">
+          <div class="lg:col-span-5 flex flex-col gap-xl">
+            <div class="flex flex-col gap-md">
+              <span class="font-label text-label-md text-carbon-black uppercase flex items-center gap-xs"><span class="w-1.5 h-1.5 bg-signal-orange inline-block"></span>06 / CONTACT</span>
+              <h2 class="font-display text-display-xl-mobile lg:text-display-xl text-carbon-black">Have data. Need direction?</h2>
+              <p class="font-body text-body-lg text-slate-ink">
+                Whether you&#39;re building your first dashboard, modernizing your data infrastructure or exploring what AI can do for your business, let&#39;s talk.
+              </p>
+            </div>
+
+            <div class="bg-blueprint-white border border-blueprint-grid p-lg flex flex-col gap-sm">
+              <span class="font-label text-label-sm text-slate-ink uppercase">DIRECT CHANNELS (PLACEHOLDERS)</span>
+              <a href="mailto:hello@jeremiah-analytics.placeholder" class="py-xs border-b border-blueprint-grid flex justify-between gap-sm font-body text-body-md text-carbon-black hover:text-cyan-ink">
+                <span>Email</span>
+                <span class="font-label text-label-sm text-slate-ink truncate">hello@jeremiah-analytics.placeholder</span>
+              </a>
+              <a href="#linkedin-placeholder" class="py-xs border-b border-blueprint-grid flex justify-between gap-sm font-body text-body-md text-carbon-black hover:text-cyan-ink">
+                <span>LinkedIn</span>
+                <span class="font-label text-label-sm text-slate-ink">/in/jeremiah-placeholder</span>
+              </a>
+              <a href="#github-placeholder" class="py-xs border-b border-blueprint-grid flex justify-between gap-sm font-body text-body-md text-carbon-black hover:text-cyan-ink">
+                <span>GitHub</span>
+                <span class="font-label text-label-sm text-slate-ink">@jeremiah-placeholder</span>
+              </a>
+              <button type="button" class="mt-sm inline-flex items-center justify-center gap-sm px-md py-sm bg-soft-technical-grey border border-blueprint-grid rounded-sm font-label text-label-md text-carbon-black hover:border-electric-cyan whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span>Download CV (Placeholder)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-blueprint-white border border-blueprint-grid p-lg lg:p-2xl flex flex-col gap-lg">
+            <div class="flex items-center justify-between border-b border-blueprint-grid pb-md">
+              <h3 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-carbon-black">Project enquiry</h3>
+              <span class="font-label text-label-sm text-slate-ink">PROTOTYPE BRIEF</span>
+            </div>
+
+            <form id="project-enquiry-form" class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-carbon-black uppercase">Project type</span>
+                <select class="px-md py-sm bg-blueprint-white border border-blueprint-grid rounded-sm font-body text-body-md focus:border-electric-cyan focus:ring-1 focus:ring-electric-cyan focus:outline-none">
+                  <option>Data Engineering / Lakehouse</option>
+                  <option>Business Intelligence / Power BI</option>
+                  <option>Data Science / Forecasting</option>
+                  <option>AI &amp; Intelligent Systems</option>
+                  <option>Process Automation</option>
+                  <option>Analytics Consulting</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-carbon-black uppercase">Estimated timeline</span>
+                <select class="px-md py-sm bg-blueprint-white border border-blueprint-grid rounded-sm font-body text-body-md focus:border-electric-cyan focus:ring-1 focus:ring-electric-cyan focus:outline-none">
+                  <option>1–2 weeks (Focused prototype)</option>
+                  <option>3–6 weeks (Integrated solution)</option>
+                  <option>6+ weeks (End-to-end platform)</option>
+                  <option>Advisory / Discovery first</option>
+                </select>
+              </label>
+
+              <label class="md:col-span-2 flex flex-col gap-xs">
+                <span class="font-label text-label-md text-carbon-black uppercase">Brief description of requirements</span>
+                <textarea rows="4" placeholder="Describe your current data sources, business goals, and target outcomes..." class="px-md py-sm bg-blueprint-white border border-blueprint-grid rounded-sm font-body text-body-md focus:border-electric-cyan focus:ring-1 focus:ring-electric-cyan focus:outline-none"></textarea>
+              </label>
+
+              <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-md pt-sm">
+                <span id="enquiry-proto-note" class="font-label text-label-sm text-slate-ink">Front-end prototype only; no data is submitted.</span>
+                <button type="submit" class="shrink-0 whitespace-nowrap px-lg py-md bg-carbon-black text-blueprint-white rounded-sm font-label text-label-lg hover:bg-electric-cyan hover:text-carbon-black transition-colors">
+                  Submit project enquiry →
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-carbon-black text-blueprint-white border-t border-blueprint-grid">
+      <div class="max-w-7xl mx-auto px-md lg:px-2xl py-2xl flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-electric-cyan uppercase">JEREMIAH</span>
+          <p class="font-headline text-headline-lg-mobile lg:text-headline-lg text-blueprint-white">From raw data to real-world decisions.</p>
+        </div>
+        <span class="font-label text-label-sm text-dark-muted">© 2026 Jeremiah. Portfolio Design Prototype.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var faqForm = document.getElementById("faq-question-form");
+      var faqNote = document.getElementById("faq-proto-note");
+      if (faqForm) {
+        faqForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          faqNote.textContent = "Prototype preview: no backend is connected, so nothing was sent.";
+          faqNote.classList.add("text-carbon-black");
+        });
+      }
+      var enqForm = document.getElementById("project-enquiry-form");
+      var enqNote = document.getElementById("enquiry-proto-note");
+      if (enqForm) {
+        enqForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          enqNote.textContent = "Prototype preview: no backend is connected, so nothing was submitted.";
+          enqNote.classList.add("text-carbon-black");
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

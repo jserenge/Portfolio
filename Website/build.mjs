@@ -1,0 +1,121 @@
+
+import {cp, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createPages, escapeHtml as h} from './src/pages.mjs';
+
+const website = fileURLToPath(new URL('.', import.meta.url));
+const repository = path.resolve(website, '..');
+const dist = path.resolve(website, 'dist');
+const canonicalBase = new URL('https://jserenge.github.io/Portfolio/');
+const base = process.env.PORTFOLIO_BASE ?? canonicalBase.pathname;
+
+if (!/^\/(?:[a-zA-Z0-9][a-zA-Z0-9._-]*\/)*$/.test(base)) {
+  throw new Error('PORTFOLIO_BASE must be an absolute URL path with a trailing slash.');
+}
+const load = async (key) => JSON.parse(await readFile(path.join(repository, 'Portfolio_Content', key + '.json'), 'utf8'));
+const keys = ['contact', 'career', 'expertise', 'faq', 'projects', 'certifications'];
+const data = Object.fromEntries(await Promise.all(keys.map(async (key) => [key, await load(key)])));
+const pages = createPages(base, data);
+const validFilters = new Set(data.expertise.disciplines.map(({id}) => id));
+const projectFields = ['title','id','type','summary','problem','solution','sources','method','deliverables','impact','lesson'];
+const projectIds = new Set();
+for (const project of data.projects) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug) ||
+      projectFields.some((key) => typeof project[key] !== 'string' || !project[key].trim()) ||
+      !project.filters.length || project.filters.some((filter) => !validFilters.has(filter)) ||
+      project.steps.length < 2 || project.steps.length > 5 || !project.stack.length ||
+      projectIds.has(project.id)) {
+    throw new Error('Invalid case-study configuration: ' + JSON.stringify({slug:project.slug, id:project.id}));
+  }
+  projectIds.add(project.id);
+}
+if (new Set(pages.map(({route}) => route)).size !== pages.length) throw new Error('A route is declared twice.');
+
+async function write(relative, value) {
+  const destination = path.resolve(dist, relative);
+  const within = path.relative(dist, destination);
+  if (!within || within === '..' || within.startsWith('..' + path.sep) || path.isAbsolute(within)) {
+    throw new Error('Output path leaves dist: ' + relative);
+  }
+  await mkdir(path.dirname(destination), {recursive:true});
+  await writeFile(destination, value);
+}
+if (path.dirname(dist) !== path.resolve(website) || path.basename(dist) !== 'dist') {
+  throw new Error('Unexpected output location: ' + dist);
+}
+await rm(dist, {recursive:true, force:true});
+await cp(path.join(website, 'public'), dist, {recursive:true});
+await cp(path.join(website, 'src', 'site.js'), path.join(dist, 'site.js'));
+await cp(path.join(website, 'src', 'robot.js'), path.join(dist, 'robot.js'));
+
+const art = new URL('media/social-cover.jpg', canonicalBase).href;
+const themeScript = "(()=>{let theme;try{theme=localStorage.getItem('jayswork-theme')}catch{}if(theme!=='dark'&&theme!=='light')theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=theme})()";
+const brand = data.contact.name;
+for (const page of pages) {
+  const title = page.route ? page.title + ' | ' + brand : page.title;
+  const canonical = new URL(page.route, canonicalBase).href;
+  const meta = page.noindex ? '<meta name="robots" content="noindex">' :
+    '<link rel="canonical" href="' + h(canonical) + '">' +
+    '<meta property="og:type" content="' + (page.project ? 'article' : 'website') + '">' +
+    '<meta property="og:site_name" content="' + h(brand) + '">' +
+    '<meta property="og:title" content="' + h(title) + '">' +
+    '<meta property="og:description" content="' + h(page.description) + '">' +
+    '<meta property="og:url" content="' + h(canonical) + '">' +
+    '<meta property="og:image" content="' + h(art) + '">' +
+    '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' +
+    '<meta property="og:image:alt" content="Jeremiah Daniel Serenge’s cyan Analytics Engine robot poster">' +
+    '<meta name="twitter:card" content="summary_large_image">';
+  const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<title>' + h(title) + '</title><meta name="description" content="' + h(page.description) + '">' + meta +
+    '<script>' + themeScript + '</script><link rel="icon" href="' + base + 'favicon.svg" type="image/svg+xml">' +
+    '<link rel="preload" href="' + base + 'fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>' +
+    '<link rel="stylesheet" href="' + base + 'site.css"><script type="module" src="' + base + 'site.js"></script></head><body>\n' +
+    page.body + '\n</body></html>\n';
+  await write(page.route.endsWith('.html') ? page.route : page.route + 'index.html', html);
+}
+
+const salesFixes = new Map([
+  ['sales-analytics-page-01.png', 'silverstone-overview-01.png'],
+  ['sales-analytics-page-02.png', 'silverstone-categorydrilldown-02.png'],
+  ['sales-analytics-page-03.png', 'Silverstone-brandanalysis-03.png'],
+  ['sales-analytics-page-04.png', 'silversone-abcanalysis-04.png'],
+  ['silvrstone-categorydrilldown-02.png', 'silverstone-categorydrilldown-02.png'],
+  ['silverstone-brandanalysis-03.png', 'Silverstone-brandanalysis-03.png'],
+  ['silverstone-abcanalysis-04.png', 'silversone-abcanalysis-04.png']
+]);
+
+const assets = new Set([
+  data.contact.cv,
+  ...data.projects.flatMap(({links, visuals = []}) => [...links, ...visuals].map((item) => item.path).filter(Boolean))
+]);
+for (const asset of assets) {
+  if (!asset.startsWith('assets/') || asset.split('/').includes('..') || asset.includes('\\')) {
+    throw new Error('Expected a repository-relative path under assets/: ' + asset);
+  }
+  const source = path.join(repository, asset);
+  if (!asset.endsWith('.html')) {
+    await write(asset, await readFile(source));
+    continue;
+  }
+  let html = await readFile(source, 'utf8');
+  if (asset === 'assets/docs/sales-analytics.html') {
+    html = html.replace(/\.\.\/images\/([a-z\d-]+\.png)/gi, (match, name) => '../images/' + (salesFixes.get(name) ?? name));
+  }
+  for (const match of html.matchAll(/\.\.\/images\/([^"'?#\s<>]+\.(?:png|jpg|jpeg|webp|svg))/gi)) {
+    const name = match[1];
+    if (name.includes('/') || name.includes('\\')) throw new Error('Unexpected supporting image path: ' + name);
+    const image = 'assets/images/' + name;
+    await write(image, await readFile(path.join(repository, image)));
+  }
+  await write(asset, html);
+}
+for (const file of ['media/social-cover.jpg','media/analytics-engine-640.webp','media/analytics-engine-1024.webp']) {
+  await stat(path.join(dist, file));
+}
+
+const urls = pages.filter((page) => !page.noindex).map((page) => '  <url><loc>' + h(new URL(page.route, canonicalBase).href) + '</loc></url>');
+await write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join('\n') + '\n</urlset>\n');
+await write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + new URL('sitemap.xml', canonicalBase).href + '\n');
+await write('.nojekyll', '');
+console.log('Built ' + pages.length + ' routes in Website/dist for ' + base);

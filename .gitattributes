@@ -1,0 +1,2 @@
+# Preserve the supplied Stitch exports byte for byte.
+/Design_References/*.html -text
