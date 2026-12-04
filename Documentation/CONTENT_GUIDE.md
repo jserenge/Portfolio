@@ -1,4 +1,4 @@
-# Maintaining Lola Analytics
+# Maintaining the Jeremiah Serenge portfolio
 
 ## Commercial content
 

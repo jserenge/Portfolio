@@ -1,6 +1,6 @@
-# Lola Analytics project inventory
+# Jeremiah Serenge project inventory
 
-This inventory maps the public archive to the evidence reviewed for each project. Client names reflect documented engagements, not implied direct Lola Analytics contracts. Screenshot permissions and outstanding gaps are identified in the recovery report.
+This inventory maps the public archive to the evidence reviewed for each project. Engagement labels distinguish past employer work, independent engagements, portfolio examples and other sources. Screenshot permissions and outstanding gaps are identified in the recovery report.
 
 ## PRJ-27 · Sales Pipeline Intelligence
 

@@ -40,8 +40,9 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     ['talk', 'Let’s Talk', enquiry]
   ];
   const logo = '<a class="brand" aria-label="' + h(brand.name) + ' home" href="' + link() + '">' +
-    '<img class="brand-light" src="' + link('media/brand/horizontal-light.svg') + '" width="314" height="69" alt="">' +
-    '<img class="brand-dark" src="' + link('media/brand/horizontal-dark.svg') + '" width="314" height="69" alt=""></a>';
+    '<img class="brand-light" src="' + link('media/brand/symbol.svg') + '" width="83" height="56" alt="">' +
+    '<img class="brand-dark" src="' + link('media/brand/symbol-dark.svg') + '" width="83" height="56" alt="">' +
+    '<span class="brand-copy"><strong>' + h(brand.name) + '</strong><span>' + h(brand.role) + '</span></span></a>';
   function cta(solution) {
     const interest = solution ? '&amp;solution=' + encodeURIComponent(solution) : '';
     return '<section class="cta blueprint"><div class="shell cta-inner"><div>' + sectionTitle('Project enquiry', 'Let’s talk about what you need.') +
@@ -56,7 +57,8 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
       '<a class="button nav-cta" href="' + enquiry + '"' + (active === 'talk' ? ' aria-current="page"' : '') + '><i aria-hidden="true"></i> Let’s talk</a>' +
       '<button type="button" class="icon-button menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation" hidden>' + menuIcon + '</button></div></div></header>';
   }
-  const footer = '<footer class="site-footer"><div class="shell footer-inner"><div>' + logo + '<p>' + h(brand.tagline) + '<br>' + h(contact.location) + '</p></div><div class="footer-links">' +
+  const footer = '<footer class="site-footer"><div class="shell footer-inner"><div>' + logo + '<p><strong>' + h(brand.tagline) + '</strong><br>' +
+    h(brand.description) + '<br>' + h(contact.location) + '</p></div><div class="footer-links">' +
     inline('GitHub', repo) + inline('LinkedIn', linkedIn) + inline('Archived CV', cv) + '<a href="' + link('design-system/') + '">Design system</a></div></div></footer>';
   const pageIntro = (eyebrow, title, description) => '<section class="page-intro"><div class="shell intro-grid"><div>' +
     label(eyebrow) + '<h1>' + h(title) + '</h1></div><p>' + h(description) + '</p></div></section>';
@@ -73,7 +75,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   }
 
   const helpers = {link, label, action, inline, sectionTitle};
-  const hero = renderHero(helpers, expertise, brand, contact);
+  const hero = renderHero(helpers, expertise, brand);
   const disciplines = renderExpertise(helpers, expertise);
   const appliedProjects = appliedMl.featured.map(slug => projects.find(project => project.slug === slug));
   const appliedOverview = renderAppliedOverview(helpers, appliedProjects);
@@ -90,7 +92,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     renderSolutions(helpers,commercial,catalogue) + renderFeatured(helpers,commercial.featured,catalogue,flow,archiveGroups) +
     renderFounderAndDifferences(helpers,commercial,contact,catalogue) + appliedOverview + ecosystem + clients + renderAiOverview(helpers) +
     renderEngagement(helpers,commercial) + endorsements + renderCalculator(helpers) + renderFaqPreview(helpers,faq) + '<div id="contact">' + cta() + '</div>';
-  const methodPage = pageIntro('Expertise','How the work fits together.','Explore the five disciplines, the technical data lifecycle and the tools behind Lola Analytics projects.') + disciplines + lifecycle + ecosystem + cta();
+  const methodPage = pageIntro('Expertise','How the work fits together.','Explore the five disciplines, the technical data lifecycle and the tools behind my projects.') + disciplines + lifecycle + ecosystem + cta();
   function projectRow(project) {
     const destination = link('work/' + project.slug + '/');
     const tags = project.catalogue;
@@ -184,7 +186,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
 
   const palette = [['Canvas','#F7F8F5'],['Surface','#EAF0F2'],['Primary type','#17252D'],['Secondary type','#52636D'],
     ['Electric Cyan','#00B6DB'],['Ember Orange','#FF6238'],['Muted Violet','#8064C6'],['Deep Teal','#0B7A8F'],['Border','#D5E0E3']];
-  const system = pageIntro('Design system', 'Lola Analytics design system', 'The colours, typography and motion used across the portfolio.') +
+  const system = pageIntro('Design system', brand.name + ' design system', 'The colours, typography and motion used across the portfolio.') +
     '<section class="section"><div class="shell"><h2>Colour palette</h2><ul class="palette">' +
     palette.map(([name, hex]) => '<li><span style="--swatch:' + hex + '"></span><strong>' + name + '</strong><code>' + hex + '</code></li>').join('') + '</ul></div></section>' +
     '<section class="section soft"><div class="shell text-columns"><div><h2>Typography</h2><p class="sample-display">Satoshi</p><p>Bold for display headings, Regular for body text, Medium for controls and technical detail, and Italic for emphasis.</p>' +
@@ -192,7 +194,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     inline('View the original branded robot poster', link('media/analytics-engine-1024.webp')) + '</div></div></div></section>';
 
   return [
-    { route: '', nav: 'home', title: brand.name + ' | See clearly. Decide confidently.', description: 'Lola Analytics, founded by Jeremiah Daniel Serenge, builds data platforms, business reporting, production ML and automation.', content: homepage, hero: true, appliedMl: true },
+    { route: '', nav: 'home', title: brand.name + ' | ' + brand.role, description: brand.description + ' I build data platforms, business reporting, production machine learning and automation.', content: homepage, hero: true, appliedMl: true },
     { route: 'solutions/', nav: 'solutions', title: 'Solutions', description: 'Build a reliable data foundation, improve reporting, anticipate opportunities and put intelligence to work.', content: renderSolutions(helpers,commercial,catalogue,true) + cta() },
     { route: 'method/', nav: 'expertise', title: 'Expertise and Data Lifecycle', description: 'Discover, Engineer, Analyse, Predict and Automate across the technical data lifecycle.', content: methodPage },
     { route: 'work/', nav: 'work', title: 'Selected Work', description: 'Data engineering, business intelligence, data science, AI and automation case studies by Jeremiah Daniel Serenge.', content: work },
@@ -203,7 +205,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     { route: 'faq/', nav: 'faq', title: 'Ask Me Anything', description: 'Frequently asked questions about analytics projects, scope, pricing and delivery.', content: faqPage },
     { route: 'lets-talk/', nav: 'talk', title: 'Let’s Talk', description: 'Talk to Jeremiah Daniel Serenge about your data, reporting, machine learning or automation project.', content: consultation },
     { route: 'contact/', title: 'Let’s Talk', description: 'Find the project enquiry form and answers to common questions.', content: oldContact, noindex: true },
-    { route: 'design-system/', title: 'Lola Analytics Design System', description: 'Colour, typography, image and motion standards for Jeremiah Daniel Serenge’s portfolio.', content: system },
+    { route: 'design-system/', title: 'Design System', description: 'Colour, typography, image and motion standards for Jeremiah Daniel Serenge’s portfolio.', content: system },
     { route: '404.html', title: 'Page not found', description: 'Find your way back to the portfolio.', content: pageIntro('404 / Page not found', 'This page has moved.', 'Explore the home page or look for the case study in Selected Work.') + '<div class="shell actions error-actions">' + action('Home', link(), true) + action('Selected work', link('work/')) + '</div>', noindex: true }
   ].map((page) => ({
     ...page,
