@@ -21,6 +21,10 @@
 3. Use links for supporting material and include an alt description and optional caption for every image. The JSON order sets the archive order. The build publishes declared evidence and approved local walkthroughs.
 4. Rebuild and review the project in Selected Work and at /Portfolio/work/YOUR-SLUG/. Verify the filters, links and case metrics before publishing.
 
+For featured work, use `caseStudy.headline` and `caseStudy.change` with the project’s `problem` and `application` fields to explain the business case up front. Use `caseStudy.implementation` for the expandable technical steps. The `industryExamples` in `commercial.json` use existing industry filter IDs and cite cases that substantiate the examples.
+
+Use the optional `demo` object only when the interactive asset is supplied and ready for the intended audience. Set `kind` to `synthetic` or `original`, provide either an HTTPS `url` or a repository-relative `path` under `assets/`, and include a short `note` when visitors need access information. The site renders a separate launch action from the case-study action and labels the evidence.
+
 ## Applied machine learning
 
 - Edit Portfolio_Content/appliedMl.json for the featured case-study order, twelve production ML stages and available enterprise capabilities. An applied case references a chart key from that file in its project record. Keep the case summary separate from the illustrative dataset that explains its method.

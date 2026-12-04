@@ -25,7 +25,7 @@
   },
   {
     "question": "How much does a project cost?",
-    "answer": "I propose a quotation after reviewing the data, integrations, scope and infrastructure. The proposal identifies deliverables, assumptions, milestones, licensing and any agreed support."
+    "answer": "I propose a quotation after reviewing the data, integrations, scope and infrastructure. Before you commit, we agree deliverables, acceptance criteria, assumptions, milestones, licensing and any separately scoped support."
   },
   {
     "question": "Can you automate our existing reporting?",
@@ -37,14 +37,18 @@
   },
   {
     "question": "How do you handle data security and confidentiality?",
-    "answer": "We agree what information is needed, who may access it and how it will be handled. I work with approved environments and least-privilege access. Share a description or redacted sample during discovery."
+    "answer": "During scoping, we agree what data is needed, who can access it, approved storage, and how confidentiality and access removal will be handled. I use approved environments and least-privilege access. A description or redacted sample is enough to start the conversation."
+  },
+  {
+    "question": "Who owns the solution and its intellectual property?",
+    "answer": "Ownership, intellectual property, licence terms, and access to code, configuration and documentation are agreed during scoping. The agreement covers the materials to be handed over and any third-party components your team will operate."
   },
   {
     "question": "Will our team receive documentation and training?",
-    "answer": "Handover can include data definitions, architecture notes, runbooks and walkthroughs tailored to the teams that use and maintain the system."
+    "answer": "We agree who will operate the solution and what they need at handover. That can include data definitions, architecture notes, versioned code or configuration, runbooks and training so the team can reproduce routine work and maintain the system."
   },
   {
     "question": "What happens after project delivery?",
-    "answer": "We review adoption, confirm ownership and close out the agreed deliverables. Monitoring, ongoing support and future improvements can be scoped separately."
+    "answer": "We review the agreed acceptance criteria, confirm who owns and operates the solution and hand over the agreed materials. Monitoring, ongoing support and future improvements can be scoped separately."
   }
 ]

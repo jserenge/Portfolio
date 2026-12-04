@@ -1,7 +1,7 @@
 
 import {escapeHtml as h} from './markup.mjs';
 
-export function renderHero({link, label, action, inline}, expertise, brand) {
+export function renderHero({link, label, action, inline}, expertise, brand, contact) {
   const method = link('method/');
   const model = JSON.stringify(expertise.orbit).replaceAll('<', '\\u003c');
   const colors = (item) => ' style="--category:' + h(item.color) + ';--category-dark:' + h(item.darkColor) + '"';
@@ -15,10 +15,9 @@ export function renderHero({link, label, action, inline}, expertise, brand) {
   return '<section id="home" class="hero"><div class="shell hero-layout"><div class="hero-copy">' +
     label(brand.tagline) +
     '<h1><span>Your data.</span><span>One unified system.</span><em>Better decisions.</em></h1>' +
-    '<p>Lola Analytics helps businesses connect fragmented data, automate reporting, develop predictive models and turn intelligence into operational action.</p>' +
-    '<p class="hero-context">From business intelligence and enterprise data engineering to production machine learning and intelligent automation, I build solutions that work within your business environment.</p>' +
-    '<p class="hero-context-short">I build with the enterprise and open-source tools that fit your business.</p>' +
-    '<div class="actions">' + action('Let’s solve your data problem', link('lets-talk/') + '?path=discovery', true) + inline('Explore our work', link('work/')) + '</div></div>' +
+    '<p>Bring scattered data together, spend less time preparing reports and act earlier on what the numbers show.</p>' +
+    '<p class="hero-context">I’m ' + h(contact.name) + ', an independent analytics consultant and founder of Lola Analytics.</p>' +
+    '<div class="actions">' + action('Let’s solve your data problem', link('lets-talk/') + '?path=discovery', true) + inline('Explore my work', link('work/')) + '</div></div>' +
     '<div class="orbit-visual" data-orbit data-method-url="' + method + '"><div class="orbit-stage" id="stage" aria-label="Services orbiting the robot">' +
     '<svg class="orbit-contours" viewBox="0 0 640 560" fill="none" aria-hidden="true" preserveAspectRatio="none">' +
     '<path d="M285 -40C145 72 244 191 466 226S714 386 565 567 M317 -43C164 84 273 179 489 213S742 377 601 569 M350 -47C191 80 292 169 509 201S755 356 639 567 M382 -43C228 71 319 155 534 190S781 343 674 564 M418 -43C270 67 342 143 558 181S799 319 712 562"/>' +
@@ -90,10 +89,10 @@ export function renderConsultation({link, label, sectionTitle, inline}, {contact
     'The form prepares a draft in your email app. You can also copy the enquiry or email me directly.';
   const steps = [
     ['Discovery','We discuss the problem, who it affects and what a good outcome looks like.'],
-    ['Data assessment','I review sources, access, data quality and the systems you already use.'],
-    ['Proposal and quotation','We agree on scope, deliverables, milestones and cost.'],
+    ['Data assessment','I review sources, data quality, access controls and confidentiality requirements.'],
+    ['Proposal and quotation','Before you commit, we agree on deliverables, acceptance criteria, milestones, cost and ownership.'],
     ['Implementation','I build and validate the solution with the people who will use it.'],
-    ['Handover and support','We review the solution and agree on documentation, training and support.']
+    ['Handover and support','We review acceptance, hand over agreed materials and training, and discuss any separately scoped support.']
   ];
   return '<section class="consultation" id="contact"><div class="shell consultation-layout"><div class="consultation-profile">' + label('Let’s Talk') +
     '<h1>You bring the problem. <em>I’ll help build the solution.</em></h1><p>Whether your data is scattered across systems, your reporting takes too long, or you have an idea that needs to move into production, tell me what you are trying to achieve.</p>' +
