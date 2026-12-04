@@ -91,7 +91,6 @@ export function renderFounderAndDifferences(helpers, commercial, contact, projec
   return '<section class="section soft" id="about"><div class="shell commercial-split"><div class="founder-story">' +
     '<h2>Enterprise thinking. Direct accountability.</h2>' +
     '<p class="founder-origin">You work directly with me, <strong>' + h(contact.name) + '</strong>, from the first discussion through delivery and handover.</p>' +
-    '<p>' + h(commercial.brand.story) + '</p>' +
     '<div class="actions">' + inline('Career journey',link('career/')) + inline('Archived CV',link(contact.cv)) +
     '</div></div><div class="difference-list">' + commercial.differentiators.map(([title,copy,slug]) =>
       '<article><h3>' + h(title) + '</h3><p>' + h(copy) + '</p>' +

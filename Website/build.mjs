@@ -95,20 +95,21 @@ await cp(path.join(website, 'src', 'site.js'), path.join(dist, 'site.js'));
 await cp(path.join(website, 'src', 'animation'), path.join(dist, 'animation'), {recursive:true});
 for (const [filename, bytes] of webfonts) await write('fonts/satoshi/' + filename, bytes);
 
-const art = new URL('media/brand/social-cover.jpg', canonicalBase).href;
+const art = new URL('media/brand/social-cover.jpg?v=jeremiah-serenge', canonicalBase).href;
 const themeScript = "(()=>{let theme='light';try{if(localStorage.getItem('jayswork-theme')==='dark')theme='dark'}catch{}document.documentElement.dataset.theme=theme})()";
-const brand = data.commercial.brand.name;
+const {name: brand, role: brandRole} = data.commercial.brand;
+const personId = new URL('#jeremiah-serenge', canonicalBase).href;
 const businessSchema = JSON.stringify({
   '@context':'https://schema.org',
-  '@type':'ProfessionalService',
-  name:brand,
-  url:canonicalBase.href,
-  logo:new URL('media/brand/symbol.svg', canonicalBase).href,
-  image:art,
-  description:'Independent consultancy for data platforms, business intelligence, machine learning and automation.',
-  founder:{'@type':'Person', name:data.contact.name, sameAs:[data.contact.linkedin]},
-  hasOfferCatalog:{'@type':'OfferCatalog', name:'Analytics solutions', itemListElement:data.commercial.solutions.map(({title}) =>
-    ({'@type':'Offer', itemOffered:{'@type':'Service', name:title}}))}
+  '@graph': [
+    {'@type':'Person', '@id':personId, name:brand, jobTitle:brandRole, url:canonicalBase.href,
+      image:new URL('media/portraits/jeremiah-at-desk-800.webp', canonicalBase).href, sameAs:[data.contact.linkedin,data.contact.github]},
+    {'@type':'Service', name:'Data and analytics consulting', url:new URL('solutions/', canonicalBase).href,
+      provider:{'@id':personId}, image:art,
+      description:'Independent consultancy for data platforms, business intelligence, machine learning and automation.',
+      hasOfferCatalog:{'@type':'OfferCatalog', name:'Analytics solutions', itemListElement:data.commercial.solutions.map(({title}) =>
+        ({'@type':'Offer', itemOffered:{'@type':'Service', name:title}}))}}
+  ]
 }).replaceAll('<','\\u003c');
 for (const page of pages) {
   const title = page.route ? page.title + ' | ' + brand : page.title;
@@ -122,7 +123,7 @@ for (const page of pages) {
     '<meta property="og:url" content="' + h(canonical) + '">' +
     '<meta property="og:image" content="' + h(art) + '">' +
     '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' +
-    '<meta property="og:image:alt" content="Lola Analytics wordmark and tagline beside the cyan lightbulb robot">' +
+    '<meta property="og:image:alt" content="' + h(brand + ' and the analytics logo beside the cyan lightbulb robot') + '">' +
     '<meta name="twitter:card" content="summary_large_image">';
   const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + h(title) + '</title><meta name="description" content="' + h(page.description) + '">' + meta +
@@ -167,11 +168,12 @@ for (const [legacyPath, slug] of Object.entries(data.commercial.legacyEvidence))
   const destination = h(base + 'work/' + slug + '/');
   // Keep the old document URL usable without publishing the raw screenshot gallery.
   await write(legacyPath, '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">' +
-    '<title>Portfolio evidence | Lola Analytics</title><meta name="robots" content="noindex">' +
+    '<title>Portfolio evidence | ' + h(brand) + '</title><meta name="robots" content="noindex">' +
     '<meta http-equiv="refresh" content="0;url=' + destination + '"><body><h1>This portfolio evidence has moved</h1>' +
     '<p><a href="' + destination + '">Open the case study</a></p></body></html>');
 }
-for (const file of ['media/brand/social-cover.jpg','media/brand/horizontal-light.svg','media/brand/horizontal-dark.svg','media/brand/favicon.svg',
+for (const file of ['media/brand/social-cover.jpg','media/brand/symbol.svg','media/brand/symbol-dark.svg',
+  'media/brand/horizontal-light.svg','media/brand/horizontal-dark.svg','media/brand/favicon.svg',
   ...data.projects.flatMap(project => project.preview ? [project.preview.path] : []),'media/hero/robot.webp','media/hero/robot-hd.webp',
   'media/portraits/jeremiah-at-desk-480.webp','media/portraits/jeremiah-at-desk-800.webp']) {
   await stat(path.join(dist, file));

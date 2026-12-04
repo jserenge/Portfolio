@@ -2,7 +2,7 @@
 const header = document.querySelector('.site-header');
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#primary-nav');
-const mobile = matchMedia('(max-width: 1110px)');
+const mobile = matchMedia('(max-width: 1180px)');
 header.classList.add('js-nav');
 menu.hidden = false;
 
@@ -223,7 +223,7 @@ if (form) {
     const fields = [['Enquiry','enquiry_path'],['Solution','solution'],['Name','name'],['Email','email'],['Organization','organization'],['Project type','type'],
       ['Existing systems','systems'],['Expected timeline','timeline'],['Budget range','budget']];
     const scope = data.get('type') || data.get('solution');
-    const subject = 'Lola Analytics | ' + enquiry + (scope ? ' — ' + scope : '');
+    const subject = form.dataset.brandName + ' | ' + enquiry + (scope ? ' — ' + scope : '');
     message = fields.flatMap(([label, key]) => {
       const value = data.get(key)?.trim();
       return value ? [label + ': ' + value] : [];
@@ -242,7 +242,7 @@ if (form) {
     submit.textContent = 'Sending…';
     status.textContent = 'Sending your enquiry…';
     data.set('subject', subject);
-    data.set('from_name', 'Lola Analytics');
+    data.set('from_name', form.dataset.brandName);
     try {
       const response = await fetch(form.action, {method:'POST', headers:{Accept:'application/json'}, body:data, signal:AbortSignal.timeout(15000)});
       const reply = await response.json();

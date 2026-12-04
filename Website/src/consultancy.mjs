@@ -1,7 +1,7 @@
 
 import {escapeHtml as h} from './markup.mjs';
 
-export function renderHero({link, label, action, inline}, expertise, brand, contact) {
+export function renderHero({link, label, action, inline}, expertise, brand) {
   const method = link('method/');
   const model = JSON.stringify(expertise.orbit).replaceAll('<', '\\u003c');
   const colors = (item) => ' style="--category:' + h(item.color) + ';--category-dark:' + h(item.darkColor) + '"';
@@ -15,8 +15,8 @@ export function renderHero({link, label, action, inline}, expertise, brand, cont
   return '<section id="home" class="hero"><div class="shell hero-layout"><div class="hero-copy">' +
     label(brand.tagline) +
     '<h1><span>Your data.</span><span>One unified system.</span><em>Better decisions.</em></h1>' +
-    '<p>Bring scattered data together, spend less time preparing reports and act earlier on what the numbers show.</p>' +
-    '<p class="hero-context">I’m ' + h(contact.name) + ', an independent analytics consultant and founder of Lola Analytics.</p>' +
+    '<p>' + h(brand.description) + ' I help teams spend less time preparing reports and act earlier on what the numbers show.</p>' +
+    '<p class="hero-context">I’m ' + h(brand.name) + ', an independent analytics consultant.</p>' +
     '<div class="actions">' + action('Let’s solve your data problem', link('lets-talk/') + '?path=discovery', true) + inline('Explore my work', link('work/')) + '</div></div>' +
     '<div class="orbit-visual" data-orbit data-method-url="' + method + '"><div class="orbit-stage" id="stage" aria-label="Services orbiting the robot">' +
     '<svg class="orbit-contours" viewBox="0 0 640 560" fill="none" aria-hidden="true" preserveAspectRatio="none">' +
@@ -79,6 +79,7 @@ export function renderArchitecture({sectionTitle, link, inline}) {
 }
 
 export function renderConsultation({link, label, sectionTitle, inline}, {contact, expertise, formKey, commercial}) {
+  const {brand} = commercial;
   const email = 'mailto:' + h(contact.email);
   const field = (title, html, wide = false, brief = false) => '<label' + (wide ? ' class="wide"' : '') +
     (brief ? ' data-brief-field' : '') + '><span>' + title + '</span>' + html + '</label>';
@@ -98,12 +99,12 @@ export function renderConsultation({link, label, sectionTitle, inline}, {contact
     '<h1>You bring the problem. <em>I’ll help build the solution.</em></h1><p>Whether your data is scattered across systems, your reporting takes too long, or you have an idea that needs to move into production, tell me what you are trying to achieve.</p>' +
     '<figure class="consultation-portrait"><img src="' + link('media/portraits/jeremiah-at-desk-480.webp') + '" srcset="' + link('media/portraits/jeremiah-at-desk-480.webp') + ' 480w, ' +
     link('media/portraits/jeremiah-at-desk-800.webp') + ' 800w" sizes="(max-width:461px) 78vw, (max-width:800px) 360px, 430px" width="480" height="600" alt="Jeremiah Daniel Serenge seated at his desk beside a computer">' +
-    '<figcaption><strong>' + h(contact.name) + '</strong><span>Founder, Lola Analytics · ' + h(contact.location) + '</span></figcaption></figure>' +
+    '<figcaption><strong>' + h(brand.name) + '</strong><span>' + h(brand.role) + ' · ' + h(contact.location) + '</span></figcaption></figure>' +
     '<address><a href="' + email + '">' + h(contact.email) + '</a><a href="tel:' + h(contact.phoneHref) + '">' + h(contact.phone) + '</a><div class="actions">' +
     inline('LinkedIn', h(contact.linkedin)) + inline('GitHub', h(contact.github)) + '</div></address></div>' +
-    '<form class="enquiry-form" data-enquiry data-email="' + h(contact.email) + '" method="post"' +
+    '<form class="enquiry-form" data-enquiry data-email="' + h(contact.email) + '" data-brand-name="' + h(brand.name) + '" method="post"' +
     (formKey ? ' action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value="' + h(formKey) + '"><input type="checkbox" name="botcheck" hidden tabindex="-1">' : '>') +
-    '<h2>Talk to Lola Analytics</h2><p class="form-note" id="enquiry-note">' + guidance + '</p>' +
+    '<h2>Talk to ' + h(brand.name) + '</h2><p class="form-note" id="enquiry-note">' + guidance + '</p>' +
     '<fieldset class="enquiry-path"><legend>How would you like to start?</legend>' +
     '<label><input type="radio" name="enquiry_path" value="discovery" checked><span>Introductory discovery conversation</span></label>' +
     '<label><input type="radio" name="enquiry_path" value="brief"><span>Detailed project brief</span></label></fieldset>' +
