@@ -83,7 +83,7 @@ export function renderConsultation({link, label, sectionTitle, inline}, {contact
   const email = 'mailto:' + h(contact.email);
   const field = (title, html, wide = false, brief = false) => '<label' + (wide ? ' class="wide"' : '') +
     (brief ? ' data-brief-field' : '') + '><span>' + title + '</span>' + html + '</label>';
-  const select = (name, options) => '<select name="' + name + '" data-brief-required><option value="">Select an option</option>' +
+  const select = (name, options, required = false) => '<select name="' + name + '"' + (required ? ' data-brief-required' : '') + '><option value="">Select an option</option>' +
     options.map((option) => '<option>' + h(option) + '</option>').join('') + '</select>';
   const guidance = formKey ?
     'Your enquiry goes to Jeremiah via Web3Forms. Share a description of the problem and the systems involved. Leave out confidential records and credentials.' :
@@ -113,12 +113,12 @@ export function renderConsultation({link, label, sectionTitle, inline}, {contact
     field('Organization (optional)', '<input name="organization" autocomplete="organization" maxlength="120">') +
     field('Email address', '<input name="email" type="email" autocomplete="email" maxlength="150" required>') +
     field('Solution of interest (optional)', '<select name="solution"><option value="">Still exploring</option>' +
-      commercial.solutions.map(({id,title}) => '<option value="' + h(id) + '">' + h(title) + '</option>').join('') + '</select>') +
-    field('Project type', select('type', [...expertise.disciplines.map(({name}) => name), 'Multiple disciplines / still exploring']), false, true) +
+      [...commercial.solutions,...commercial.specialties].map(({id,title}) => '<option value="' + h(id) + '">' + h(title) + '</option>').join('') + '</select>') +
+    field('Project type', select('type', [...expertise.disciplines.map(({name}) => name), 'Multiple disciplines / still exploring'], true), false, true) +
     field('Existing systems or technologies (optional)', '<input name="systems" maxlength="250">', true, true) +
     field('Describe the business problem', '<textarea name="message" rows="5" maxlength="1500" required></textarea>', true) +
     field('Budget range (optional)', '<input name="budget" maxlength="120" placeholder="Include a currency if known">', false, true) +
-    field('Expected timeline', select('timeline', ['Within a month','1–3 months','3–6 months','Flexible / exploring']), false, true) + '</div>' +
+    field('Expected timeline (optional)', select('timeline', ['Within a month','1–3 months','3–6 months','Flexible / exploring']), false, true) + '</div>' +
     '<div class="actions"><button class="button primary" aria-describedby="enquiry-note" type="submit"' + (formKey ? '' : ' disabled') + '>Send enquiry <span aria-hidden="true">↗</span></button>' +
     '<a class="text-link" href="' + email + '">Email directly</a></div><div class="form-result" hidden data-result><p role="status" data-form-status></p>' +
     '<div class="actions" data-email-alternatives hidden><a class="text-link" data-draft>Open email draft</a><button type="button" class="text-link" data-copy>Copy enquiry</button></div></div></form></div></section>' +

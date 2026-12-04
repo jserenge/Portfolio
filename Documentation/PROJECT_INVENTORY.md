@@ -2,21 +2,37 @@
 
 This inventory maps the public archive to the evidence reviewed for each project. Client names reflect documented engagements, not implied direct Lola Analytics contracts. Screenshot permissions and outstanding gaps are identified in the recovery report.
 
+## PRJ-27 · Sales Pipeline Intelligence
+
+- **Client or organisation** — Unconfirmed for attribution
+- **Industry** — Cross-industry commercial operations
+- **Type of work** — Implementation review
+- **Original source** — Owner-supplied `case-lead-visibility.html` and local synthetic lead-pipeline mockup
+- **Business challenge** — Identify where CRM opportunities stall and which records the sales team should review first.
+- **Solution** — The brief describes scheduled CRM ingestion, raw preservation, transformation, a shared model and Detect, Diagnose and Decide views.
+- **Technology and methods** — Microsoft Fabric, Power BI, DAX and Python, as described in the brief
+- **Visual assets** — Synthetic mockup and a labelled illustrative schematic. Related sales exports did not establish a match to the case.
+- **Project links** — Local review route `/Portfolio/work/sales-pipeline-intelligence/`
+- **Outcome evidence** — Operational delivery and measured outcomes await confirmation. Opportunity value at risk describes potential value.
+- **Relevant testimonial** — No verified case-specific relationship
+- **Publication readiness** — Draft for implementation review
+- **Confidentiality and missing information** — Confirm the shipped views, rules and cadence. Original report captures need clearance. CRM update timestamps establish record changes only.
+
 ## PRJ-15 · Tender RADAR
 
 - **Client or organisation** — Computer Pride Kenya
 - **Industry** — Technology services
-- **Type of work** — Prior-role work
-- **Original source** — Owner-supplied updated CV and career.json
-- **Business challenge** — Commercial teams needed a reproducible way to discover opportunities and prioritize follow-up across several sources.
-- **Solution** — Unify CRM, ERP and external data in a Fabric lakehouse and use the curated data to score and recommend leads.
+- **Type of work** — Internal business solution
+- **Original source** — Owner-supplied CV, career.json and `case-tender-radar.html`
+- **Business challenge** — Find relevant tenders across public sources and prioritise review.
+- **Solution** — Curate tender notices and shortlist opportunities against the company’s services. The wider platform included CRM and ERP data.
 - **Technology and methods** — Microsoft Fabric, PySpark, Power BI, Dynamics 365 Business Central
-- **Visual assets** — Application overview; existing project schematic
+- **Visual assets** — Two local dashboard concepts and a labelled illustrative workflow
 - **Project links** — [Case study](https://jserenge.github.io/Portfolio/work/tender-radar/)
-- **Outcome evidence** — The updated CV documents the application and workflow. Commercial impact metrics are pending.
+- **Outcome evidence** — The updated CV documents a discovery and scoring application. Commercial impact metrics are pending.
 - **Relevant testimonial** — Pending relevant evidence
 - **Publication readiness** — Public case study at the stated evidence level.
-- **Confidentiality and missing information** — No commercial impact measurement or cleared client-facing screens supplied.
+- **Confidentiality and missing information** — Confirm operational collection, scoring, human review and tracking. No cleared production screenshots or measured result were supplied.
 
 ## PRJ-01 · Enterprise Big Data Pipeline
 
@@ -146,21 +162,21 @@ This inventory maps the public archive to the evidence reviewed for each project
 - **Publication readiness** — Public case study at the stated evidence level.
 - **Confidentiality and missing information** — Public notebook, underlying research data and outcome verification are unavailable.
 
-## PRJ-07 · Loan Portfolio Dashboard
+## PRJ-07 · Credit Performance Intelligence
 
 - **Client or organisation** — Withheld or unconfirmed
 - **Industry** — Financial services
-- **Type of work** — Portfolio example
-- **Original source** — e138663 and assets/docs/jd-bi-loan-portfolio-dashboard (1).html
-- **Business challenge** — Portfolio managers need to compare lending performance and follow changes in credit quality.
-- **Solution** — Organize risk, collections and lending views around a common reporting model.
-- **Technology and methods** — Power BI, DAX
+- **Type of work** — Delivered reporting
+- **Original source** — Owner-supplied `case-credit-dashboard.html`, e138663 and `assets/docs/jd-bi-loan-portfolio-dashboard (1).html`. The owner confirmed these describe the same engagement.
+- **Business challenge** — Give credit and operations teams a shared view of performance across loans, payments and customers.
+- **Solution** — Combine portfolio records, use agreed credit definitions and organise executive, risk, collections and lending views around a reporting model.
+- **Technology and methods** — Power BI, DAX, SQL and semantic modelling. The brief also describes Fabric and paginated reporting.
 - **Visual assets** — assets/images/00-cover.png and 01–05 dashboard pages; redacted executive overview excerpt
 - **Project links** — [Case study](https://jserenge.github.io/Portfolio/work/loan-portfolio-dashboard/)
-- **Outcome evidence** — The published report documents the delivered views. Operational impact figures are pending.
+- **Outcome evidence** — Original report captures verify the dashboard views. Confirmed outcome measurements and paginated report captures remain outstanding.
 - **Relevant testimonial** — Pending relevant evidence
 - **Publication readiness** — Public case study at the stated evidence level.
-- **Confidentiality and missing information** — Withhold internal loan, branch, borrower and collection figures. Confirm if 2efdd9f “Credit Analysis Report” describes the same work.
+- **Confidentiality and missing information** — Withhold internal loan, branch, borrower and collection figures. The older “Credit Analysis Report” title in 2efdd9f remains an unverified historical alias.
 
 ## PRJ-08 · Sales Analytics Dashboard
 

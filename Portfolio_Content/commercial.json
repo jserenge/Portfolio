@@ -7,9 +7,9 @@
   "solutions": [
     {
       "id": "platforms",
-      "title": "Unified Data Platforms",
+      "title": "Build a reliable data foundation",
       "audience": "Finance, operations and data teams whose ERP, CRM, spreadsheets and APIs hold different versions of the same metrics.",
-      "challenge": "Connect fragmented sources and give reporting and modelling a dependable data foundation.",
+      "challenge": "Bring scattered data together so your team can work from a dependable source.",
       "value": "A governed foundation can make reports easier to reconcile and give new analyses a shared starting point.",
       "deliverables": [
         "Data warehouse or Lakehouse",
@@ -25,9 +25,9 @@
     },
     {
       "id": "reporting",
-      "title": "Business Intelligence & Reporting",
+      "title": "Reporting your business can trust",
       "audience": "Leadership, finance, sales and operations teams still assembling reports by hand.",
-      "challenge": "Replace manual reporting with a shared view of the metrics and exceptions that drive decisions.",
+      "challenge": "Give teams a shared view of performance, with consistent definitions and less manual reporting.",
       "value": "Teams can spend less time assembling reports and more time investigating changes.",
       "deliverables": [
         "Executive dashboards",
@@ -37,87 +37,53 @@
         "Automated KPI monitoring"
       ],
       "projects": [
-        "sales-analytics-dashboard",
-        "loan-portfolio-dashboard"
+        "loan-portfolio-dashboard",
+        "sales-analytics-dashboard"
       ]
     },
     {
       "id": "machine-learning",
-      "title": "Enterprise Machine Learning",
-      "audience": "Teams with a predictive use case that needs to work in a real production environment.",
-      "challenge": "Move from experimentation to models that can be deployed, evaluated and monitored.",
-      "value": "Predictions become available at the right moment, with a clear way to track and improve performance.",
+      "title": "Anticipate your next opportunity",
+      "audience": "Teams planning demand, understanding customer behaviour or deciding which opportunity to act on next.",
+      "challenge": "Use your data to anticipate demand, identify risks and prioritise opportunities.",
+      "value": "Teams can use forecasts, recommendations and risk signals in planning and day-to-day decisions.",
       "deliverables": [
-        "Feature engineering and predictive models",
-        "Model evaluation and experiment tracking",
-        "Production inference pipelines",
-        "Monitoring and retraining workflows"
+        "Demand and sales forecasts",
+        "Customer segmentation and churn analysis",
+        "Recommendation and propensity models",
+        "Model evaluation, inference and monitoring"
       ],
       "projects": [
+        "customer-segmentation",
         "predictive-sales-forecasting",
         "production-credit-scoring"
       ]
     },
     {
-      "id": "customer",
-      "title": "Customer & Revenue Intelligence",
-      "audience": "Commercial and customer teams looking for better ways to segment, retain and grow their customer base.",
-      "challenge": "Use purchase and feedback signals to identify customer groups, risk and next-best actions.",
-      "value": "Teams can prioritise relevant offers and outreach using evidence from their own operations.",
-      "deliverables": [
-        "Customer segmentation",
-        "Churn and acquisition intelligence",
-        "Recommendation, cross-selling and upselling models",
-        "Sentiment and demographic analysis"
-      ],
-      "projects": [
-        "customer-segmentation",
-        "student-course-recommendation",
-        "customer-churn-acquisition"
-      ]
-    },
-    {
       "id": "automation",
-      "title": "Intelligent Automation",
+      "title": "Turn intelligence into action",
       "audience": "Operations teams that manually check exceptions, route approvals or repeat reporting tasks.",
-      "challenge": "Build rules and workflows that move a signal into a follow-up action.",
+      "challenge": "Route alerts, recommendations and approvals to the people and systems that can act on them.",
       "value": "Teams can respond sooner and spend less effort on repetitive handoffs.",
       "deliverables": [
-        "KPI alerts",
-        "Business process workflows",
-        "Power Apps and Power Automate",
-        "AI assistants",
-        "Automated reporting and operational activators"
+        "KPI alerts and work queues",
+        "Approval workflows and business automation",
+        "AI assistants with human escalation",
+        "Automated reporting and operational handoffs"
       ],
       "projects": [
         "tender-radar",
-        "preventive-maintenance-tickets"
-      ]
-    },
-    {
-      "id": "support",
-      "title": "Analytics & ML Managed Support",
-      "audience": "Teams maintaining dashboards, data pipelines and predictive models after launch.",
-      "challenge": "Agree how to monitor issues, maintain the build and help the team operate it.",
-      "value": "Clear ownership and documentation make fixes and future changes easier to manage.",
-      "deliverables": [
-        "Pipeline and model monitoring",
-        "Data quality reviews",
-        "Dashboard maintenance and model retraining",
-        "Documentation, training and knowledge transfer"
-      ],
-      "projects": [
-        "predictive-sales-forecasting",
-        "enterprise-data-pipeline"
+        "preventive-maintenance-tickets",
+        "ai-customer-support"
       ]
     }
   ],
   "featured": [
     "sales-analytics-dashboard",
-    "enterprise-data-pipeline",
-    "student-course-recommendation",
-    "tender-radar"
+    "tender-radar",
+    "loan-portfolio-dashboard"
   ],
+  "reviewLead": "sales-pipeline-intelligence",
   "problems": [
     [
       "Data scattered across systems",
@@ -207,7 +173,9 @@
       "research": "Research",
       "proposal": "Proposal",
       "archive-summary": "Archived summary",
-      "reference": "Reference architecture"
+      "reference": "Reference architecture",
+      "internal-solution": "Internal business solution",
+      "implementation-review": "Implementation review"
     },
     "problem": {
       "fragmented-data": "Fragmented data",
@@ -216,7 +184,8 @@
       "demand-planning": "Demand and inventory planning",
       "customer-growth": "Customer and revenue decisions",
       "workflow": "Operational workflow",
-      "model-operations": "Model deployment and monitoring"
+      "model-operations": "Model deployment and monitoring",
+      "sales-pipeline": "Sales pipeline visibility"
     }
   },
   "legacyEvidence": {
@@ -227,5 +196,15 @@
     "assets/docs/hr-management-dashboard.html": "hr-management-dashboard",
     "assets/docs/servicedesk-performance-review.html": "service-desk-performance",
     "assets/docs/gardworld-appraisal.html": "appraisal-performance-reporting"
-  }
+  },
+  "specialties": [
+    {
+      "id": "customer",
+      "title": "Customer & Revenue Intelligence"
+    },
+    {
+      "id": "support",
+      "title": "Analytics & ML Managed Support"
+    }
+  ]
 }
