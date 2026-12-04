@@ -33,8 +33,10 @@ mobile.addEventListener('change', () => toggleMenu(false));
 function markNavigation() {
   const links = [...nav.querySelectorAll('a')];
   const section = links.find((anchor) => anchor.hash && anchor.hash === location.hash && anchor.pathname === location.pathname);
+  const career = location.pathname.endsWith('/career/');
   for (const anchor of links) {
     if (anchor === section) anchor.setAttribute('aria-current', 'location');
+    else if (career && anchor.dataset.nav === 'about') anchor.setAttribute('aria-current', 'location');
     else if (!section && !anchor.hash && (anchor.pathname === location.pathname ||
       (anchor.dataset.nav === 'work' && location.pathname.startsWith(anchor.pathname)))) anchor.setAttribute('aria-current', 'page');
     else anchor.removeAttribute('aria-current');

@@ -77,6 +77,7 @@ h1 + p,h2 + p,h3 + p{margin-top:16px}
 .button:hover,.button.primary:hover{background:var(--electric-cyan);color:var(--deep-ink);border-color:var(--electric-cyan)}
 .button span,.text-link span{font-size:1em}
 .text-link{color:var(--accent);font-size:.88rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.soft .text-link{color:var(--focus)}
 a.text-link:hover,button.text-link:hover{text-decoration-thickness:2px}
 .sr-only,.skip:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 .skip:focus{position:fixed;top:12px;left:12px;z-index:4;background:var(--paper);padding:8px 16px}

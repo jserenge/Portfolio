@@ -1,6 +1,6 @@
 # Testimonial wording and approval
 
-The wording below is reproduced verbatim from the supplied brief. It is the earliest wording supplied for this revision. The owner confirmed that all three contributors approved the exact edited wording and attribution for publication. Project links are topical connections and do not identify an employer as a direct Lola Analytics client.
+The wording below is reproduced verbatim from the supplied brief. It is the earliest wording supplied for this revision. The owner confirmed that all three contributors approved the exact edited wording and attribution for publication. Each quote stands on its own pending evidence that links it to a particular engagement.
 
 ## Tony Apindi
 

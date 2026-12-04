@@ -20,6 +20,12 @@ if (!/^\/(?:[a-zA-Z0-9][a-zA-Z0-9._-]*\/)*$/.test(base)) {
 const load = async (key) => JSON.parse(await readFile(path.join(repository, 'Portfolio_Content', key + '.json'), 'utf8'));
 const keys = ['contact', 'career', 'expertise', 'faq', 'projects', 'certifications', 'clientExperience', 'testimonials', 'appliedMl', 'commercial'];
 const data = Object.fromEntries(await Promise.all(keys.map(async (key) => [key, await load(key)])));
+if (process.env.PORTFOLIO_REVIEW_CASES === '1') {
+  data.commercial.featured[0] = data.commercial.reviewLead;
+} else {
+  data.projects = data.projects.filter(project => project.catalogue.engagement !== 'implementation-review');
+  delete data.commercial.archiveGroups.stage['implementation-review'];
+}
 // Web3Forms designates this value as a public inbox-routing token. Reuse the legacy form's token.
 const legacy = await readFile(path.join(repository, 'index.html'), 'utf8');
 const configuredKey = process.env.PORTFOLIO_FORM_KEY ?? legacy.match(/name="access_key"\s+value="([^"]+)"/)?.[1] ?? '';
@@ -28,7 +34,7 @@ if (process.env.PORTFOLIO_REQUIRE_FORM === '1' && !data.formKey) {
   throw new Error('Configure a verified Web3Forms access key before deploying.');
 }
 const validFilters = new Set(data.expertise.disciplines.map(({id}) => id));
-const knownSolutions = new Set(data.commercial.solutions.map(({id}) => id));
+const knownSolutions = new Set([...data.commercial.solutions,...data.commercial.specialties].map(({id}) => id));
 const knownProjects = new Set(data.projects.map(({slug}) => slug));
 const groups = data.commercial.archiveGroups;
 const proofRoot = 'media/recovered/';
@@ -54,7 +60,7 @@ const linkedProjects = [
   ...data.commercial.featured, ...data.commercial.solutions.flatMap(solution => solution.projects),
   ...Object.values(data.commercial.legacyEvidence), ...data.testimonials.filter(item => item.related).map(item => item.related)
 ];
-if (linkedProjects.some(slug => !knownProjects.has(slug))) throw new Error('The commercial catalogue links to an unknown project.');
+if (linkedProjects.some(slug => !knownProjects.has(slug))) throw new Error('The commercial catalogue links to a project unavailable in this build.');
 for (const slug of data.appliedMl.featured) {
   if (!data.projects.some(project => project.slug === slug && project.chart)) {
     throw new Error('Applied ML case study requires a configured chart: ' + slug);
