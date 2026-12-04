@@ -55,9 +55,17 @@ for (const project of data.projects) {
       (project.preview && !project.preview.path.startsWith(proofRoot))) {
     throw new Error('Invalid archive classification or redacted evidence for ' + project.slug);
   }
+  if (project.demo) {
+    const {path: demoPath, url, kind} = project.demo;
+    if (!['synthetic','original'].includes(kind) || Boolean(demoPath) === Boolean(url) ||
+        (url && (typeof url !== 'string' || !URL.canParse(url) || new URL(url).protocol !== 'https:'))) {
+      throw new Error('Interactive demo requires one asset path or HTTPS URL and a valid evidence kind: ' + project.slug);
+    }
+  }
 }
 const linkedProjects = [
   ...data.commercial.featured, ...data.commercial.solutions.flatMap(solution => solution.projects),
+  ...data.commercial.industryExamples.map(example => example.project),
   ...Object.values(data.commercial.legacyEvidence), ...data.testimonials.filter(item => item.related).map(item => item.related)
 ];
 if (linkedProjects.some(slug => !knownProjects.has(slug))) throw new Error('The commercial catalogue links to a project unavailable in this build.');
@@ -134,7 +142,8 @@ for (const page of pages) {
 
 const assets = new Set([
   data.contact.cv,
-  ...data.projects.flatMap(({links, visuals = []}) => [...links, ...visuals].map((item) => item.path).filter(Boolean))
+  ...data.projects.flatMap(({links, visuals = [], demo}) =>
+    [...links, ...visuals, ...(demo ? [demo] : [])].map(item => item.path).filter(Boolean))
 ]);
 for (const asset of assets) {
   if (!asset.startsWith('assets/') || asset.split('/').includes('..') || asset.includes('\\')) {
