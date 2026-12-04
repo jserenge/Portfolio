@@ -1,6 +1,8 @@
-# Jayswork design system
+# Lola Analytics design system
 
 The SYS.01 hero prototype establishes the orbital treatment. The applied ML addendum supplies the light editorial palette and Satoshi typography. The original Stitch exports remain in Design_References for earlier layouts and case-study patterns.
+
+The [Lola Analytics logo collection](Lola_Analytics/) adapts the supplied laptop and ascending bars into light, dark, stacked, standalone and monochrome marks. The Satoshi Bold wordmark is outlined for reliable sizing. The header and footer use the horizontal marks, and the browser uses the standalone favicon treatment.
 
 | Role | Colour |
 | --- | --- |

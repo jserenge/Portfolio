@@ -4,26 +4,29 @@
     "role": "Credit Analyst",
     "organization": "Branch International",
     "photo": null,
-    "quote": "",
-    "approved": false,
-    "published": false
+    "quote": "What I particularly appreciated was that I no longer needed to constantly check reports. Jeremy provided a solution that allows me to automatically keep track of the metrics that matter most to me.",
+    "related": "enterprise-bi-dashboards",
+    "approved": true,
+    "published": true
   },
   {
     "name": "Norman Muigai",
     "role": "Senior Data Analyst",
     "organization": "Glacier Kenya",
     "photo": null,
-    "quote": "",
-    "approved": false,
-    "published": false
+    "quote": "Jeremy developed a unified data model and business intelligence reports that our stakeholders have consistently praised for their ease of access, usability and visual presentation.",
+    "related": "enterprise-data-pipeline",
+    "approved": true,
+    "published": true
   },
   {
     "name": "Vincent Ronoh",
     "role": "",
     "organization": "Verd Education",
     "photo": null,
-    "quote": "",
-    "approved": false,
-    "published": false
+    "quote": "Jeremy built a recommendation engine to support upselling and cross-selling across our existing clientele. What stood out was its reproducibility, allowing us to continue using the solution independently after the project was completed. I look forward to working with him again.",
+    "related": "student-course-recommendation",
+    "approved": true,
+    "published": true
   }
 ]

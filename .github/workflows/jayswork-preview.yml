@@ -5,6 +5,7 @@ on:
     branches:
       - codex/jayswork-blueprint-redesign
       - codex/applied-ml-portfolio
+      - codex/lola-analytics
   workflow_dispatch:
 
 permissions:
