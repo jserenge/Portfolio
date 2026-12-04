@@ -19,7 +19,14 @@ h1 em,h2 em{color:var(--accent)}
 .consultation-profile h1{font-size:clamp(2.55rem,3.65vw,3.9rem);max-width:19ch;line-height:1.07}
 .consultation-profile h1 em{display:block}
 .consultation-portrait{margin-top:24px;width:min(100%,430px)}
-.consultation-portrait img{width:100%;height:auto;background:var(--soft)}
+.consultation-portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center bottom;
+  background: var(--soft);
+}
 .consultation-portrait figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 13px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem}
 .consultation-portrait figcaption span{color:var(--muted)}
 .enquiry-form h2{font-size:clamp(1.95rem,3.2vw,2.8rem);margin-top:0;text-wrap:initial}
@@ -40,7 +47,7 @@ h1 em,h2 em{color:var(--accent)}
 .testimonial figcaption div{display:grid}
 .testimonial figcaption img{object-fit:cover;border-radius:50%}
 .testimonial figcaption span{color:var(--muted);font-size:.9rem}
-@media(max-width:999px){
+@media(max-width:1110px){
   .site-header nav [data-nav="talk"]{display:inline}
   .stage-tabs,.engagement{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
