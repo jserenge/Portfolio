@@ -23,6 +23,7 @@ export function renderSolutions(helpers, commercial, projects, full = false) {
     return '<article class="solution-card" id="' + h(solution.id) + '"><h' + (full ? '2' : '3') +
       (solution.id === 'machine-learning' ? ' id="customer"' : '') + '>' + h(solution.title) +
       '</h' + (full ? '2' : '3') + '><p class="solution-lead">' + h(solution.challenge) + '</p>' +
+      '<p class="solution-build"><strong>What I build</strong> ' + h(solution.build) + '</p>' +
       (full ? '<p>' + h(solution.audience) + '</p><ul>' + solution.deliverables.map(item => '<li>' + h(item) + '</li>').join('') +
         '</ul><p>' + h(solution.value) + '</p><div class="solution-proof"><h3>Relevant work</h3>' + caseLinks +
         '</div><div class="actions">' + action('Discuss this solution',contact,true) + '</div>' :
@@ -33,8 +34,8 @@ export function renderSolutions(helpers, commercial, projects, full = false) {
     inline('Discuss ongoing support',link('lets-talk/') + '?path=discovery&amp;solution=support') + '</div>' :
     '<p class="solution-support" id="support">Ongoing monitoring, maintenance and training can be agreed with any project.</p>';
   return '<section id="solutions" class="section services"><div class="shell">' +
-    (full ? '<div class="commercial-heading"><h1>Solutions for your data problem.</h1><p>Start with the decision your team needs to make. I select enterprise, open-source or hybrid tools to suit your data, team and budget.</p></div>' :
-      '<div class="commercial-heading"><h2>What Lola Analytics delivers.</h2></div>') +
+    (full ? '<div class="commercial-heading"><h1>What I deliver.</h1><p>Start with the outcome your team needs. The scope and choice of enterprise, open-source or hybrid tools depend on your data, team and budget.</p></div>' :
+      '<div class="commercial-heading"><h2>What I deliver.</h2></div>') +
     '<div class="solution-grid">' + cards + '</div>' + support + '</div></section>';
 }
 
@@ -51,6 +52,14 @@ export function renderProjectVisual(helpers, project, flow, fallbackTitle) {
   return flow(story?.visualSteps ?? project.steps, story?.visualTitle ?? fallbackTitle);
 }
 
+export function renderDemoAction({link, inline}, demo) {
+  if (!demo) return '';
+  const destination = demo.path ? link(demo.path) : h(demo.url);
+  const source = demo.kind === 'synthetic' ? 'Uses synthetic data.' : 'Demonstrates the original implementation.';
+  return '<div class="demo-evidence">' + inline('Launch interactive demo',destination) +
+    '<p>' + h([source,demo.note].filter(Boolean).join(' ')) + '</p></div>';
+}
+
 export function renderFeatured(helpers, slugs, projects, flow, groups) {
   const renderCase = (slug, lead = false) => {
     const project = projects.get(slug);
@@ -60,7 +69,7 @@ export function renderFeatured(helpers, slugs, projects, flow, groups) {
       helpers.label(project.title + ' · ' + type) + '<h3><a href="' + destination + '">' +
       h(project.caseStudy?.headline ?? project.title) + '</a></h3><p>' + h(project.summary) + '</p>' +
       '<p class="tech">' + h(project.stack.slice(0,3).join(' / ')) + '</p>' +
-      helpers.inline('Read the case study',destination) + '</div><div class="feature-visual">' +
+      helpers.inline('Read case study',destination) + renderDemoAction(helpers,project.demo) + '</div><div class="feature-visual">' +
       renderProjectVisual(helpers,project,flow,'Project overview') + '</div></article>';
   };
   const [lead, ...supporting] = slugs;
@@ -69,22 +78,33 @@ export function renderFeatured(helpers, slugs, projects, flow, groups) {
     '</div><div class="actions">' + helpers.action('Explore the full project archive',helpers.link('work/'),true) + '</div></div></section>';
 }
 
+export function renderIndustryExamples(helpers, industries, projects) {
+  const items = industries.map(({industry,title,description,project}) =>
+    '<li><h3>' + helpers.inline(title,helpers.link('work/') + '?industry=' + encodeURIComponent(industry) + '#project-results') +
+    '</h3><p>' + h(description) + '</p>' + helpers.inline(projects.get(project).title,workPath(helpers,project)) + '</li>').join('');
+  return '<section class="industry-examples" aria-labelledby="work-industries"><div class="shell">' +
+    '<h2 id="work-industries">Find examples by industry</h2><ul class="engagement">' + items + '</ul></div></section>';
+}
+
 export function renderFounderAndDifferences(helpers, commercial, contact, projects) {
   const {link,inline} = helpers;
   return '<section class="section soft" id="about"><div class="shell commercial-split"><div class="founder-story">' +
-    '<h2>Why Lola Analytics?</h2><p class="founder-origin">' + h(commercial.brand.story) + '</p>' +
-    '<p>I’m <strong>' + h(contact.name) + '</strong>, the founder and analytics solutions engineer behind Lola Analytics. I work directly with clients from the first discussion through delivery and handover.</p>' +
+    '<h2>Enterprise thinking. Direct accountability.</h2>' +
+    '<p class="founder-origin">You work directly with me, <strong>' + h(contact.name) + '</strong>, from the first discussion through delivery and handover.</p>' +
+    '<p>' + h(commercial.brand.story) + '</p>' +
     '<div class="actions">' + inline('Career journey',link('career/')) + inline('Archived CV',link(contact.cv)) +
     '</div></div><div class="difference-list">' + commercial.differentiators.map(([title,copy,slug]) =>
       '<article><h3>' + h(title) + '</h3><p>' + h(copy) + '</p>' +
       inline(projects.get(slug).title,workPath(helpers,slug)) + '</article>').join('') + '</div></div></section>';
 }
 
-export function renderEngagement(helpers, stages) {
+export function renderEngagement(helpers, {engagementModels, engagement}) {
   return '<section class="section engagement-section" id="engagement"><div class="shell"><div class="commercial-heading">' +
-    '<h2>From business question to handover.</h2></div><ol class="engagement commercial-engagement">' + stages.map(([name,copy]) =>
-      '<li><h3>' + h(name) + '</h3><p>' + h(copy) + '</p></li>').join('') + '</ol><div class="actions">' +
-    helpers.action('Start a discovery conversation',helpers.link('lets-talk/') + '?path=discovery',true) + '</div></div></section>';
+    '<h2>Ways to work with me.</h2></div><ul class="engagement engagement-models">' + engagementModels.map(([name,copy]) =>
+    '<li><h3>' + h(name) + '</h3><p>' + h(copy) + '</p></li>').join('') + '</ul>' +
+    '<h3 class="delivery-heading">From scope to handover</h3><ol class="engagement commercial-engagement">' + engagement.map(([name,copy]) =>
+      '<li><h4>' + h(name) + '</h4><p>' + h(copy) + '</p></li>').join('') + '</ol><div class="actions">' +
+    helpers.inline('Questions about scope and ownership',helpers.link('faq/')) + '</div></div></section>';
 }
 
 export function renderCalculator(helpers) {
@@ -109,7 +129,7 @@ export function renderCalculator(helpers) {
 }
 
 export function renderFaqPreview(helpers, faq) {
-  const questions = faq.filter(item => /existing infrastructure|much does|after project delivery/i.test(item.question));
+  const questions = faq.filter(item => /existing infrastructure|much does|who owns/i.test(item.question));
   return '<section class="section" id="faq-preview"><div class="shell commercial-split"><div><h2>Questions before we start.</h2>' +
     '<p>How the work is scoped, what it can run on, and what happens at handover.</p><div class="actions">' +
     helpers.inline('View all frequently asked questions',helpers.link('faq/')) + '</div></div><div class="questions">' +

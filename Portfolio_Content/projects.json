@@ -57,7 +57,8 @@
           "Route follow-up",
           "Detect surfaces stalled opportunities. Diagnose helps the team compare patterns. Decide shows which opportunities to review first and their potential value."
         ]
-      ]
+      ],
+      "change": "The brief describes one CRM model and three planning views. Confirming which features shipped is part of the implementation review."
     },
     "catalogue": {
       "industry": "cross-industry",
@@ -138,7 +139,8 @@
           "Track next steps",
           "The supplied design shows a tender shortlist with deadlines and an application status for each notice."
         ]
-      ]
+      ],
+      "change": "The documented tender discovery and scoring app gave the team one place to shortlist relevant notices."
     }
   },
   {
@@ -581,7 +583,8 @@
           "Support portfolio review",
           "Compare credit quality, collections, branch performance and customer lending using the archived dashboard views."
         ]
-      ]
+      ],
+      "change": "One Power BI report gave teams executive, credit quality, collections, branch and customer lending views."
     }
   },
   {
@@ -628,7 +631,25 @@
       "alt": "Redacted Power BI sales dashboard showing the original report shell and its analytical sections.",
       "caption": "Original historical Power BI capture with report figures, detailed records and filter values redacted."
     },
-    "application": "Review sales, costs and margins by category or brand, then investigate the product mix driving the change."
+    "application": "Review category and brand performance, then use ABC analysis to decide where a closer look at sales or contribution is worthwhile.",
+    "caseStudy": {
+      "headline": "See which categories and brands drive sales.",
+      "change": "A single Power BI report brought executive, category, brand and ABC analysis into a set of linked views.",
+      "implementation": [
+        [
+          "Combine sales records",
+          "Bring together sales, product, customer and cost fields from the available records."
+        ],
+        [
+          "Agree the measures",
+          "Use shared sales, cost and contribution definitions across the report pages."
+        ],
+        [
+          "Create the decision views",
+          "Start with the executive view and drill into product categories and brands. ABC analysis shows where contribution is concentrated."
+        ]
+      ]
+    }
   },
   {
     "slug": "hr-management-dashboard",

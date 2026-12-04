@@ -118,6 +118,13 @@
   font-weight: 500;
 }
 
+.solution-build strong,
+.ai-deliverable strong {
+  display: block;
+  color: var(--ink);
+  font-size: .88rem;
+}
+
 .solution-card ul {
   padding-left: 1.1rem;
   margin-bottom: 6px;
@@ -249,6 +256,36 @@
   align-items: start;
 }
 
+.case-business-intro .intro-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.case-business-summary {
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.case-business-summary div + div {
+  margin-top: 12px;
+}
+
+.case-business-summary dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.demo-evidence {
+  margin-top: 12px;
+}
+
+.demo-evidence p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
 .featured-case-detail h3,
 .case-implementation-body h3 {
   font-size: clamp(1.16rem,1.8vw,1.5rem);
@@ -276,33 +313,37 @@
   margin-top: 14px;
 }
 
-.ai-staircase {
+.ai-pathway {
   display: grid;
-  gap: 10px;
-  padding-left: 0;
-  list-style-position: inside;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  padding: 0;
+  list-style: none;
 }
 
-.ai-staircase li {
-  margin-inline-start: calc(var(--step) * clamp(10px,2vw,25px));
-  padding: 12px 16px;
+.ai-pathway li {
+  padding: 16px;
   background: var(--paper);
   border: 1px solid var(--line);
 }
 
-.ai-staircase li::marker {
-  color: var(--accent);
-  font-family: var(--technical);
-  font-weight: 700;
+.ai-stage-heading {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
 }
 
-.ai-staircase h3 {
-  display: inline;
+.ai-stage-heading h3 {
   font-size: clamp(1.16rem,1.8vw,1.5rem);
 }
 
-.ai-staircase h3 + p {
-  margin-top: 6px;
+.ai-pathway p {
+  margin-top: 8px;
+}
+
+.ai-deliverable {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
 }
 
 .project-shot {
@@ -332,6 +373,48 @@
 .commercial-engagement {
   grid-template-columns: repeat(4,minmax(0,1fr));
   margin: 0 0 22px;
+}
+
+.engagement-models {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.delivery-heading {
+  font-size: 1.35rem;
+  margin: 28px 0 14px;
+}
+
+.commercial-engagement h4 {
+  margin: 8px 0 0;
+  font: 700 1.15rem/1.25 var(--display);
+}
+
+.industry-examples {
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.industry-examples h2 {
+  margin-top: 0;
+  font-size: clamp(1.25rem, 2vw, 1.85rem);
+}
+
+.industry-examples .engagement {
+  margin-top: 12px;
+}
+
+.industry-examples h3 {
+  font-size: 1.08rem;
+  margin-top: 0;
+}
+
+.industry-examples h3 .text-link {
+  font-size: inherit;
+}
+
+.industry-examples p + .text-link {
+  display: inline-flex;
+  margin-top: 8px;
 }
 
 .calculator {
@@ -436,11 +519,11 @@
 }
 
 @media (max-width: 800px){
-  .commercial-split, .credibility-inner, .feature-case, .feature-supporting {
+  .commercial-split, .credibility-inner, .feature-case, .feature-supporting, .case-business-intro .intro-grid {
     grid-template-columns: minmax(0,1fr);
   }
 
-  .archive-filters {
+  .archive-filters, .ai-pathway {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
   .commercial-engagement {
@@ -453,12 +536,8 @@
 
 }
 @media (max-width: 490px){
-  .solution-grid {
+  .solution-grid, .ai-pathway, .engagement-models, .industry-examples .engagement {
     grid-template-columns: minmax(0,1fr);
-  }
-
-  .ai-staircase li {
-    margin-inline-start: 0;
   }
 
   .brand img {
