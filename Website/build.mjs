@@ -158,7 +158,7 @@ for (const [legacyPath, slug] of Object.entries(data.commercial.legacyEvidence))
 }
 for (const file of ['media/brand/social-cover.jpg','media/brand/horizontal-light.svg','media/brand/horizontal-dark.svg','media/brand/favicon.svg',
   ...data.projects.flatMap(project => project.preview ? [project.preview.path] : []),'media/hero/robot.webp','media/hero/robot-hd.webp',
-  'media/portraits/jeremiah-480.webp','media/portraits/jeremiah-800.webp']) {
+  'media/portraits/jeremiah-at-desk-480.webp','media/portraits/jeremiah-at-desk-800.webp']) {
   await stat(path.join(dist, file));
 }
 
