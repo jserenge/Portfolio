@@ -1,24 +1,25 @@
 
 import {escapeHtml as h} from './markup.mjs';
 
-export function renderHero({link, label, action, inline}, expertise) {
+export function renderHero({link, label, action, inline}, expertise, brand) {
+  const method = link('method/');
   const model = JSON.stringify(expertise.orbit).replaceAll('<', '\\u003c');
   const colors = (item) => ' style="--category:' + h(item.color) + ';--category-dark:' + h(item.darkColor) + '"';
   const services = expertise.disciplines.map((item) => ({
     id:item.id, color:item.color, darkColor:item.darkColor, name:item.name, question:item.question,
     description:item.value, services:item.services
   }));
-  const legend = services.map((item) => '<a class="orbit-legend-item" href="#' + h(item.id) +
+  const legend = services.map((item) => '<a class="orbit-legend-item" href="' + method + '#' + h(item.id) +
     '" data-discipline="' + h(item.id) + '"' + colors(item) + '><i aria-hidden="true"></i>' + h(item.name) + '</a>').join('');
   const path = (name) => link('media/hero/' + name);
   return '<section id="home" class="hero"><div class="shell hero-layout"><div class="hero-copy">' +
-    label('Data · Intelligence · Action') +
+    label(brand.tagline) +
     '<h1><span>Your data.</span><span>One unified system.</span><em>Better decisions.</em></h1>' +
-    '<p>I help businesses turn fragmented data into unified, intelligent systems that support better decisions and automate business operations.</p>' +
-    '<p class="hero-context">From data engineering and business intelligence to machine learning and AI, I build with open-source, enterprise or mixed technology stacks that fit your business.</p>' +
-    '<p class="hero-context-short">I build with open-source or enterprise tools that fit your business.</p>' +
-    '<div class="actions">' + action('Let’s build something', link('lets-talk/'), true) + inline('Explore my work', link('work/')) + '</div></div>' +
-    '<div class="orbit-visual" data-orbit><div class="orbit-stage" id="stage" aria-label="Services orbiting the robot">' +
+    '<p>Lola Analytics helps businesses connect fragmented data, automate reporting, develop predictive models and turn intelligence into operational action.</p>' +
+    '<p class="hero-context">From business intelligence and enterprise data engineering to production machine learning and intelligent automation, I build solutions that work within your business environment.</p>' +
+    '<p class="hero-context-short">I build with the enterprise and open-source tools that fit your business.</p>' +
+    '<div class="actions">' + action('Let’s solve your data problem', link('lets-talk/') + '?path=discovery', true) + inline('Explore our work', link('work/')) + '</div></div>' +
+    '<div class="orbit-visual" data-orbit data-method-url="' + method + '"><div class="orbit-stage" id="stage" aria-label="Services orbiting the robot">' +
     '<svg class="orbit-contours" viewBox="0 0 640 560" fill="none" aria-hidden="true" preserveAspectRatio="none">' +
     '<path d="M285 -40C145 72 244 191 466 226S714 386 565 567 M317 -43C164 84 273 179 489 213S742 377 601 569 M350 -47C191 80 292 169 509 201S755 356 639 567 M382 -43C228 71 319 155 534 190S781 343 674 564 M418 -43C270 67 342 143 558 181S799 319 712 562"/>' +
     '<circle cx="517" cy="205" r="3"/><circle cx="470" cy="228" r="2"/></svg>' +
@@ -28,7 +29,7 @@ export function renderHero({link, label, action, inline}, expertise) {
     '<button type="button" class="orbit-legend-item orbit-all" data-all aria-pressed="true" hidden>All disciplines</button>' + legend +
     '</div><button type="button" class="orbit-motion" data-orbit-motion aria-label="Pause orbit" title="Pause orbit" hidden><span aria-hidden="true">Ⅱ</span></button></div>' +
     '<div class="orbit-detail" aria-live="polite" id="orbit-detail"><p data-orbit-title>Five disciplines, one analytics ecosystem.</p><p data-orbit-description hidden></p>' +
-    '<a class="text-link" data-orbit-link href="#expertise">Explore all capabilities <span aria-hidden="true">↗</span></a></div></div>' +
+    '<a class="text-link" data-orbit-link href="' + method + '#expertise">Explore all capabilities <span aria-hidden="true">↗</span></a></div></div>' +
     '<script type="application/json" data-orbit-model>' + '{"settings":' + model + ',"disciplines":' + JSON.stringify(services).replaceAll('<', '\\u003c') + '}</script></div></div></section>';
 }
 
@@ -52,14 +53,16 @@ export function renderClientExperience({sectionTitle}, experience) {
     '</ul></div></section>';
 }
 
-export function renderTestimonials({sectionTitle, link}, entries) {
+export function renderTestimonials({sectionTitle, link, inline}, entries, relatedOnly = false) {
   const published = entries.filter(entry => entry.approved === true && entry.published === true && entry.quote.trim());
   if (!published.length) return '';
-  return '<section id="testimonials" class="section soft"><div class="shell">' + sectionTitle('Testimonials', 'Good work. Real relationships.') +
-    '<div class="testimonial-list">' + published.map(({name,role,organization,photo,quote}) =>
+  return '<section id="testimonials" class="section soft"><div class="shell">' +
+    (relatedOnly ? '<h2>Related testimonial</h2>' : '<h2>What people say about working with Jeremiah.</h2>') +
+    '<div class="testimonial-list">' + published.map(({name,role,organization,photo,quote,related}) =>
     '<figure class="testimonial"><blockquote>' + h(quote) + '</blockquote><figcaption>' +
     (photo ? '<img src="' + link(photo) + '" width="56" height="56" loading="lazy" alt="">' : '') +
-    '<div><strong>' + h(name) + '</strong><span>' + h([role,organization].filter(Boolean).join(' · ')) + '</span></div></figcaption></figure>').join('') +
+    '<div><strong>' + h(name) + '</strong><span>' + h([role,organization].filter(Boolean).join(' · ')) + '</span>' +
+    (related && !relatedOnly ? inline('See related work', link('work/' + related + '/')) : '') + '</div></figcaption></figure>').join('') +
     '</div></div></section>';
 }
 
@@ -76,10 +79,11 @@ export function renderArchitecture({sectionTitle, link, inline}) {
     options.map(([name, tools]) => '<div><dt>' + h(name) + '</dt><dd>' + h(tools) + '</dd></div>').join('') + '</dl></div></section>';
 }
 
-export function renderConsultation({link, label, sectionTitle, inline}, {contact, expertise, formKey}) {
+export function renderConsultation({link, label, sectionTitle, inline}, {contact, expertise, formKey, commercial}) {
   const email = 'mailto:' + h(contact.email);
-  const field = (title, html, wide = false) => '<label' + (wide ? ' class="wide"' : '') + '><span>' + title + '</span>' + html + '</label>';
-  const select = (name, options) => '<select name="' + name + '" required><option value="">Select an option</option>' +
+  const field = (title, html, wide = false, brief = false) => '<label' + (wide ? ' class="wide"' : '') +
+    (brief ? ' data-brief-field' : '') + '><span>' + title + '</span>' + html + '</label>';
+  const select = (name, options, required = false) => '<select name="' + name + '"' + (required ? ' data-brief-required' : '') + '><option value="">Select an option</option>' +
     options.map((option) => '<option>' + h(option) + '</option>').join('') + '</select>';
   const guidance = formKey ?
     'Your enquiry goes to Jeremiah via Web3Forms. Share a description of the problem and the systems involved. Leave out confidential records and credentials.' :
@@ -93,23 +97,29 @@ export function renderConsultation({link, label, sectionTitle, inline}, {contact
   ];
   return '<section class="consultation" id="contact"><div class="shell consultation-layout"><div class="consultation-profile">' + label('Let’s Talk') +
     '<h1>You bring the problem. <em>I’ll help build the solution.</em></h1><p>Whether your data is scattered across systems, your reporting takes too long, or you have an idea that needs to move into production, tell me what you are trying to achieve.</p>' +
-    '<figure class="consultation-portrait"><img src="' + link('media/portraits/jeremiah-480.webp') + '" srcset="' + link('media/portraits/jeremiah-480.webp') + ' 480w, ' +
-    link('media/portraits/jeremiah-800.webp') + ' 800w" sizes="(max-width:800px) 78vw, 410px" width="1086" height="1448" alt="Jeremiah Daniel Serenge seated in a tailored suit">' +
-    '<figcaption><strong>' + h(contact.name) + '</strong><span>' + h(contact.location) + '</span></figcaption></figure>' +
+    '<figure class="consultation-portrait"><img src="' + link('media/portraits/jeremiah-at-desk-480.webp') + '" srcset="' + link('media/portraits/jeremiah-at-desk-480.webp') + ' 480w, ' +
+    link('media/portraits/jeremiah-at-desk-800.webp') + ' 800w" sizes="(max-width:461px) 78vw, (max-width:800px) 360px, 430px" width="480" height="600" alt="Jeremiah Daniel Serenge seated at his desk beside a computer">' +
+    '<figcaption><strong>' + h(contact.name) + '</strong><span>Founder, Lola Analytics · ' + h(contact.location) + '</span></figcaption></figure>' +
     '<address><a href="' + email + '">' + h(contact.email) + '</a><a href="tel:' + h(contact.phoneHref) + '">' + h(contact.phone) + '</a><div class="actions">' +
     inline('LinkedIn', h(contact.linkedin)) + inline('GitHub', h(contact.github)) + '</div></address></div>' +
     '<form class="enquiry-form" data-enquiry data-email="' + h(contact.email) + '" method="post"' +
     (formKey ? ' action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value="' + h(formKey) + '"><input type="checkbox" name="botcheck" hidden tabindex="-1">' : '>') +
-    '<h2>Project enquiry</h2><p class="form-note" id="enquiry-note">' + guidance + '</p><div class="form-fields">' +
+    '<h2>Talk to Lola Analytics</h2><p class="form-note" id="enquiry-note">' + guidance + '</p>' +
+    '<fieldset class="enquiry-path"><legend>How would you like to start?</legend>' +
+    '<label><input type="radio" name="enquiry_path" value="discovery" checked><span>Introductory discovery conversation</span></label>' +
+    '<label><input type="radio" name="enquiry_path" value="brief"><span>Detailed project brief</span></label></fieldset>' +
+    '<p class="form-note" data-path-guidance>Share the business problem and how I can reach you.</p><div class="form-fields">' +
     field('Name', '<input name="name" autocomplete="name" maxlength="100" required>') +
     field('Organization (optional)', '<input name="organization" autocomplete="organization" maxlength="120">') +
     field('Email address', '<input name="email" type="email" autocomplete="email" maxlength="150" required>') +
-    field('Project type', select('type', [...expertise.disciplines.map(({name}) => name), 'Multiple disciplines / still exploring'])) +
-    field('Existing systems or technologies (optional)', '<input name="systems" maxlength="250">', true) +
+    field('Solution of interest (optional)', '<select name="solution"><option value="">Still exploring</option>' +
+      [...commercial.solutions,...commercial.specialties].map(({id,title}) => '<option value="' + h(id) + '">' + h(title) + '</option>').join('') + '</select>') +
+    field('Project type', select('type', [...expertise.disciplines.map(({name}) => name), 'Multiple disciplines / still exploring'], true), false, true) +
+    field('Existing systems or technologies (optional)', '<input name="systems" maxlength="250">', true, true) +
     field('Describe the business problem', '<textarea name="message" rows="5" maxlength="1500" required></textarea>', true) +
-    field('Budget range (optional)', '<input name="budget" maxlength="120" placeholder="Include a currency if known">') +
-    field('Expected timeline', select('timeline', ['Within a month','1–3 months','3–6 months','Flexible / exploring'])) + '</div>' +
-    '<div class="actions"><button class="button primary" aria-describedby="enquiry-note" type="submit"' + (formKey ? '' : ' disabled') + '>Let’s figure it out <span aria-hidden="true">↗</span></button>' +
+    field('Budget range (optional)', '<input name="budget" maxlength="120" placeholder="Include a currency if known">', false, true) +
+    field('Expected timeline (optional)', select('timeline', ['Within a month','1–3 months','3–6 months','Flexible / exploring']), false, true) + '</div>' +
+    '<div class="actions"><button class="button primary" aria-describedby="enquiry-note" type="submit"' + (formKey ? '' : ' disabled') + '>Send enquiry <span aria-hidden="true">↗</span></button>' +
     '<a class="text-link" href="' + email + '">Email directly</a></div><div class="form-result" hidden data-result><p role="status" data-form-status></p>' +
     '<div class="actions" data-email-alternatives hidden><a class="text-link" data-draft>Open email draft</a><button type="button" class="text-link" data-copy>Copy enquiry</button></div></div></form></div></section>' +
     '<section class="section soft"><div class="shell">' + sectionTitle('How we work', 'From first conversation to handover.') +

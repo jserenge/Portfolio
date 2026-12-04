@@ -58,7 +58,7 @@ export function mountOrbit(root) {
     description.textContent = service?.description ?? discipline?.description ?? '';
     description.hidden = !description.textContent;
     const destination = discipline ? '#' + discipline.id : '#expertise';
-    detailLink.href = destination;
+    detailLink.href = (root.dataset.methodUrl ?? '') + destination;
     detailLink.firstChild.textContent = discipline ? 'Explore ' + discipline.name.toLowerCase() + ' capabilities ' : 'Explore all capabilities ';
   }
 

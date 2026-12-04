@@ -2,7 +2,7 @@
 const header = document.querySelector('.site-header');
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#primary-nav');
-const mobile = matchMedia('(max-width: 999px)');
+const mobile = matchMedia('(max-width: 1110px)');
 header.classList.add('js-nav');
 menu.hidden = false;
 
@@ -33,8 +33,10 @@ mobile.addEventListener('change', () => toggleMenu(false));
 function markNavigation() {
   const links = [...nav.querySelectorAll('a')];
   const section = links.find((anchor) => anchor.hash && anchor.hash === location.hash && anchor.pathname === location.pathname);
+  const career = location.pathname.endsWith('/career/');
   for (const anchor of links) {
     if (anchor === section) anchor.setAttribute('aria-current', 'location');
+    else if (career && anchor.dataset.nav === 'about') anchor.setAttribute('aria-current', 'location');
     else if (!section && !anchor.hash && (anchor.pathname === location.pathname ||
       (anchor.dataset.nav === 'work' && location.pathname.startsWith(anchor.pathname)))) anchor.setAttribute('aria-current', 'page');
     else anchor.removeAttribute('aria-current');
@@ -59,35 +61,52 @@ theme.addEventListener('click', () => {
 });
 
 const filters = [...document.querySelectorAll('[data-filter]')];
+const archiveControls = [...document.querySelectorAll('[data-archive-filter]')];
 const projects = [...document.querySelectorAll('[data-project]')];
 const projectCount = document.querySelector('[data-project-count]');
+const noResults = document.querySelector('[data-no-results]');
 function setFilter(key, writeUrl = false) {
-  const filter = filters.find((button) => button.dataset.filter === key) ?? filters[0];
+  const filter = filters.find(button => button.dataset.filter === key) ?? filters[0];
   if (!filter) return;
   const active = filter.dataset.filter;
   for (const button of filters) button.setAttribute('aria-pressed', String(button === filter));
   let visible = 0;
   for (const project of projects) {
-    project.hidden = active !== 'all' && !project.dataset.categories.split(' ').includes(active);
+    const disciplineMatches = active === 'all' || project.dataset.categories.split(' ').includes(active);
+    const archiveMatches = archiveControls.every(control => !control.value ||
+      project.dataset[control.dataset.archiveFilter].split(' ').includes(control.value));
+    project.hidden = !(disciplineMatches && archiveMatches);
     visible += Number(!project.hidden);
   }
+  noResults.hidden = visible !== 0;
   projectCount.textContent = visible + (visible === 1 ? ' project shown' : ' projects shown');
   if (writeUrl) {
     const url = new URL(location.href);
-    if (active === 'all') url.searchParams.delete('discipline');
-    else url.searchParams.set('discipline', active);
+    const values = [['discipline',active === 'all' ? '' : active], ...archiveControls.map(control=>[control.dataset.archiveFilter,control.value])];
+    for (const [name,value] of values) {
+      if (value) url.searchParams.set(name,value);
+      else url.searchParams.delete(name);
+    }
     if (url.href !== location.href) history.pushState(null, '', url);
   }
 }
 function restoreFilter() {
-  const requested = new URLSearchParams(location.search).get('discipline');
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('discipline');
   const aliases = {engineering:'engineer',bi:'analyse',science:'predict',forecast:'predict',ai:'automate',automation:'automate',consulting:'discover'};
+  for (const control of archiveControls) {
+    const value = params.get(control.dataset.archiveFilter) ?? '';
+    control.value = [...control.options].some(option=>option.value===value) ? value : '';
+  }
   setFilter(aliases[requested] ?? requested);
 }
 if (filters.length) {
   restoreFilter();
   addEventListener('popstate', restoreFilter);
   for (const filter of filters) filter.addEventListener('click', () => setFilter(filter.dataset.filter, true));
+  for (const control of archiveControls) control.addEventListener('change', () => {
+    setFilter(filters.find(button=>button.getAttribute('aria-pressed')==='true').dataset.filter, true);
+  });
 }
 
 for (const tabset of document.querySelectorAll('[data-tabset]')) {
@@ -130,6 +149,42 @@ for (const chart of document.querySelectorAll('[data-chart]')) {
 const previousContact = document.querySelector('[data-legacy-contact]');
 if (previousContact) location.replace(location.hash === '#faq' ? previousContact.dataset.faqUrl : previousContact.dataset.talkUrl);
 
+const calculator = document.querySelector('[data-calculator]');
+if (calculator) {
+  const output = Object.fromEntries([...calculator.querySelectorAll('output')].map(item=>[item.dataset.result,item]));
+  const net = calculator.querySelector('[data-net]');
+  const error = calculator.querySelector('[data-estimate-error]');
+  function calculate() {
+    const valid = [...calculator.querySelectorAll('input')].every(input=>input.validity.valid);
+    error.hidden = valid;
+    for (const entry of Object.values(output)) entry.closest('p').hidden = !valid;
+    if (!valid) return;
+    const {currency,cycles,hours,rate,recovery,implementation} = calculator.elements;
+    const currentHours = cycles.valueAsNumber * hours.valueAsNumber * 52;
+    const savedHours = currentHours * recovery.valueAsNumber / 100;
+    const currencyFormat = new Intl.NumberFormat('en-KE',{style:'currency',currency:currency.value,maximumFractionDigits:0});
+    const timeFormat = new Intl.NumberFormat('en-KE',{maximumFractionDigits:1});
+    output.current.value = currencyFormat.format(currentHours * rate.valueAsNumber);
+    output.hours.value = timeFormat.format(savedHours) + (savedHours === 1 ? ' hour' : ' hours');
+    output.value.value = currencyFormat.format(savedHours * rate.valueAsNumber);
+    net.hidden = implementation.value === '';
+    if (!net.hidden) output.net.value = currencyFormat.format(savedHours * rate.valueAsNumber - implementation.valueAsNumber);
+  }
+  calculator.addEventListener('submit',event=>event.preventDefault());
+  calculator.addEventListener('input',calculate);
+  calculator.addEventListener('change',calculate);
+  calculate();
+}
+
+const legacyMethod = document.querySelector('[data-legacy-method]');
+if (legacyMethod) {
+  function redirectLegacyMethod() {
+    const anchor = location.hash.slice(1);
+    if (legacyMethod.dataset.methodHashes.split(' ').includes(anchor)) location.replace(legacyMethod.dataset.legacyMethod + '#' + anchor);
+  }
+  redirectLegacyMethod();
+  addEventListener('hashchange',redirectLegacyMethod);
+}
 const form = document.querySelector('[data-enquiry]');
 if (form) {
   const result = form.querySelector('[data-result]');
@@ -138,14 +193,37 @@ if (form) {
   const emailAlternatives = form.querySelector('[data-email-alternatives]');
   const submit = form.querySelector('button[type="submit"]');
   let message = '';
+  const paths = [...form.querySelectorAll('[name=enquiry_path]')];
+  const pathGuidance = form.querySelector('[data-path-guidance]');
+  const solution = form.elements.solution;
+  function updatePath() {
+    const brief = paths.some(option=>option.checked && option.value==='brief');
+    for (const field of form.querySelectorAll('[data-brief-field]')) {
+      field.hidden = !brief;
+      const control = field.querySelector('input,select');
+      control.disabled = !brief;
+      if (control.hasAttribute('data-brief-required')) control.required = brief;
+    }
+    pathGuidance.textContent = brief ? 'Add the systems, timeframe and scope you already know.' : 'Share the business problem and how I can reach you.';
+  }
+  const params = new URLSearchParams(location.search);
+  const pathOption = paths.find(option=>option.value===params.get('path'));
+  if (pathOption) pathOption.checked = true;
+  if ([...solution.options].some(option=>option.value===params.get('solution'))) solution.value = params.get('solution');
+  for (const option of paths) option.addEventListener('change',updatePath);
+  updatePath();
   submit.disabled = false;
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (submit.disabled) return;
     const data = new FormData(form);
-    const fields = [['Name','name'],['Email','email'],['Organization','organization'],['Project type','type'],
+    const enquiry = data.get('enquiry_path') === 'brief' ? 'Project brief' : 'Discovery conversation';
+    data.set('enquiry_path',enquiry);
+    if (solution.value) data.set('solution',solution.selectedOptions[0].textContent);
+    const fields = [['Enquiry','enquiry_path'],['Solution','solution'],['Name','name'],['Email','email'],['Organization','organization'],['Project type','type'],
       ['Existing systems','systems'],['Expected timeline','timeline'],['Budget range','budget']];
-    const subject = 'Jayswork project enquiry: ' + data.get('type');
+    const scope = data.get('type') || data.get('solution');
+    const subject = 'Lola Analytics | ' + enquiry + (scope ? ' — ' + scope : '');
     message = fields.flatMap(([label, key]) => {
       const value = data.get(key)?.trim();
       return value ? [label + ': ' + value] : [];
@@ -164,13 +242,15 @@ if (form) {
     submit.textContent = 'Sending…';
     status.textContent = 'Sending your enquiry…';
     data.set('subject', subject);
-    data.set('from_name', 'Jayswork portfolio');
+    data.set('from_name', 'Lola Analytics');
     try {
       const response = await fetch(form.action, {method:'POST', headers:{Accept:'application/json'}, body:data, signal:AbortSignal.timeout(15000)});
       const reply = await response.json();
       if (!response.ok || reply.success !== true) throw new Error('Submission was not accepted');
       status.textContent = 'Your enquiry was sent. Thank you for sharing your project.';
       form.reset();
+      paths.find(option=>option.value === (enquiry === 'Project brief' ? 'brief' : 'discovery')).checked = true;
+      updatePath();
     } catch {
       status.textContent = 'Delivery couldn’t be confirmed. You can open an email draft or copy your enquiry.';
       emailAlternatives.hidden = false;

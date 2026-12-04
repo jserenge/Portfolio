@@ -1,6 +1,6 @@
-# Jeremiah Daniel Serenge - Portfolio
+# Lola Analytics
 
 
-**Built with passion by Jeremiah Daniel Serenge**
+Analytics consultancy by Jeremiah Daniel Serenge.
 
-The blueprint redesign source is in [Website](Website/). See the [local preview instructions](Documentation/README.md), [content guide](Documentation/CONTENT_GUIDE.md) and [deployment guide](Documentation/DEPLOYMENT.md).
+The static site source is in [Website](Website/). See the [local preview](Documentation/README.md), [content guide](Documentation/CONTENT_GUIDE.md), [project inventory](Documentation/PROJECT_INVENTORY.md), [recovery report](Documentation/PORTFOLIO_RECOVERY.md) and [deployment guide](Documentation/DEPLOYMENT.md).
