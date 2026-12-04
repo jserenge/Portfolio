@@ -24,7 +24,6 @@
 .hero-copy h1 em {font-weight:400;letter-spacing:-.045em}
 .hero-copy p {max-width:44ch;font-size:clamp(1rem,1.25vw,1.12rem)}
 .hero-copy .hero-context {margin-top:10px;font-size:.98rem}
-.hero-copy .hero-context-short {display:none}
 .hero-copy .actions {margin-top:25px;gap:12px 23px}
 .hero-copy .button {text-transform:uppercase;letter-spacing:.045em}
 .orbit-visual {min-width:0;align-self:center}
@@ -89,8 +88,7 @@
 }
 @media(max-width:500px) {
   .hero-copy h1 {font-size:clamp(2rem,8.65vw,2.9rem);margin:13px 0 16px}
-  .hero-copy .hero-context {display:none}
-  .hero-copy .hero-context-short {display:block;font-size:.91rem;margin-top:8px}
+  .hero-copy .hero-context {font-size:.91rem;margin-top:8px}
   .hero-copy .actions {gap:10px 15px;margin-top:18px}
   .hero-copy .actions .button {font-size:.78rem}
   .orbit-stage {min-height:278px;aspect-ratio:1.12}

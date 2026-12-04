@@ -4,7 +4,10 @@ import {renderAppliedOverview, renderAppliedPage} from './applied-ml.mjs';
 import {renderAiOverview, renderAiPage} from './ai.mjs';
 import {renderChart} from './charts.mjs';
 import {renderTabset} from './tabset.mjs';
-import {renderEvidence, renderProjectVisual, renderCredibility, renderSolutions, renderProblems, renderFeatured, renderFounderAndDifferences, renderEngagement, renderCalculator, renderFaqPreview} from './commercial.mjs';
+import {
+  renderEvidence, renderProjectVisual, renderDemoAction, renderCredibility, renderSolutions, renderProblems,
+  renderFeatured, renderIndustryExamples, renderFounderAndDifferences, renderEngagement, renderCalculator, renderFaqPreview
+} from './commercial.mjs';
 export {escapeHtml};
 
 export function createPages(base, { contact, career, expertise, faq, projects, certifications, clientExperience, testimonials, formKey, appliedMl, commercial }) {
@@ -70,7 +73,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   }
 
   const helpers = {link, label, action, inline, sectionTitle};
-  const hero = renderHero(helpers, expertise, brand);
+  const hero = renderHero(helpers, expertise, brand, contact);
   const disciplines = renderExpertise(helpers, expertise);
   const appliedProjects = appliedMl.featured.map(slug => projects.find(project => project.slug === slug));
   const appliedOverview = renderAppliedOverview(helpers, appliedProjects);
@@ -83,10 +86,10 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   const endorsements = renderTestimonials(helpers, testimonials);
   const methodHashes = ['expertise','process','forecast',...expertise.disciplines.map(item => item.id)];
   const legacyMethods = '<span hidden data-legacy-method="' + link('method/') + '" data-method-hashes="' + h(methodHashes.join(' ')) + '"></span>';
-  const homepage = hero + legacyMethods + renderCredibility(helpers,clientExperience) + renderSolutions(helpers,commercial,catalogue) +
-    renderProblems(helpers,commercial.problems) + renderFeatured(helpers,commercial.featured,catalogue,flow,archiveGroups) +
-    renderFounderAndDifferences(helpers,commercial,contact,catalogue) + renderAiOverview(helpers) + appliedOverview + ecosystem + clients + endorsements +
-    renderEngagement(helpers,commercial.engagement) + renderCalculator(helpers) + renderFaqPreview(helpers,faq) + '<div id="contact">' + cta() + '</div>';
+  const homepage = hero + legacyMethods + renderCredibility(helpers,clientExperience) + renderProblems(helpers,commercial.problems) +
+    renderSolutions(helpers,commercial,catalogue) + renderFeatured(helpers,commercial.featured,catalogue,flow,archiveGroups) +
+    renderFounderAndDifferences(helpers,commercial,contact,catalogue) + appliedOverview + ecosystem + clients + renderAiOverview(helpers) +
+    renderEngagement(helpers,commercial) + endorsements + renderCalculator(helpers) + renderFaqPreview(helpers,faq) + '<div id="contact">' + cta() + '</div>';
   const methodPage = pageIntro('Expertise','How the work fits together.','Explore the five disciplines, the technical data lifecycle and the tools behind Lola Analytics projects.') + disciplines + lifecycle + ecosystem + cta();
   function projectRow(project) {
     const destination = link('work/' + project.slug + '/');
@@ -96,13 +99,15 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
       '" data-solution="' + h(tags.solutions.join(' ')) + '" data-engagement="' + h(tags.engagement) +
       '"><div class="project-copy"><div class="row-meta">' + label(archiveGroups.stage[tags.engagement]) + label(archiveGroups.industry[tags.industry]) +
       '</div><h2><a href="' + destination + '">' + h(project.title) + '</a></h2><p>' + h(project.summary) +
-      '</p><div class="project-bottom"><p class="tech">' + h(project.stack.join(' / ')) + '</p>' + inline('Read the case study',destination) +
+      '</p><div class="project-bottom"><p class="tech">' + h(project.stack.join(' / ')) + '</p>' + inline('Read case study',destination) +
+      renderDemoAction(helpers,project.demo) +
       '</div></div><div class="project-visual blueprint">' + renderProjectVisual(helpers,project,flow,'Project overview') + '</div></article>';
   }
   const archiveSelect = (name,title,options) => '<label>' + h(title) + '<select data-archive-filter="' + name +
     '"><option value="">All</option>' + Object.entries(options).map(([key,value]) => '<option value="' + h(key) + '">' + h(value) + '</option>').join('') + '</select></label>';
   const work = pageIntro('Selected Work','Find work like yours.','Browse reporting, data platforms, applied analytics and workflow projects. Each case states what was delivered, demonstrated or recovered from the archive.') +
-    '<div class="filters"><div class="shell filter-inner"><div class="filter-buttons" role="group" aria-label="Filter projects by discipline"><button type="button" data-filter="all" aria-pressed="true">All disciplines</button>' +
+    renderIndustryExamples(helpers,commercial.industryExamples,catalogue) +
+    '<div class="filters" id="project-results"><div class="shell filter-inner"><div class="filter-buttons" role="group" aria-label="Filter projects by discipline"><button type="button" data-filter="all" aria-pressed="true">All disciplines</button>' +
     expertise.disciplines.map(item => '<button type="button" data-filter="' + h(item.id) + '" aria-pressed="false">' + h(item.name) + '</button>').join('') +
     '</div><div class="archive-filters">' + archiveSelect('solution','Solution',Object.fromEntries([...commercial.solutions,...commercial.specialties].map(item=>[item.id,item.title]))) +
     archiveSelect('industry','Industry',archiveGroups.industry) + archiveSelect('problem','Business problem',archiveGroups.problem) +
@@ -119,22 +124,27 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     const chart = project.chart ? renderChart(appliedMl.charts[project.chart], project.chart + '-visual') : '';
     const categories = project.filters.map(id => inline(expertise.disciplines.find(item => item.id === id).name, link('work/') + '?discipline=' + id)).join('');
     const story = project.caseStudy;
-    const introduction = '<section class="page-intro case-intro"><div class="shell"><a class="text-link" href="' + link('work/') + '">← Selected work</a><div class="intro-grid"><div>' +
-      label(archiveGroups.stage[project.catalogue.engagement] + ' · ' + archiveGroups.industry[project.catalogue.industry]) + '<h1>' + h(project.title) + '</h1><p>' + h(story?.headline ?? project.summary) + '</p></div><div class="case-stack">' +
+    const stack = '<div class="case-stack">' +
       label('Technology stack and methods') + '<div class="tags">' + tags + '</div>' +
       (project.stackNote ? '<p class="stack-note">' + h(project.stackNote) + '</p>' : '') +
-      '<div class="case-categories">' + label('Service categories') + '<div class="actions">' + categories + '</div></div></div></div></div></section>';
+      '<div class="case-categories">' + label('Service categories') + '<div class="actions">' + categories + '</div></div></div>';
+    const businessSummary = story ? '<dl class="case-business-summary">' +
+      [['The challenge',project.problem], [project.catalogue.engagement === 'implementation-review' ? 'Scope in review' : 'What changed',story.change],
+        ['Why it matters',project.application]].map(([title,body]) => '<div><dt>' + h(title) + '</dt><dd>' + h(body) + '</dd></div>').join('') + '</dl>' : stack;
+    const introduction = '<section class="page-intro case-intro' + (story ? ' case-business-intro' : '') +
+      '"><div class="shell"><a class="text-link" href="' + link('work/') + '">← Selected work</a><div class="intro-grid"><div>' +
+      label(archiveGroups.stage[project.catalogue.engagement] + ' · ' + archiveGroups.industry[project.catalogue.industry]) +
+      '<h1>' + h(project.title) + '</h1><p>' + h(story?.headline ?? project.summary) + '</p>' +
+      renderDemoAction(helpers,project.demo) + '</div>' + businessSummary + '</div></div></section>';
     if (story) {
       const steps = story.implementation.map(([title, body]) => '<li><h3>' + h(title) + '</h3><p>' + h(body) + '</p></li>').join('');
       const deliverablesTitle = project.catalogue.engagement === 'implementation-review' ? 'Scope described in the case brief' : 'What was delivered';
       return introduction +
-        '<section class="section soft"><div class="shell text-columns"><div><h2>The business challenge</h2><p>' + h(project.problem) +
-        '</p></div><div><h2>The solution</h2><p>' + h(project.solution) + '</p></div></div></section>' +
         '<section class="section"><div class="shell commercial-split featured-case-detail"><div><h2>' + deliverablesTitle + '</h2><p>' + h(project.deliverables) +
-        '</p><h3>How the team uses it</h3><p>' + h(project.application) + '</p><h3>Outcome evidence</h3><p>' + h(project.impact) + '</p></div>' +
+        '</p><h3>The approach</h3><p>' + h(project.solution) + '</p><h3>Outcome evidence</h3><p>' + h(project.impact) + '</p></div>' +
         '<div class="feature-visual">' + renderProjectVisual(helpers,project,flow,'Project evidence') + '</div></div></section>' +
         '<section class="section soft"><div class="shell questions case-implementation"><details><summary>How the solution works<span aria-hidden="true"></span></summary>' +
-        '<div class="case-implementation-body"><div class="case-diagram blueprint">' + flow(project.steps,'Data and decision flow',project.id) +
+        '<div class="case-implementation-body">' + stack + '<div class="case-diagram blueprint">' + flow(project.steps,'Data and decision flow',project.id) +
         '</div><ol>' + steps + '</ol><h3>Data sources</h3><p>' + h(project.sources) +
         '</p><h3>Implementation notes</h3><p>' + h(project.method) + '</p><p>' + h(project.lesson) + '</p>' +
         (evidence ? '<div class="actions case-evidence">' + evidence + '</div>' : '') + '</div></details></div></section>' + testimonial + cta(project.catalogue.solutions[0]);
