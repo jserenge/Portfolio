@@ -27,7 +27,7 @@
 .hero-copy .actions {margin-top:25px;gap:12px 23px}
 .hero-copy .button {text-transform:uppercase;letter-spacing:.045em}
 .orbit-visual {min-width:0;align-self:center}
-.orbit-stage {position:relative;isolation:isolate;aspect-ratio:1.19;min-height:300px;overflow:clip}
+.orbit-stage {position:relative;isolation:isolate;width:100%;aspect-ratio:1.19;min-height:300px;overflow:clip}
 .orbit-stage::before {
   content:"";position:absolute;inset:8% 1%;z-index:0;
   background:radial-gradient(ellipse at 50% 47%,var(--hero-haze),transparent 70%);

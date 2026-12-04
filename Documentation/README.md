@@ -1,4 +1,4 @@
-# Lola Analytics website
+# Jeremiah Serenge portfolio
 
 The consultancy website uses static HTML, CSS and browser-native JavaScript. The standard build produces 38 routes, including 26 case studies, a four-offering solution catalogue, AI, Applied ML, Method, Ask Me Anything and Let’s Talk. The original site remains at the repository root.
 
@@ -12,7 +12,7 @@ The local build uses Satoshi WOFF2 files from the original Fontshare kit in the 
 
 | Path | Contents |
 | --- | --- |
-| Brand_Assets/ | Original artwork, portrait, Lola Analytics logo exports and design system |
+| Brand_Assets/ | Original artwork, portraits, archived logo sources and design system |
 | Design_References/ | Six original Stitch exports and the supplied SYS.01 hero prototype |
 | Animation_References/ | Earlier animation source references and attribution |
 | Portfolio_Content/ | Commercial solutions, services, lifecycle, archive filters, case studies, career, credentials, FAQ, client names and testimonial approvals |

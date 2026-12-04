@@ -1,8 +1,8 @@
-# Lola Analytics design system
+# Jeremiah Serenge design system
 
 The SYS.01 hero prototype establishes the orbital treatment. The applied ML addendum supplies the light editorial palette and Satoshi typography. The original Stitch exports remain in Design_References for earlier layouts and case-study patterns.
 
-The [Lola Analytics logo collection](Lola_Analytics/) adapts the supplied laptop and ascending bars into light, dark, stacked, standalone and monochrome marks. The Satoshi Bold wordmark is outlined for reliable sizing. The header and footer use the horizontal marks, and the browser uses the standalone favicon treatment.
+The header and footer pair the original laptop-and-bars symbol with Jeremiah Serenge’s name and professional title in Satoshi. Current light and dark symbols, lockups, sharing artwork and favicon are in [website brand assets](../Website/public/media/brand/). The [archived logo collection](Lola_Analytics/) holds earlier source files.
 
 | Role | Colour |
 | --- | --- |

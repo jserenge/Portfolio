@@ -1,5 +1,5 @@
 
-# Lola Analytics portfolio recovery report
+# Portfolio recovery report
 
 ## Audit scope
 
