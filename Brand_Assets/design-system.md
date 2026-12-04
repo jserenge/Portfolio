@@ -20,6 +20,6 @@ Satoshi Bold sets editorial headlines, Regular sets body copy, Medium sets navig
 
 Global palette and type variables are in Website/public/site.css. New visitors receive the light theme. Dark is an explicit preference that persists across pages. Hero styling is scoped to Website/public/hero.css. Discipline colours, including dark-mode variants, live in Portfolio_Content/expertise.json. Hover and keyboard focus are visible in both themes.
 
-The transparent robot is centred between the two orbital canvases. The prototype’s original WebP is available at Website/public/media/hero/robot.webp. The 840px variant uses the newly supplied PNG, preserved under Brand_Assets/Hero. The original branded poster is a separate asset linked from the design system page. The seated portrait is used on Let’s Talk and its original is in Brand_Assets/Portraits.
+The transparent robot is centred between the two orbital canvases. The prototype’s original WebP is available at Website/public/media/hero/robot.webp. The 840px variant uses the supplied PNG, preserved under Brand_Assets/Hero. The original branded poster is a separate asset linked from the design system page. Let’s Talk uses the founder’s desk photo with a responsive crop. The earlier suit portrait is archived in Brand_Assets/Portraits.
 
 Hover, keyboard focus and the pause button can hold the orbit in place. Offscreen and hidden stages pause. Reduced-motion preferences show a static frame and keep the legend and capabilities accessible.

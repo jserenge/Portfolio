@@ -97,8 +97,8 @@ export function renderConsultation({link, label, sectionTitle, inline}, {contact
   ];
   return '<section class="consultation" id="contact"><div class="shell consultation-layout"><div class="consultation-profile">' + label('Let’s Talk') +
     '<h1>You bring the problem. <em>I’ll help build the solution.</em></h1><p>Whether your data is scattered across systems, your reporting takes too long, or you have an idea that needs to move into production, tell me what you are trying to achieve.</p>' +
-    '<figure class="consultation-portrait"><img src="' + link('media/portraits/jeremiah-480.webp') + '" srcset="' + link('media/portraits/jeremiah-480.webp') + ' 480w, ' +
-    link('media/portraits/jeremiah-800.webp') + ' 800w" sizes="(max-width:800px) 78vw, 410px" width="1086" height="1448" alt="Jeremiah Daniel Serenge seated in a tailored suit">' +
+    '<figure class="consultation-portrait"><img src="' + link('media/portraits/jeremiah-at-desk-480.webp') + '" srcset="' + link('media/portraits/jeremiah-at-desk-480.webp') + ' 480w, ' +
+    link('media/portraits/jeremiah-at-desk-800.webp') + ' 800w" sizes="(max-width:461px) 78vw, (max-width:800px) 360px, 430px" width="480" height="600" alt="Jeremiah Daniel Serenge seated at his desk beside a computer">' +
     '<figcaption><strong>' + h(contact.name) + '</strong><span>Founder, Lola Analytics · ' + h(contact.location) + '</span></figcaption></figure>' +
     '<address><a href="' + email + '">' + h(contact.email) + '</a><a href="tel:' + h(contact.phoneHref) + '">' + h(contact.phone) + '</a><div class="actions">' +
     inline('LinkedIn', h(contact.linkedin)) + inline('GitHub', h(contact.github)) + '</div></address></div>' +
