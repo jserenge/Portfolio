@@ -84,13 +84,11 @@ a.text-link:hover,button.text-link:hover{text-decoration-thickness:2px}
 
 .site-header{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;min-height:73px;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-family:var(--technical);display:inline-flex;gap:10px;align-items:center;white-space:nowrap;font-size:.99rem;letter-spacing:.1em;line-height:1.3}
-.brand i,.nav-cta i{display:inline-block;width:9px;height:9px;background:var(--electric-cyan);flex:none}
-.brand small{color:var(--label);font-size:.71rem;letter-spacing:0}
+.nav-cta i{display:inline-block;flex:none}
 .site-header nav{display:flex;gap:clamp(12px,1.65vw,24px);align-items:center;font-size:.76rem;letter-spacing:.025em;font-weight:500;text-transform:uppercase}
 .site-header nav a{padding:7px 0;border-bottom:2px solid transparent;white-space:nowrap}
 .site-header nav a[aria-current]{color:var(--accent);border-color:var(--electric-cyan)}
-.header-actions{display:flex;align-items:center;gap:9px}
+.header-actions{display:flex;flex:none;align-items:center;gap:9px}
 .nav-cta{min-height:38px;padding:8px 11px;white-space:nowrap;text-transform:uppercase}
 .nav-cta i{width:6px;height:6px;background:var(--signal-orange)}
 .icon-button{display:grid;place-items:center;width:39px;height:39px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:2px}
@@ -220,12 +218,8 @@ textarea{resize:vertical}
 .error-actions{padding-block:32px}
 
 @media(max-width:1180px){
-  .brand small{display:none}
   .site-header nav{gap:12px;font-size:.72rem}
-}
-@media(max-width:1110px){
   .header-inner{min-height:64px}
-  .brand small{display:inline}
   .menu-toggle:not([hidden]){display:grid}
   .site-header nav{width:100%;flex-wrap:wrap}
   .site-header.js-nav nav{display:none;position:absolute;top:100%;inset-inline:0;padding:9px var(--edge) 17px;background:var(--paper);border-bottom:1px solid var(--line);font-size:.86rem}
@@ -233,6 +227,8 @@ textarea{resize:vertical}
   .site-header nav a{padding:9px 0}
   .site-header:not(.js-nav) .header-inner{flex-wrap:wrap;padding-block:10px}
   .site-header:not(.js-nav) nav{order:3}
+}
+@media(max-width:1110px){
   .project-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .project-visual .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .project-visual .flow li:nth-child(2)::after{display:none}
@@ -251,8 +247,6 @@ textarea{resize:vertical}
   .detail-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:480px){
-  .brand{gap:6px;font-size:.88rem}
-  .brand small{display:none}
   .header-actions{gap:6px}
   .nav-cta{min-height:35px;font-size:.76rem}
   .icon-button{width:35px;height:35px}

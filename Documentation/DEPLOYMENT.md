@@ -2,12 +2,12 @@
 
 ## Review the redesign branch
 
-The Lola Analytics branch has a preview workflow that builds the website and attaches `jayswork-portfolio-site` to the run. Production uses the separate Pages workflow on `master`.
+The manual preview workflow builds the website for the selected branch and attaches `jayswork-portfolio-site` to the run. Production uses the separate Pages workflow on `master`.
 
 To review from a fresh clone:
 
 ```powershell
-git switch codex/lola-analytics
+git switch master
 npm.cmd --prefix Website run dev
 ```
 
