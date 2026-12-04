@@ -222,7 +222,7 @@ textarea{resize:vertical}
   .brand small{display:none}
   .site-header nav{gap:12px;font-size:.72rem}
 }
-@media(max-width:999px){
+@media(max-width:1110px){
   .header-inner{min-height:64px}
   .brand small{display:inline}
   .menu-toggle:not([hidden]){display:grid}

@@ -40,7 +40,7 @@ h1 em,h2 em{color:var(--accent)}
 .testimonial figcaption div{display:grid}
 .testimonial figcaption img{object-fit:cover;border-radius:50%}
 .testimonial figcaption span{color:var(--muted);font-size:.9rem}
-@media(max-width:999px){
+@media(max-width:1110px){
   .site-header nav [data-nav="talk"]{display:inline}
   .stage-tabs,.engagement{grid-template-columns:repeat(3,minmax(0,1fr))}
 }

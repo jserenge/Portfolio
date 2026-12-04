@@ -1,6 +1,6 @@
-# Jayswork portfolio
+# Lola Analytics website
 
-The analytics consultancy site uses static HTML, CSS and browser-native JavaScript. A Node.js build produces 31 routes, including 22 case studies and separate Applied ML, Ask Me Anything and Let’s Talk pages. The original site is kept at the repository root.
+The consultancy website uses static HTML, CSS and browser-native JavaScript. A Node.js build produces 37 routes, including 26 case studies, a six-offering solution catalogue, Applied ML, Method, Ask Me Anything and Let’s Talk. The original site remains at the repository root.
 
 ## Local preview
 
@@ -10,10 +10,10 @@ The local build uses Satoshi WOFF2 files from the original Fontshare kit in the 
 
 | Path | Contents |
 | --- | --- |
-| Brand_Assets/ | Original artwork, portrait, asset directories and design system |
+| Brand_Assets/ | Original artwork, portrait, Lola Analytics logo exports and design system |
 | Design_References/ | Six original Stitch exports and the supplied SYS.01 hero prototype |
 | Animation_References/ | Earlier animation source references and attribution |
-| Portfolio_Content/ | Services, lifecycle, case studies, career, credentials, FAQ, client names and testimonial approvals |
+| Portfolio_Content/ | Commercial solutions, services, lifecycle, archive filters, case studies, career, credentials, FAQ, client names and testimonial approvals |
 | Website/ | Static templates, browser scripts, styles and responsive media |
 | Website/dist/ | Generated site for the /Portfolio/ URL prefix |
 | Documentation/Screenshots/ | Review captures for desktop and mobile |
@@ -22,6 +22,6 @@ The local build uses Satoshi WOFF2 files from the original Fontshare kit in the 
 
 The supplied CV and published portfolio support the career history and project summaries. The CV remains private and the public CV link is labelled as an archive. Project outcomes with numbers are attributed to the CV when the supporting evidence does not include baselines, sample sizes or monitoring periods. The public MoPhones demo may require Streamlit sign-in.
 
-The six organizations in Client Experience were served through Dataposit. Names are displayed as text because approved logos were not supplied. Placeholder testimonial records are excluded from the published HTML.
+The six organizations in Client Experience were served through Dataposit. Names are displayed as text. All three published testimonials have approval for their edited wording and attribution.
 
-See [how to maintain the content and orbit](CONTENT_GUIDE.md) and [deployment instructions](DEPLOYMENT.md).
+See [how to maintain the content and orbit](CONTENT_GUIDE.md), [how to deploy the site](DEPLOYMENT.md), the [project inventory](PROJECT_INVENTORY.md) and the [recovery report](PORTFOLIO_RECOVERY.md).

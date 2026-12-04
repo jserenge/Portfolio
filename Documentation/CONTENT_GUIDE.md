@@ -1,4 +1,9 @@
-# Maintaining Jayswork
+# Maintaining Lola Analytics
+
+## Commercial content
+
+- Edit `Portfolio_Content/commercial.json` for the brand story, homepage order of featured projects, commercial solutions, engagement steps and archive filter labels.
+- Use a stable solution ID in case studies and in enquiry links. For example, `/Portfolio/lets-talk/?path=discovery&solution=platforms` preselects Unified Data Platforms and the discovery conversation.
 
 ## Orbit and services
 
@@ -11,9 +16,9 @@
 
 ## Add a case study
 
-1. Add approved images to assets/images and architecture files to assets/flowcharts or assets/docs.
-2. Append a record to Portfolio_Content/projects.json. Keep a unique slug and id, and use one or more discipline ids for filters. Include the business problem, solution, sources, method, tools, deliverables, verified impact where available, lessons and two to five short diagram steps. Add application and deployment details when supported by the source.
-3. Use links for supporting material and visuals for approved images with path, alt and optional caption. The order in the JSON is the public catalogue order. The build copies declared assets and images referenced by linked local walkthroughs.
+1. Add cleared or redacted images to `Website/public/media` and approved architecture files to `assets/flowcharts` or `assets/docs`. Keep original sensitive screenshots out of published evidence.
+2. Append a record to `Portfolio_Content/projects.json`. Keep a unique slug and id, and use one or more discipline ids. Set the catalogue industry, business problem, engagement type and relevant commercial solution ids. Include the challenge, implementation, sources, technology, deliverables, evidence and supported outcomes. Add deployment details when the source supports them.
+3. Use links for supporting material and include an alt description and optional caption for every image. The JSON order sets the archive order. The build publishes declared evidence and approved local walkthroughs.
 4. Rebuild and review the project in Selected Work and at /Portfolio/work/YOUR-SLUG/. Verify the filters, links and case metrics before publishing.
 
 ## Applied machine learning
@@ -25,7 +30,7 @@
 ## Client experience and testimonials
 
 - Edit clientExperience.json to maintain the Dataposit organization names and engagement summary. Add only approved logos to Brand_Assets/Client_Logos before considering public use.
-- Edit testimonials.json to add authentic, approved text. If a photo is approved, add a responsive image under Website/public/media and set photo to its relative path. A record is published only when approved and published are both true and quote contains text. Keep draft quotations private.
+- Edit `testimonials.json` using the contributor’s approved wording and attribution. A record is published only when `approved` and `published` are both true and the quote contains text. Use `related` for a relevant case-study slug and document provenance in [Testimonials](TESTIMONIALS.md). Keep unpublished drafts private.
 
 ## Other content
 

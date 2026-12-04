@@ -1,0 +1,231 @@
+{
+  "brand": {
+    "name": "Lola Analytics",
+    "tagline": "See clearly. Decide confidently.",
+    "story": "Lola means to look or see in my Luhya heritage. I chose the name because knowing where the business stands makes it easier to see opportunities, anticipate change and decide what to do next."
+  },
+  "solutions": [
+    {
+      "id": "platforms",
+      "title": "Unified Data Platforms",
+      "audience": "Finance, operations and data teams whose ERP, CRM, spreadsheets and APIs hold different versions of the same metrics.",
+      "challenge": "Connect fragmented sources and give reporting and modelling a dependable data foundation.",
+      "value": "A governed foundation can make reports easier to reconcile and give new analyses a shared starting point.",
+      "deliverables": [
+        "Data warehouse or Lakehouse",
+        "Automated ingestion",
+        "Transformation and unified data models",
+        "Data quality controls",
+        "Consolidated reporting foundation"
+      ],
+      "projects": [
+        "enterprise-data-pipeline",
+        "tender-radar"
+      ]
+    },
+    {
+      "id": "reporting",
+      "title": "Business Intelligence & Reporting",
+      "audience": "Leadership, finance, sales and operations teams still assembling reports by hand.",
+      "challenge": "Replace manual reporting with a shared view of the metrics and exceptions that drive decisions.",
+      "value": "Teams can spend less time assembling reports and more time investigating changes.",
+      "deliverables": [
+        "Executive dashboards",
+        "Financial, sales and inventory reporting",
+        "Operational reporting",
+        "Self-service analytics",
+        "Automated KPI monitoring"
+      ],
+      "projects": [
+        "sales-analytics-dashboard",
+        "loan-portfolio-dashboard"
+      ]
+    },
+    {
+      "id": "machine-learning",
+      "title": "Enterprise Machine Learning",
+      "audience": "Teams with a predictive use case that needs to work in a real production environment.",
+      "challenge": "Move from experimentation to models that can be deployed, evaluated and monitored.",
+      "value": "Predictions become available at the right moment, with a clear way to track and improve performance.",
+      "deliverables": [
+        "Feature engineering and predictive models",
+        "Model evaluation and experiment tracking",
+        "Production inference pipelines",
+        "Monitoring and retraining workflows"
+      ],
+      "projects": [
+        "predictive-sales-forecasting",
+        "production-credit-scoring"
+      ]
+    },
+    {
+      "id": "customer",
+      "title": "Customer & Revenue Intelligence",
+      "audience": "Commercial and customer teams looking for better ways to segment, retain and grow their customer base.",
+      "challenge": "Use purchase and feedback signals to identify customer groups, risk and next-best actions.",
+      "value": "Teams can prioritise relevant offers and outreach using evidence from their own operations.",
+      "deliverables": [
+        "Customer segmentation",
+        "Churn and acquisition intelligence",
+        "Recommendation, cross-selling and upselling models",
+        "Sentiment and demographic analysis"
+      ],
+      "projects": [
+        "customer-segmentation",
+        "student-course-recommendation",
+        "customer-churn-acquisition"
+      ]
+    },
+    {
+      "id": "automation",
+      "title": "Intelligent Automation",
+      "audience": "Operations teams that manually check exceptions, route approvals or repeat reporting tasks.",
+      "challenge": "Build rules and workflows that move a signal into a follow-up action.",
+      "value": "Teams can respond sooner and spend less effort on repetitive handoffs.",
+      "deliverables": [
+        "KPI alerts",
+        "Business process workflows",
+        "Power Apps and Power Automate",
+        "AI assistants",
+        "Automated reporting and operational activators"
+      ],
+      "projects": [
+        "tender-radar",
+        "preventive-maintenance-tickets"
+      ]
+    },
+    {
+      "id": "support",
+      "title": "Analytics & ML Managed Support",
+      "audience": "Teams maintaining dashboards, data pipelines and predictive models after launch.",
+      "challenge": "Agree how to monitor issues, maintain the build and help the team operate it.",
+      "value": "Clear ownership and documentation make fixes and future changes easier to manage.",
+      "deliverables": [
+        "Pipeline and model monitoring",
+        "Data quality reviews",
+        "Dashboard maintenance and model retraining",
+        "Documentation, training and knowledge transfer"
+      ],
+      "projects": [
+        "predictive-sales-forecasting",
+        "enterprise-data-pipeline"
+      ]
+    }
+  ],
+  "featured": [
+    "sales-analytics-dashboard",
+    "enterprise-data-pipeline",
+    "student-course-recommendation",
+    "tender-radar"
+  ],
+  "problems": [
+    [
+      "Data scattered across systems",
+      "Unify records from ERP, CRM, spreadsheets and APIs around the decisions they support."
+    ],
+    [
+      "Reporting takes too much manual work",
+      "Build repeatable reporting and route important exceptions to the people who can act."
+    ],
+    [
+      "Planning relies on guesswork",
+      "Forecast demand, score risks and recommend actions with models that can be checked over time."
+    ],
+    [
+      "A solution is hard to maintain",
+      "Design for documented operation, clear ownership and agreed support."
+    ]
+  ],
+  "differentiators": [
+    [
+      "End-to-end capability",
+      "Connect ingestion, reporting, modelling and automation in a single design.",
+      "enterprise-data-pipeline"
+    ],
+    [
+      "Technology flexibility",
+      "Choose enterprise, open-source or hybrid tools to suit the systems, budget and skills already in place.",
+      "predictive-sales-forecasting"
+    ],
+    [
+      "Production-focused ML",
+      "Design for model evaluation, repeatable scoring and monitoring after release.",
+      "production-credit-scoring"
+    ],
+    [
+      "Direct technical accountability",
+      "Work directly with Jeremiah, from problem definition through implementation.",
+      "tender-radar"
+    ],
+    [
+      "Reproducibility and ownership",
+      "Document how the system runs and how the internal team can maintain it.",
+      "student-course-recommendation"
+    ],
+    [
+      "Business-first thinking",
+      "Start from the decisions teams make and deliver the information they can act on.",
+      "loan-portfolio-dashboard"
+    ]
+  ],
+  "engagement": [
+    [
+      "Discover",
+      "Discuss the business decision, data access, and what a useful outcome would look like."
+    ],
+    [
+      "Design",
+      "Agree on the proposed architecture, scope, validation milestones and quotation."
+    ],
+    [
+      "Deliver",
+      "Build and validate the solution, then document it and hand it over to your team."
+    ],
+    [
+      "Support",
+      "Agree on ongoing monitoring, training or maintenance where it makes sense."
+    ]
+  ],
+  "archiveGroups": {
+    "industry": {
+      "cross-industry": "Cross-industry",
+      "financial-services": "Financial services",
+      "retail-distribution": "Retail and distribution",
+      "education": "Education",
+      "technology-services": "Technology services",
+      "security-services": "Security services",
+      "food-manufacturing": "Food manufacturing",
+      "healthcare": "Healthcare",
+      "transportation": "Transportation",
+      "research": "Research"
+    },
+    "stage": {
+      "delivered": "Delivered work",
+      "independent": "Independent engagement",
+      "prior-role": "Prior-role work",
+      "portfolio-example": "Portfolio example",
+      "research": "Research",
+      "proposal": "Proposal",
+      "archive-summary": "Archived summary",
+      "reference": "Reference architecture"
+    },
+    "problem": {
+      "fragmented-data": "Fragmented data",
+      "manual-reporting": "Manual reporting",
+      "portfolio-risk": "Credit and portfolio risk",
+      "demand-planning": "Demand and inventory planning",
+      "customer-growth": "Customer and revenue decisions",
+      "workflow": "Operational workflow",
+      "model-operations": "Model deployment and monitoring"
+    }
+  },
+  "legacyEvidence": {
+    "assets/docs/bigdata-pipeline-diagram.html": "enterprise-data-pipeline",
+    "assets/docs/jd-bi-loan-portfolio-dashboard.html": "loan-portfolio-dashboard",
+    "assets/docs/jd-bi-loan-portfolio-dashboard (1).html": "loan-portfolio-dashboard",
+    "assets/docs/sales-analytics.html": "sales-analytics-dashboard",
+    "assets/docs/hr-management-dashboard.html": "hr-management-dashboard",
+    "assets/docs/servicedesk-performance-review.html": "service-desk-performance",
+    "assets/docs/gardworld-appraisal.html": "appraisal-performance-reporting"
+  }
+}

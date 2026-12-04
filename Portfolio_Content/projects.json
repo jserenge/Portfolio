@@ -30,7 +30,19 @@
       "Lead scoring",
       "Reporting & agents"
     ],
-    "links": []
+    "links": [],
+    "catalogue": {
+      "industry": "technology-services",
+      "engagement": "prior-role",
+      "problem": [
+        "fragmented-data",
+        "workflow"
+      ],
+      "solutions": [
+        "platforms",
+        "automation"
+      ]
+    }
   },
   {
     "slug": "enterprise-data-pipeline",
@@ -41,17 +53,19 @@
       "discover"
     ],
     "type": "Architecture",
-    "summary": "A governed pipeline that turns ERP, transactional and API data into reusable analytical datasets.",
+    "summary": "A governed Lakehouse and analytics architecture connecting ERP data, transformation and decision-ready models.",
     "problem": "Operational data arrives from multiple systems and needs a consistent path into analytics.",
     "solution": "Land source data, validate and transform it with Spark, then publish curated tables and a semantic layer.",
     "sources": "ERP transactions, operational tables and API feeds.",
-    "method": "Ingest source records into a raw layer, apply validation and standardization in Spark, and publish curated models for reporting or downstream ML.",
+    "method": "Ingest source records into a raw layer, apply validation and standardization in Spark, and publish curated models for reporting or downstream ML. The historical Fabric view describes Dataflows Gen2 extraction, Fabric Pipelines and PySpark orchestration, and role- and column-level controls around Power BI consumption.",
     "stack": [
       "Hadoop",
       "Apache Spark",
       "PySpark",
       "Azure",
-      "Microsoft Fabric"
+      "Microsoft Fabric",
+      "Dataflows Gen2",
+      "Power BI"
     ],
     "deliverables": "Documented ingestion and transformation architecture with a governed serving layer.",
     "impact": "The published architecture shows the complete source-to-serving path. Throughput and latency benchmarks are pending.",
@@ -67,7 +81,20 @@
         "label": "Open original architecture",
         "path": "assets/flowcharts/bigdata-pipeline-diagram.html"
       }
-    ]
+    ],
+    "catalogue": {
+      "industry": "cross-industry",
+      "engagement": "reference",
+      "problem": [
+        "fragmented-data",
+        "model-operations"
+      ],
+      "solutions": [
+        "platforms",
+        "support"
+      ]
+    },
+    "application": "Give finance, operations and data teams a common reporting foundation for analysis and downstream models."
   },
   {
     "slug": "production-credit-scoring",
@@ -102,7 +129,18 @@
         "label": "Open original architecture",
         "path": "assets/flowcharts/credit_scoring_architecture.html"
       }
-    ]
+    ],
+    "catalogue": {
+      "industry": "financial-services",
+      "engagement": "independent",
+      "problem": [
+        "portfolio-risk",
+        "model-operations"
+      ],
+      "solutions": [
+        "machine-learning"
+      ]
+    }
   },
   {
     "slug": "mophones-portfolio-analytics",
@@ -138,7 +176,18 @@
         "label": "Open Streamlit demo (sign-in may be required)",
         "url": "https://mophones-ksstnmfcqgr6rjsdpspc8r.streamlit.app/"
       }
-    ]
+    ],
+    "catalogue": {
+      "industry": "financial-services",
+      "engagement": "portfolio-example",
+      "problem": [
+        "portfolio-risk",
+        "manual-reporting"
+      ],
+      "solutions": [
+        "reporting"
+      ]
+    }
   },
   {
     "slug": "predictive-sales-forecasting",
@@ -176,7 +225,19 @@
     ],
     "chart": "forecast",
     "application": "Use forecasts and uncertainty estimates for sales planning, demand estimation, replenishment and budgeting.",
-    "deployment": "The documented architecture uses scheduled forecasting and evaluates predictions as actuals arrive, with retraining built into the workflow."
+    "deployment": "The documented architecture uses scheduled forecasting and evaluates predictions as actuals arrive, with retraining built into the workflow.",
+    "catalogue": {
+      "industry": "retail-distribution",
+      "engagement": "reference",
+      "problem": [
+        "demand-planning",
+        "model-operations"
+      ],
+      "solutions": [
+        "machine-learning",
+        "support"
+      ]
+    }
   },
   {
     "slug": "ai-customer-support",
@@ -211,8 +272,22 @@
       {
         "label": "Open original architecture",
         "path": "assets/flowcharts/support-copilot-rag-pipeline.html"
+      },
+      {
+        "label": "View the enterprise support reference architecture",
+        "path": "assets/flowcharts/support_copilot_rag.html"
       }
-    ]
+    ],
+    "catalogue": {
+      "industry": "technology-services",
+      "engagement": "portfolio-example",
+      "problem": [
+        "workflow"
+      ],
+      "solutions": [
+        "automation"
+      ]
+    }
   },
   {
     "slug": "enterprise-bi-dashboards",
@@ -243,7 +318,19 @@
       "DAX measures",
       "Reports"
     ],
-    "links": []
+    "links": [],
+    "catalogue": {
+      "industry": "cross-industry",
+      "engagement": "prior-role",
+      "problem": [
+        "fragmented-data",
+        "manual-reporting"
+      ],
+      "solutions": [
+        "platforms",
+        "reporting"
+      ]
+    }
   },
   {
     "slug": "customer-segmentation",
@@ -276,7 +363,18 @@
     ],
     "links": [],
     "chart": "segmentation",
-    "application": "Use interpretable customer groups to tailor commercial and marketing actions and to inform CRM prioritisation."
+    "application": "Use interpretable customer groups to tailor commercial and marketing actions and to inform CRM prioritisation.",
+    "catalogue": {
+      "industry": "retail-distribution",
+      "engagement": "independent",
+      "problem": [
+        "customer-growth"
+      ],
+      "solutions": [
+        "customer",
+        "machine-learning"
+      ]
+    }
   },
   {
     "slug": "quantitative-fund-flow-research",
@@ -307,7 +405,17 @@
       "Regression models",
       "Research workbook"
     ],
-    "links": []
+    "links": [],
+    "catalogue": {
+      "industry": "research",
+      "engagement": "research",
+      "problem": [
+        "portfolio-risk"
+      ],
+      "solutions": [
+        "machine-learning"
+      ]
+    }
   },
   {
     "slug": "loan-portfolio-dashboard",
@@ -336,12 +444,24 @@
       "Risk measures",
       "Decision views"
     ],
-    "links": [
-      {
-        "label": "Open original portfolio walkthrough",
-        "path": "assets/docs/jd-bi-loan-portfolio-dashboard (1).html"
-      }
-    ]
+    "links": [],
+    "catalogue": {
+      "industry": "financial-services",
+      "engagement": "portfolio-example",
+      "problem": [
+        "portfolio-risk",
+        "manual-reporting"
+      ],
+      "solutions": [
+        "reporting"
+      ]
+    },
+    "preview": {
+      "path": "media/recovered/loan-report.webp",
+      "alt": "Redacted Power BI loan dashboard showing the original report navigation and executive overview panels.",
+      "caption": "Original historical Power BI capture with account, portfolio and branch figures redacted."
+    },
+    "application": "Let lending and collections teams compare credit quality and branch performance, then investigate the portfolio segments behind changes."
   },
   {
     "slug": "sales-analytics-dashboard",
@@ -351,7 +471,7 @@
       "analyse"
     ],
     "type": "Dashboard",
-    "summary": "A Power BI report that connects executive sales performance with category, brand and ABC analysis.",
+    "summary": "A Power BI sales report for tyre distribution with executive, category, brand and ABC analysis views.",
     "problem": "Sales leaders need to go from overall performance to the products and categories driving it.",
     "solution": "Provide a sales overview and drilldowns that compare trends, margins and product performance.",
     "sources": "Sales, invoice, cost, category and product records.",
@@ -369,12 +489,25 @@
       "KPI measures",
       "Drilldowns"
     ],
-    "links": [
-      {
-        "label": "Open original portfolio walkthrough",
-        "path": "assets/docs/sales-analytics.html"
-      }
-    ]
+    "links": [],
+    "catalogue": {
+      "industry": "retail-distribution",
+      "engagement": "prior-role",
+      "problem": [
+        "demand-planning",
+        "manual-reporting"
+      ],
+      "solutions": [
+        "reporting",
+        "customer"
+      ]
+    },
+    "preview": {
+      "path": "media/recovered/sales-report.webp",
+      "alt": "Redacted Power BI sales dashboard showing the original report shell and its analytical sections.",
+      "caption": "Original historical Power BI capture with report figures, detailed records and filter values redacted."
+    },
+    "application": "Review sales, costs and margins by category or brand, then investigate the product mix driving the change."
   },
   {
     "slug": "hr-management-dashboard",
@@ -402,12 +535,17 @@
       "Staff measures",
       "HR dashboard"
     ],
-    "links": [
-      {
-        "label": "Open original portfolio walkthrough",
-        "path": "assets/docs/hr-management-dashboard.html"
-      }
-    ]
+    "links": [],
+    "catalogue": {
+      "industry": "cross-industry",
+      "engagement": "portfolio-example",
+      "problem": [
+        "manual-reporting"
+      ],
+      "solutions": [
+        "reporting"
+      ]
+    }
   },
   {
     "slug": "service-desk-performance",
@@ -436,12 +574,19 @@
       "SLA measures",
       "Operations view"
     ],
-    "links": [
-      {
-        "label": "Open original portfolio walkthrough",
-        "path": "assets/docs/servicedesk-performance-review.html"
-      }
-    ]
+    "links": [],
+    "catalogue": {
+      "industry": "technology-services",
+      "engagement": "prior-role",
+      "problem": [
+        "manual-reporting",
+        "workflow"
+      ],
+      "solutions": [
+        "reporting",
+        "automation"
+      ]
+    }
   },
   {
     "slug": "appraisal-application",
@@ -474,7 +619,17 @@
         "label": "Open original portfolio walkthrough",
         "path": "assets/docs/gardaworld-appraisal-manual-application-screens.html"
       }
-    ]
+    ],
+    "catalogue": {
+      "industry": "security-services",
+      "engagement": "portfolio-example",
+      "problem": [
+        "workflow"
+      ],
+      "solutions": [
+        "automation"
+      ]
+    }
   },
   {
     "slug": "employee-meal-selection",
@@ -507,7 +662,17 @@
         "label": "Open original portfolio walkthrough",
         "path": "assets/docs/dataposit-meals-manual-designed-built.html"
       }
-    ]
+    ],
+    "catalogue": {
+      "industry": "technology-services",
+      "engagement": "prior-role",
+      "problem": [
+        "workflow"
+      ],
+      "solutions": [
+        "automation"
+      ]
+    }
   },
   {
     "slug": "preventive-maintenance-tickets",
@@ -540,7 +705,18 @@
         "label": "Open original portfolio walkthrough",
         "path": "assets/docs/dataposit-ticketing-manual-designed-built.html"
       }
-    ]
+    ],
+    "catalogue": {
+      "industry": "technology-services",
+      "engagement": "prior-role",
+      "problem": [
+        "workflow",
+        "manual-reporting"
+      ],
+      "solutions": [
+        "automation"
+      ]
+    }
   },
   {
     "slug": "journey-management-automation",
@@ -575,7 +751,17 @@
         "label": "Open published proposal",
         "path": "assets/docs/gardaworld-journey-management-automation-proposal.html"
       }
-    ]
+    ],
+    "catalogue": {
+      "industry": "security-services",
+      "engagement": "proposal",
+      "problem": [
+        "workflow"
+      ],
+      "solutions": [
+        "automation"
+      ]
+    }
   },
   {
     "slug": "pareto-cost-intelligence",
@@ -605,14 +791,21 @@
       "Cumulative share",
       "Review priorities"
     ],
-    "links": [
-      {
-        "label": "Open related sales analytics walkthrough",
-        "path": "assets/docs/sales-analytics.html"
-      }
-    ],
+    "links": [],
     "application": "Prioritise review of the products or costs that may have the largest effect on budgets, margins or inventory.",
-    "chart": "pareto"
+    "chart": "pareto",
+    "catalogue": {
+      "industry": "retail-distribution",
+      "engagement": "portfolio-example",
+      "problem": [
+        "demand-planning",
+        "customer-growth"
+      ],
+      "solutions": [
+        "reporting",
+        "customer"
+      ]
+    }
   },
   {
     "slug": "student-course-recommendation",
@@ -644,7 +837,18 @@
     ],
     "links": [],
     "application": "Support learning progression and identify relevant cross-selling opportunities in an education catalogue.",
-    "chart": "courses"
+    "chart": "courses",
+    "catalogue": {
+      "industry": "education",
+      "engagement": "delivered",
+      "problem": [
+        "customer-growth"
+      ],
+      "solutions": [
+        "machine-learning",
+        "customer"
+      ]
+    }
   },
   {
     "slug": "als-product-recommendation",
@@ -677,7 +881,18 @@
     ],
     "links": [],
     "application": "Support personalised recommendations and product cross-selling decisions.",
-    "chart": "als"
+    "chart": "als",
+    "catalogue": {
+      "industry": "retail-distribution",
+      "engagement": "portfolio-example",
+      "problem": [
+        "customer-growth"
+      ],
+      "solutions": [
+        "machine-learning",
+        "customer"
+      ]
+    }
   },
   {
     "slug": "sentiment-demographic-intelligence",
@@ -709,7 +924,18 @@
     ],
     "links": [],
     "application": "Help customer-facing teams recognise recurring concerns and investigate differences in feedback.",
-    "chart": "sentiment"
+    "chart": "sentiment",
+    "catalogue": {
+      "industry": "cross-industry",
+      "engagement": "portfolio-example",
+      "problem": [
+        "customer-growth"
+      ],
+      "solutions": [
+        "machine-learning",
+        "customer"
+      ]
+    }
   },
   {
     "slug": "customer-churn-acquisition",
@@ -741,6 +967,180 @@
     ],
     "links": [],
     "application": "Help teams prioritise retention outreach and identify customer cohorts for further acquisition research.",
-    "chart": "churn"
+    "chart": "churn",
+    "catalogue": {
+      "industry": "cross-industry",
+      "engagement": "portfolio-example",
+      "problem": [
+        "customer-growth"
+      ],
+      "solutions": [
+        "machine-learning",
+        "customer"
+      ]
+    }
+  },
+  {
+    "id": "PRJ-23",
+    "slug": "dairy-products-sales",
+    "title": "Dairy Products Sales",
+    "filters": [
+      "analyse"
+    ],
+    "type": "Historical dashboard",
+    "summary": "A recovered sales analytics dashboard for a dairy products producer.",
+    "problem": "Sales teams needed visibility into performance across a dairy product portfolio.",
+    "solution": "Provide a Power BI dashboard focused on dairy product sales.",
+    "sources": "Historical portfolio summary. Source data is unavailable.",
+    "method": "The 22086f5 portfolio entry identifies Power BI and a sales analytics dashboard. The model and measure definitions are missing from the archive.",
+    "stack": [
+      "Power BI",
+      "Sales analytics"
+    ],
+    "deliverables": "Dairy sales dashboard recorded in the earlier portfolio.",
+    "impact": "The archived description documents the dashboard’s purpose. Measured outcomes are pending.",
+    "lesson": "Retain a publishable sample report and metric notes alongside future dashboards.",
+    "application": "Review sales performance across dairy products and guide commercial follow-up.",
+    "steps": [
+      "Sales records",
+      "Sales reporting",
+      "Product review"
+    ],
+    "links": [],
+    "catalogue": {
+      "industry": "food-manufacturing",
+      "engagement": "archive-summary",
+      "problem": [
+        "manual-reporting",
+        "demand-planning"
+      ],
+      "solutions": [
+        "reporting"
+      ]
+    }
+  },
+  {
+    "id": "PRJ-24",
+    "slug": "hospital-services-sales",
+    "title": "Hospital Services Sales",
+    "filters": [
+      "analyse"
+    ],
+    "type": "Historical dashboard",
+    "summary": "A recovered dashboard for revenue and service utilisation at a private hospital.",
+    "problem": "The earlier portfolio describes a need to track hospital service revenue and utilisation together.",
+    "solution": "Build a Power BI dashboard covering revenue and how services are used.",
+    "sources": "Historical portfolio summary. Source data is unavailable.",
+    "method": "The 22086f5 portfolio records Power BI, service utilisation and revenue reporting. The dataset and report file are missing from the archive.",
+    "stack": [
+      "Power BI",
+      "Revenue and utilisation reporting"
+    ],
+    "deliverables": "Service revenue and utilisation dashboard recorded in the earlier portfolio.",
+    "impact": "The earlier entry documents the reporting scope. Verified operational outcomes are pending.",
+    "lesson": "Use approved aggregate data for public demonstrations of healthcare analytics.",
+    "application": "Review service activity and revenue to prioritise questions about service performance.",
+    "steps": [
+      "Revenue and utilisation",
+      "Power BI reporting",
+      "Service performance review"
+    ],
+    "links": [],
+    "catalogue": {
+      "industry": "healthcare",
+      "engagement": "archive-summary",
+      "problem": [
+        "manual-reporting"
+      ],
+      "solutions": [
+        "reporting"
+      ]
+    }
+  },
+  {
+    "id": "PRJ-25",
+    "slug": "cab-utilisation",
+    "title": "Cab Utilisation",
+    "filters": [
+      "analyse"
+    ],
+    "type": "Historical dashboard",
+    "summary": "A recovered dashboard for driver utilisation and fleet performance.",
+    "problem": "Fleet operators needed a way to review the use of cabs and drivers.",
+    "solution": "Provide a Power BI dashboard for utilisation and fleet performance.",
+    "sources": "Historical portfolio summary. Source data is unavailable.",
+    "method": "The 22086f5 portfolio records the dashboard’s focus on cab fleet performance and driver utilisation. Its source model and report file are missing from the archive.",
+    "stack": [
+      "Power BI",
+      "Operational analytics"
+    ],
+    "deliverables": "Driver utilisation and fleet performance dashboard recorded in the earlier portfolio.",
+    "impact": "The earlier entry documents the dashboard’s scope. Verified operating results are pending.",
+    "lesson": "Define utilisation consistently before comparing vehicles, drivers or periods.",
+    "application": "Identify where the team should investigate fleet availability and utilisation.",
+    "steps": [
+      "Fleet activity",
+      "Utilisation reporting",
+      "Operational review"
+    ],
+    "links": [],
+    "catalogue": {
+      "industry": "transportation",
+      "engagement": "archive-summary",
+      "problem": [
+        "manual-reporting",
+        "workflow"
+      ],
+      "solutions": [
+        "reporting"
+      ]
+    }
+  },
+  {
+    "id": "PRJ-26",
+    "slug": "appraisal-performance-reporting",
+    "title": "Appraisal Performance Reporting",
+    "filters": [
+      "analyse",
+      "automate"
+    ],
+    "type": "Performance analytics",
+    "summary": "A Power BI report for reviewing appraisal progress, departmental goals and follow-up.",
+    "problem": "Reviewers needed visibility into the status of appraisal cycles across teams and locations.",
+    "solution": "Build separate Power BI views for overall progress, departmental goals and authorised follow-up.",
+    "sources": "Appraisal workflow and goal status records. The public excerpt withholds employee information and internal figures.",
+    "method": "Use Power Query and DAX to model appraisal completion, approval status and departmental progress. Separate the overview, department views and employee-level access.",
+    "stack": [
+      "Power BI",
+      "Power Query",
+      "DAX"
+    ],
+    "deliverables": "Appraisal overview, departmental reporting and an employee-level view for authorised stakeholders.",
+    "impact": "The archived walkthrough documents the report and its review views. Verified operational outcomes are pending.",
+    "lesson": "Limit individual appraisal detail to authorised users and use redacted or aggregate evidence for public sharing.",
+    "application": "Review completion and approval status, identify departments that need follow-up and track the appraisal cycle.",
+    "steps": [
+      "Appraisal records",
+      "Power Query and measures",
+      "Power BI views",
+      "HR follow-up"
+    ],
+    "links": [],
+    "catalogue": {
+      "industry": "security-services",
+      "engagement": "prior-role",
+      "problem": [
+        "manual-reporting",
+        "workflow"
+      ],
+      "solutions": [
+        "reporting"
+      ]
+    },
+    "preview": {
+      "path": "media/recovered/appraisal-report.webp",
+      "alt": "Redacted Power BI appraisal dashboard with aggregate progress and departmental reporting sections.",
+      "caption": "Original historical Power BI capture with internal values removed. Individual employee views are withheld."
+    }
   }
 ]
