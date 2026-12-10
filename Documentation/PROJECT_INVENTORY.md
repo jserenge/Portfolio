@@ -76,7 +76,7 @@ This inventory maps the public archive to the evidence reviewed for each project
 - **Solution** — Profile accounts and make the results explorable with Plotly and Streamlit.
 - **Technology and methods** — Jupyter, Python, Plotly, Streamlit
 - **Visual assets** — Historical Streamlit app URL; no cleared screenshot
-- **Project links** — [Case study](https://jserenge.github.io/Portfolio/work/mophones-portfolio-analytics/) · [Open Streamlit demo (sign-in may be required)](https://mophones-ksstnmfcqgr6rjsdpspc8r.streamlit.app/)
+- **Project links** — [Case study](https://jserenge.github.io/Portfolio/work/mophones-portfolio-analytics/). The report preview uses synthetic data pending clearance for an external demo.
 - **Outcome evidence** — The CV documents 109,702 loan accounts analysed. This is the dataset size.
 - **Relevant testimonial** — Pending relevant evidence
 - **Publication readiness** — Public case study at the stated evidence level.
