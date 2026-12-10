@@ -19,10 +19,9 @@ The original orbital artwork and animation engine are used as supplied. Discover
 ## Integrated previews
 
 - [Homepage offers](Screenshots/Case_Study_Review/home-offers.png)
-- [Homepage featured work](Screenshots/Case_Study_Review/home-featured.png)
 - [Sales Pipeline Intelligence](Screenshots/Case_Study_Review/sales-pipeline-intelligence.png) · `/Portfolio/work/sales-pipeline-intelligence/`
 - [Tender Radar](Screenshots/Case_Study_Review/tender-radar.png) · `/Portfolio/work/tender-radar/`
-- [Credit Performance Intelligence](Screenshots/Case_Study_Review/credit-performance-intelligence.png) · `/Portfolio/work/loan-portfolio-dashboard/`
+- Credit Performance Intelligence · `/Portfolio/work/loan-portfolio-dashboard/`. See the [client data cleanup](CLIENT_DATA_CLEANUP.md) for the disposition of earlier report previews.
 - [AI, in the right order](Screenshots/Case_Study_Review/ai.png) · `/Portfolio/ai/`
 
 The [project inventory](PROJECT_INVENTORY.md) records the source and evidence for all 27 entries. The [historical recovery report](PORTFOLIO_RECOVERY.md) documents the baseline archive audit, inaccessible material and confidentiality decisions.

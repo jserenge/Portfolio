@@ -270,12 +270,7 @@
       "Risk segments",
       "Dashboard"
     ],
-    "links": [
-      {
-        "label": "Open Streamlit demo (sign-in may be required)",
-        "url": "https://mophones-ksstnmfcqgr6rjsdpspc8r.streamlit.app/"
-      }
-    ],
+    "links": [],
     "catalogue": {
       "industry": "financial-services",
       "engagement": "portfolio-example",
@@ -557,11 +552,6 @@
         "reporting"
       ]
     },
-    "preview": {
-      "path": "media/recovered/loan-report.webp",
-      "alt": "Redacted Power BI loan report preview with original navigation beside illustrative credit quality, collections and lending panels.",
-      "caption": "Redacted preview that incorporates original Power BI navigation. The surrounding panels illustrate the report structure."
-    },
     "application": "Use the shared view to compare repayment performance, investigate branch and portfolio changes, and review defined measures in scheduled reporting.",
     "stackNote": "The supplied project brief also describes Microsoft Fabric and Power BI paginated reports.",
     "caseStudy": {
@@ -625,11 +615,6 @@
         "reporting",
         "customer"
       ]
-    },
-    "preview": {
-      "path": "media/recovered/sales-report.webp",
-      "alt": "Redacted Power BI sales dashboard showing the original report shell and its analytical sections.",
-      "caption": "Original historical Power BI capture with report figures, detailed records and filter values redacted."
     },
     "application": "Review category and brand performance, then use ABC analysis to decide where a closer look at sales or contribution is worthwhile.",
     "caseStudy": {
@@ -756,12 +741,7 @@
       "Manager review",
       "Appraisal record"
     ],
-    "links": [
-      {
-        "label": "Open original portfolio walkthrough",
-        "path": "assets/docs/gardaworld-appraisal-manual-application-screens.html"
-      }
-    ],
+    "links": [],
     "catalogue": {
       "industry": "security-services",
       "engagement": "portfolio-example",
@@ -799,12 +779,7 @@
       "Consolidation",
       "Operations"
     ],
-    "links": [
-      {
-        "label": "Open original portfolio walkthrough",
-        "path": "assets/docs/dataposit-meals-manual-designed-built.html"
-      }
-    ],
+    "links": [],
     "catalogue": {
       "industry": "technology-services",
       "engagement": "prior-role",
@@ -842,12 +817,7 @@
       "Follow-up",
       "Resolution"
     ],
-    "links": [
-      {
-        "label": "Open original portfolio walkthrough",
-        "path": "assets/docs/dataposit-ticketing-manual-designed-built.html"
-      }
-    ],
+    "links": [],
     "catalogue": {
       "industry": "technology-services",
       "engagement": "prior-role",
@@ -888,12 +858,7 @@
       "Journey tracking",
       "Oversight"
     ],
-    "links": [
-      {
-        "label": "Open published proposal",
-        "path": "assets/docs/gardaworld-journey-management-automation-proposal.html"
-      }
-    ],
+    "links": [],
     "catalogue": {
       "industry": "security-services",
       "engagement": "proposal",
@@ -1278,11 +1243,6 @@
       "solutions": [
         "reporting"
       ]
-    },
-    "preview": {
-      "path": "media/recovered/appraisal-report.webp",
-      "alt": "Redacted Power BI appraisal dashboard with aggregate progress and departmental reporting sections.",
-      "caption": "Original historical Power BI capture with internal values removed. Individual employee views are withheld."
     }
   }
 ]

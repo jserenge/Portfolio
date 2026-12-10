@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Jeremiah Serenge",
-    "role": "Data & Analytics Solutions Engineer",
+    "role": "Data & Analytics Solutions Consultant",
     "tagline": "Data. Intelligence. Action.",
     "description": "From fragmented data to intelligent business systems."
   },
@@ -185,7 +185,11 @@
     "assets/docs/sales-analytics.html": "sales-analytics-dashboard",
     "assets/docs/hr-management-dashboard.html": "hr-management-dashboard",
     "assets/docs/servicedesk-performance-review.html": "service-desk-performance",
-    "assets/docs/gardworld-appraisal.html": "appraisal-performance-reporting"
+    "assets/docs/gardworld-appraisal.html": "appraisal-performance-reporting",
+    "assets/docs/gardaworld-appraisal-manual-application-screens.html": "appraisal-application",
+    "assets/docs/dataposit-meals-manual-designed-built.html": "employee-meal-selection",
+    "assets/docs/dataposit-ticketing-manual-designed-built.html": "preventive-maintenance-tickets",
+    "assets/docs/gardaworld-journey-management-automation-proposal.html": "journey-management-automation"
   },
   "specialties": [
     {
@@ -242,5 +246,13 @@
       "description": "Track service levels, ticket volumes and resolution performance.",
       "project": "service-desk-performance"
     }
+  ],
+  "workHighlights": [
+    "tender-radar",
+    "loan-portfolio-dashboard",
+    "sales-analytics-dashboard",
+    "production-credit-scoring",
+    "student-course-recommendation",
+    "predictive-sales-forecasting"
   ]
 }
