@@ -3,7 +3,7 @@
 ## Commercial content
 
 - Edit `Portfolio_Content/commercial.json` for the brand story, homepage order of featured projects, commercial solutions, engagement steps and archive filter labels.
-- Use a stable solution ID in case studies and enquiry links. `/Portfolio/contact/?path=discovery&solution=platforms` preselects the data-platform offer and the discovery conversation.
+- Use a stable solution ID in case studies and enquiry links. `/Portfolio/lets-talk/?path=discovery&solution=platforms` preselects the data-platform offer and the discovery conversation.
 
 ## Orbit and services
 

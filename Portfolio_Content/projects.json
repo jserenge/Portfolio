@@ -513,6 +513,7 @@
   },
   {
     "slug": "loan-portfolio-dashboard",
+    "syntheticPreview": true,
     "title": "Credit Performance Intelligence",
     "id": "PRJ-07",
     "filters": [
@@ -579,6 +580,7 @@
   },
   {
     "slug": "sales-analytics-dashboard",
+    "syntheticPreview": true,
     "title": "Sales Analytics Dashboard",
     "id": "PRJ-08",
     "filters": [
@@ -1206,6 +1208,7 @@
   {
     "id": "PRJ-26",
     "slug": "appraisal-performance-reporting",
+    "syntheticPreview": true,
     "title": "Appraisal Performance Reporting",
     "filters": [
       "analyse",

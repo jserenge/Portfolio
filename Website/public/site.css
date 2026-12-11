@@ -84,10 +84,13 @@ a.text-link:hover,button.text-link:hover{text-decoration-thickness:2px}
 
 .site-header{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;min-height:73px;align-items:center;justify-content:space-between;gap:18px}
+.nav-cta i{display:inline-block;flex:none}
 .site-header nav{display:flex;gap:clamp(12px,1.65vw,24px);align-items:center;font-size:.76rem;letter-spacing:.025em;font-weight:500;text-transform:uppercase}
 .site-header nav a{padding:7px 0;border-bottom:2px solid transparent;white-space:nowrap}
 .site-header nav a[aria-current]{color:var(--accent);border-color:var(--electric-cyan)}
 .header-actions{display:flex;flex:none;align-items:center;gap:9px}
+.nav-cta{min-height:38px;padding:8px 11px;white-space:nowrap;text-transform:uppercase}
+.nav-cta i{width:6px;height:6px;background:var(--signal-orange)}
 .icon-button{display:grid;place-items:center;width:39px;height:39px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:2px}
 .icon-button:hover{border-color:var(--accent);color:var(--accent)}
 .menu-toggle{display:none}
@@ -245,6 +248,7 @@ textarea{resize:vertical}
 }
 @media(max-width:480px){
   .header-actions{gap:6px}
+  .nav-cta{min-height:35px;font-size:.76rem}
   .icon-button{width:35px;height:35px}
   .text-columns,.form-fields{grid-template-columns:minmax(0,1fr)}
   .stage-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}

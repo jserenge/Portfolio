@@ -67,7 +67,7 @@ for (const project of data.projects) {
   }
 }
 const linkedProjects = [
-  ...data.commercial.featured, ...data.commercial.workHighlights, ...data.commercial.solutions.flatMap(solution => solution.projects),
+  ...data.commercial.featured, ...data.commercial.solutions.flatMap(solution => solution.projects),
   ...data.commercial.industryExamples.map(example => example.project),
   ...Object.values(data.commercial.legacyEvidence), ...data.testimonials.filter(item => item.related).map(item => item.related)
 ];

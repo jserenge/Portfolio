@@ -575,6 +575,11 @@
     font-size: .65rem;
   }
 
+  .site-header .nav-cta {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
   .calculator-fields {
     gap: 8px;
   }
@@ -597,49 +602,6 @@
     white-space: nowrap;
   }
 }
-.solution-resources { margin-bottom: 24px; }
-
-.solutions-matrix .matrix-head,
-.solutions-matrix summary {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .8fr) 20px;
-  gap: 18px;
-  align-items: center;
-}
-
-.solutions-matrix .matrix-head {
-  padding: 0 16px 8px;
-  color: var(--muted);
-  font: 500 .8rem var(--technical);
-}
-
-.solutions-matrix details { border-top: 1px solid var(--line); }
-.solutions-matrix details:last-child { border-bottom: 1px solid var(--line); }
-.solutions-matrix summary { list-style: none; cursor: pointer; padding: 16px; }
-.solutions-matrix summary::-webkit-details-marker { display: none; }
-.solutions-matrix summary:hover, .solutions-matrix details[open] { background: var(--paper); }
-.solutions-matrix summary span:first-child { font-weight: 700; }
-.solutions-matrix summary span:nth-child(3) { color: var(--focus); }
-.matrix-toggle::before { content: '+'; }
-.solutions-matrix details[open] .matrix-toggle::before { content: '−'; }
-.matrix-detail { padding: 0 16px 16px; }
-.matrix-detail p + p, .matrix-detail .actions { margin-top: 8px; }
-
-.about-evidence { padding-top: clamp(30px, 5vw, 56px); }
-.case-implementation + .about-evidence { padding-bottom: 30px; }
-
-.work-more > summary {
-  width: fit-content;
-  cursor: pointer;
-  color: var(--focus);
-  font-weight: 700;
-}
-.compact-work { display: grid; gap: 10px; margin-top: 16px; }
-.compact-work .compact-project { display: block; }
-.compact-project .project-copy { padding: 14px 18px; }
-.compact-project .project-copy h2 { font-size: clamp(1.15rem, 2.3vw, 1.6rem); }
-.compact-project .project-copy h2 + p { margin-top: 6px; }
-.compact-project .project-bottom { border: 0; margin: 5px 0 0; padding: 0; }
 
 .report-preview {
   width: 100%;
@@ -658,35 +620,3 @@
 .preview-track > span { display: block; height: 100%; background: var(--accent); }
 .case-detail + .report-preview, .case-detail + .report-embed { margin-top: 24px; }
 .report-embed iframe { display: block; width: 100%; min-height: 320px; aspect-ratio: 16 / 10; border: 1px solid var(--line); background: var(--paper); }
-
-.write-back { width: min(100%, 930px); }
-.write-back-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  padding: 0;
-  margin: 0 0 15px;
-  list-style: none;
-}
-.write-back-steps li { border-top: 2px solid var(--line); padding: 8px 0; color: var(--muted); font-size: .9rem; }
-.write-back-steps [aria-current] { border-color: var(--accent); color: var(--ink); font-weight: 700; }
-.write-back-panels { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
-.write-back-deal { background: var(--soft); border: 1px solid var(--line); padding: clamp(14px, 3vw, 24px); }
-.write-back-deal h3 { font-size: clamp(1.2rem, 2vw, 1.65rem); margin-top: 7px; }
-.write-back-deal p { margin-top: 7px; }
-.write-back-deal .deal-stage { font-weight: 700; color: var(--ink); }
-.demo-status { margin: 14px 0 9px; min-height: 2.6em; }
-.write-back .button:disabled { opacity: .72; cursor: default; background: var(--solid); color: var(--solid-text); border-color: var(--solid); }
-.write-back .report-preview li:nth-child(3) .preview-track > span { background: var(--signal-orange); }
-
-@media (max-width: 620px) {
-  .project-copy h2 { font-size: clamp(1.55rem, 6vw, 2.3rem); overflow-wrap: anywhere; }
-  .solutions-matrix .matrix-head { display: none; }
-  .solutions-matrix summary { grid-template-columns: minmax(0, 1fr) 20px; gap: 5px 10px; }
-  .solutions-matrix summary span:not(.matrix-toggle) { grid-column: 1; }
-  .solutions-matrix summary span:nth-child(2)::before { content: 'What I build · '; font-weight: 700; }
-  .solutions-matrix summary span:nth-child(3)::before { content: 'Proof · '; font-weight: 700; }
-  .matrix-toggle { grid-area: 1 / 2; }
-  .write-back-panels { grid-template-columns: 1fr; }
-  .write-back-steps { gap: 7px; }
-}

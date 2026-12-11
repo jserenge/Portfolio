@@ -16,8 +16,8 @@ export function renderHero({link, label, action, inline}, expertise, brand) {
     label(brand.tagline) +
     '<h1><span>Your data.</span><span>One unified system.</span><em>Better decisions.</em></h1>' +
     '<p>' + h(brand.description) + ' I help teams spend less time preparing reports and act earlier on what the numbers show.</p>' +
-    '<p class="hero-context">I’m ' + h(brand.name) + ', a ' + h(brand.role) + '.</p>' +
-    '<div class="actions">' + action('Let’s solve your data problem', link('contact/') + '?path=discovery', true) + inline('Explore my work', link('work/')) + '</div></div>' +
+    '<p class="hero-context">I’m ' + h(brand.name) + ', an independent analytics consultant.</p>' +
+    '<div class="actions">' + action('Let’s solve your data problem', link('lets-talk/') + '?path=discovery', true) + inline('Explore my work', link('work/')) + '</div></div>' +
     '<div class="orbit-visual" data-orbit data-method-url="' + method + '"><div class="orbit-stage" id="stage" aria-label="Services orbiting the robot">' +
     '<svg class="orbit-contours" viewBox="0 0 640 560" fill="none" aria-hidden="true" preserveAspectRatio="none">' +
     '<path d="M285 -40C145 72 244 191 466 226S714 386 565 567 M317 -43C164 84 273 179 489 213S742 377 601 569 M350 -47C191 80 292 169 509 201S755 356 639 567 M382 -43C228 71 319 155 534 190S781 343 674 564 M418 -43C270 67 342 143 558 181S799 319 712 562"/>' +
@@ -47,22 +47,22 @@ export function renderExpertise({label, sectionTitle}, expertise) {
 }
 
 export function renderClientExperience({sectionTitle}, experience) {
-  return '<div id="clients" class="about-evidence"><div class="shell split"><div>' + sectionTitle('Client experience', 'Organizations I supported through Dataposit.') +
+  return '<section id="clients" class="section clients"><div class="shell split"><div>' + sectionTitle('Client experience', 'Organizations I supported through Dataposit.') +
     '<p>' + h(experience.summary) + '</p></div><ul class="client-names">' + experience.organizations.map((name) => '<li>' + h(name) + '</li>').join('') +
-    '</ul></div></div>';
+    '</ul></div></section>';
 }
 
 export function renderTestimonials({sectionTitle, link, inline}, entries, relatedOnly = false) {
   const published = entries.filter(entry => entry.approved === true && entry.published === true && entry.quote.trim());
   if (!published.length) return '';
-  return '<div id="testimonials" class="about-evidence"><div class="shell">' +
+  return '<section id="testimonials" class="section soft"><div class="shell">' +
     (relatedOnly ? '<h2>Related testimonial</h2>' : '<h2>What people say about working with Jeremiah.</h2>') +
     '<div class="testimonial-list">' + published.map(({name,role,organization,photo,quote,related}) =>
     '<figure class="testimonial"><blockquote>' + h(quote) + '</blockquote><figcaption>' +
     (photo ? '<img src="' + link(photo) + '" width="56" height="56" loading="lazy" alt="">' : '') +
     '<div><strong>' + h(name) + '</strong><span>' + h([role,organization].filter(Boolean).join(' · ')) + '</span>' +
     (related && !relatedOnly ? inline('See related work', link('work/' + related + '/')) : '') + '</div></figcaption></figure>').join('') +
-    '</div></div></div>';
+    '</div></div></section>';
 }
 
 export function renderArchitecture({sectionTitle, link, inline}) {

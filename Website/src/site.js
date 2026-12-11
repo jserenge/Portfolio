@@ -30,6 +30,21 @@ document.addEventListener('pointerdown', (event) => {
 });
 mobile.addEventListener('change', () => toggleMenu(false));
 
+function markNavigation() {
+  const links = [...nav.querySelectorAll('a')];
+  const section = links.find((anchor) => anchor.hash && anchor.hash === location.hash && anchor.pathname === location.pathname);
+  const career = location.pathname.endsWith('/career/');
+  for (const anchor of links) {
+    if (anchor === section) anchor.setAttribute('aria-current', 'location');
+    else if (career && anchor.dataset.nav === 'about') anchor.setAttribute('aria-current', 'location');
+    else if (!section && !anchor.hash && (anchor.pathname === location.pathname ||
+      (anchor.dataset.nav === 'work' && location.pathname.startsWith(anchor.pathname)))) anchor.setAttribute('aria-current', 'page');
+    else anchor.removeAttribute('aria-current');
+  }
+}
+markNavigation();
+addEventListener('hashchange', markNavigation);
+
 const theme = document.querySelector('.theme-toggle');
 function setTheme(name) {
   document.documentElement.dataset.theme = name;
@@ -50,33 +65,21 @@ const archiveControls = [...document.querySelectorAll('[data-archive-filter]')];
 const projects = [...document.querySelectorAll('[data-project]')];
 const projectCount = document.querySelector('[data-project-count]');
 const noResults = document.querySelector('[data-no-results]');
-const workMore = document.querySelector('[data-work-more]');
-let manuallyExpanded = false;
-let filtering = false;
-function updateProjectCount() {
-  const visible = projects.filter(project => !project.hidden && (workMore.open || !workMore.contains(project))).length;
-  noResults.hidden = visible !== 0;
-  projectCount.textContent = visible + (visible === 1 ? ' project shown' : ' projects shown');
-  workMore.querySelector('summary').textContent = workMore.open ? 'Show fewer projects' : 'Show all projects';
-}
 function setFilter(key, writeUrl = false) {
   const filter = filters.find(button => button.dataset.filter === key) ?? filters[0];
   if (!filter) return;
   const active = filter.dataset.filter;
   for (const button of filters) button.setAttribute('aria-pressed', String(button === filter));
-  const wasFiltering = filtering;
-  filtering = active !== 'all' || archiveControls.some(control => control.value);
+  let visible = 0;
   for (const project of projects) {
     const disciplineMatches = active === 'all' || project.dataset.categories.split(' ').includes(active);
     const archiveMatches = archiveControls.every(control => !control.value ||
       project.dataset[control.dataset.archiveFilter].split(' ').includes(control.value));
     project.hidden = !(disciplineMatches && archiveMatches);
+    visible += Number(!project.hidden);
   }
-  const hasMoreMatches = projects.some(project => workMore.contains(project) && !project.hidden);
-  workMore.hidden = !hasMoreMatches;
-  if (filtering) workMore.open = hasMoreMatches;
-  else if (wasFiltering) workMore.open = manuallyExpanded;
-  updateProjectCount();
+  noResults.hidden = visible !== 0;
+  projectCount.textContent = visible + (visible === 1 ? ' project shown' : ' projects shown');
   if (writeUrl) {
     const url = new URL(location.href);
     const values = [['discipline',active === 'all' ? '' : active], ...archiveControls.map(control=>[control.dataset.archiveFilter,control.value])];
@@ -98,10 +101,6 @@ function restoreFilter() {
   setFilter(aliases[requested] ?? requested);
 }
 if (filters.length) {
-  workMore.addEventListener('toggle', () => {
-    if (!filtering) manuallyExpanded = workMore.open;
-    updateProjectCount();
-  });
   restoreFilter();
   addEventListener('popstate', restoreFilter);
   for (const filter of filters) filter.addEventListener('click', () => setFilter(filter.dataset.filter, true));
@@ -147,62 +146,10 @@ for (const chart of document.querySelectorAll('[data-chart]')) {
   });
 }
 
-const previousContact = document.querySelector('[data-contact-redirect]');
+const previousContact = document.querySelector('[data-legacy-contact]');
 if (previousContact) {
-  const target = new URL(previousContact.dataset.contactRedirect, location.href);
-  target.search = location.search;
-  if (!target.hash) target.hash = location.hash;
-  location.replace(target);
-}
-
-const writeBack = document.querySelector('[data-write-back]');
-if (writeBack) {
-  const stepLabels = [...writeBack.querySelectorAll('.write-back-steps li')];
-  const counts = [...writeBack.querySelectorAll('[data-deal-count]')];
-  const bars = [...writeBack.querySelectorAll('[data-deal-bar]')];
-  const starting = counts.map(count => Number(count.textContent));
-  const deal = writeBack.querySelector('[data-deal-stage]');
-  const saved = writeBack.querySelector('[data-write-back-state]');
-  const status = writeBack.querySelector('[data-demo-status]');
-  const next = writeBack.querySelector('[data-demo-next]');
-  const reset = writeBack.querySelector('[data-demo-reset]');
-  const prompts = [
-    status.textContent,
-    'This sample deal has been at Proposal for 21 days. Move it to Negotiation.',
-    'The Fabric write-back is simulated. The deal changed in the app. Refresh Power BI to see the new counts.',
-    'The report now shows one fewer deal in Proposal and one more in Negotiation.'
-  ];
-  const labels = ['Review stuck deal','Move to Negotiation','Refresh report','Report updated'];
-  let phase = 0;
-  function update() {
-    stepLabels.forEach((label,index) => {
-      if (index === Math.min(phase, 2)) label.setAttribute('aria-current','step');
-      else label.removeAttribute('aria-current');
-    });
-    const moved = phase >= 2;
-    deal.textContent = moved ? 'Negotiation, just now' : '21 days at Proposal';
-    saved.textContent = moved ? 'Simulated Fabric write-back saved.' : 'Waiting for a change.';
-    const changes = phase === 3 ? [0,0,-1,1] : [0,0,0,0];
-    counts.forEach((count,index) => {
-      const total = starting[index] + changes[index];
-      count.textContent = total;
-      bars[index].style.width = Math.round(total / 18 * 100) + '%';
-    });
-    status.textContent = prompts[phase];
-    next.textContent = labels[phase];
-    next.disabled = phase === 3;
-  }
-  next.addEventListener('click', () => {
-    phase++;
-    update();
-    if (next.disabled) reset.focus();
-  });
-  reset.addEventListener('click', () => {
-    phase = 0;
-    update();
-    next.focus();
-  });
-  writeBack.querySelector('[data-demo-actions]').hidden = false;
+  const destination = location.hash === '#faq' ? previousContact.dataset.faqUrl : previousContact.dataset.talkUrl + location.search;
+  location.replace(destination);
 }
 
 const calculator = document.querySelector('[data-calculator]');
@@ -232,15 +179,14 @@ if (calculator) {
   calculate();
 }
 
-const legacySections = document.querySelector('[data-moved-sections]');
-if (legacySections) {
-  const moved = JSON.parse(legacySections.dataset.movedSections);
-  function redirectLegacySection() {
+const legacyMethod = document.querySelector('[data-legacy-method]');
+if (legacyMethod) {
+  function redirectLegacyMethod() {
     const anchor = location.hash.slice(1);
-    if (Object.hasOwn(moved,anchor)) location.replace(moved[anchor]);
+    if (legacyMethod.dataset.methodHashes.split(' ').includes(anchor)) location.replace(legacyMethod.dataset.legacyMethod + '#' + anchor);
   }
-  redirectLegacySection();
-  addEventListener('hashchange',redirectLegacySection);
+  redirectLegacyMethod();
+  addEventListener('hashchange',redirectLegacyMethod);
 }
 const form = document.querySelector('[data-enquiry]');
 if (form) {

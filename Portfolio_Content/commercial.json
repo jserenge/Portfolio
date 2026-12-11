@@ -246,13 +246,5 @@
       "description": "Track service levels, ticket volumes and resolution performance.",
       "project": "service-desk-performance"
     }
-  ],
-  "workHighlights": [
-    "tender-radar",
-    "loan-portfolio-dashboard",
-    "sales-analytics-dashboard",
-    "production-credit-scoring",
-    "student-course-recommendation",
-    "predictive-sales-forecasting"
   ]
 }

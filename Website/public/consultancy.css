@@ -1,5 +1,6 @@
 
 h1 em,h2 em{color:var(--accent)}
+.site-header nav [data-nav="talk"]{display:none}
 .discipline{grid-template-columns:minmax(175px,.7fr) minmax(0,1.6fr);gap:18px 36px;padding:26px 0;align-items:start}
 .discipline:hover{background:transparent}
 .discipline-mark{display:block;width:23px;height:3px;background:var(--category);margin-bottom:9px}
@@ -46,6 +47,9 @@ h1 em,h2 em{color:var(--accent)}
 .testimonial figcaption div{display:grid}
 .testimonial figcaption img{object-fit:cover;border-radius:50%}
 .testimonial figcaption span{color:var(--muted);font-size:.9rem}
+@media(max-width:1180px){
+  .site-header nav [data-nav="talk"]{display:inline}
+}
 @media(max-width:1110px){
   .stage-tabs,.engagement{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
