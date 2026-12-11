@@ -3,7 +3,7 @@
 ## Commercial content
 
 - Edit `Portfolio_Content/commercial.json` for the brand story, homepage order of featured projects, commercial solutions, engagement steps and archive filter labels.
-- Use a stable solution ID in case studies and in enquiry links. For example, `/Portfolio/lets-talk/?path=discovery&solution=platforms` preselects Unified Data Platforms and the discovery conversation.
+- Use a stable solution ID in case studies and enquiry links. `/Portfolio/contact/?path=discovery&solution=platforms` preselects the data-platform offer and the discovery conversation.
 
 ## Orbit and services
 
@@ -24,6 +24,8 @@
 For featured work, use `caseStudy.headline` and `caseStudy.change` with the project’s `problem` and `application` fields to explain the business case up front. Use `caseStudy.implementation` for the expandable technical steps. The `industryExamples` in `commercial.json` use existing industry filter IDs and cite cases that substantiate the examples.
 
 Use the optional `demo` object only when the interactive asset is supplied and ready for the intended audience. Set `kind` to `synthetic` or `original`, provide either an HTTPS `url` or a repository-relative `path` under `assets/`, and include a short `note` when visitors need access information. The site renders a separate launch action from the case-study action and labels the evidence.
+
+For an embedded BI report, set `demo.embed.url` to the supplied HTTPS iframe address and `demo.embed.title` to a descriptive title. Set `demo.url` to the supplied full-report URL when it differs. For an original-data embed, record written publication clearance in `demo.clearance`. The case page lazy-loads the frame and offers an Open full report link. Cases without a supplied report use synthetic previews where applicable.
 
 ## Applied machine learning
 

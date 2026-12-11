@@ -40,6 +40,7 @@ const groups = data.commercial.archiveGroups;
 const proofRoot = 'media/recovered/';
 const projectFields = ['title','id','type','summary','problem','solution','sources','method','deliverables','impact','lesson'];
 const projectIds = new Set();
+const isHttps = url => typeof url === 'string' && URL.canParse(url) && new URL(url).protocol === 'https:';
 for (const project of data.projects) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug) ||
       projectFields.some((key) => typeof project[key] !== 'string' || !project[key].trim()) ||
@@ -56,15 +57,17 @@ for (const project of data.projects) {
     throw new Error('Invalid archive classification or redacted evidence for ' + project.slug);
   }
   if (project.demo) {
-    const {path: demoPath, url, kind} = project.demo;
-    if (!['synthetic','original'].includes(kind) || Boolean(demoPath) === Boolean(url) ||
-        (url && (typeof url !== 'string' || !URL.canParse(url) || new URL(url).protocol !== 'https:'))) {
-      throw new Error('Interactive demo requires one asset path or HTTPS URL and a valid evidence kind: ' + project.slug);
+    const {path: demoPath, url, kind, embed, clearance} = project.demo;
+    const invalidEmbed = embed && (!isHttps(embed.url) || typeof embed.title !== 'string' || !embed.title.trim() ||
+      (kind === 'original' && (typeof clearance !== 'string' || !clearance.trim())));
+    if (!['synthetic','original'].includes(kind) || (!demoPath && !url && !embed) || (demoPath && url) ||
+        (url && !isHttps(url)) || invalidEmbed) {
+      throw new Error('Invalid demo destination, evidence kind, iframe title or publication clearance: ' + project.slug);
     }
   }
 }
 const linkedProjects = [
-  ...data.commercial.featured, ...data.commercial.solutions.flatMap(solution => solution.projects),
+  ...data.commercial.featured, ...data.commercial.workHighlights, ...data.commercial.solutions.flatMap(solution => solution.projects),
   ...data.commercial.industryExamples.map(example => example.project),
   ...Object.values(data.commercial.legacyEvidence), ...data.testimonials.filter(item => item.related).map(item => item.related)
 ];
@@ -155,14 +158,7 @@ for (const asset of assets) {
     await write(asset, await readFile(source));
     continue;
   }
-  const html = await readFile(source, 'utf8');
-  for (const match of html.matchAll(/\.\.\/images\/([^"'?#\s<>]+\.(?:png|jpg|jpeg|webp|svg))/gi)) {
-    const name = match[1];
-    if (name.includes('/') || name.includes('\\')) throw new Error('Unexpected supporting image path: ' + name);
-    const image = 'assets/images/' + name;
-    await write(image, await readFile(path.join(repository, image)));
-  }
-  await write(asset, html);
+  await write(asset, await readFile(source, 'utf8'));
 }
 for (const [legacyPath, slug] of Object.entries(data.commercial.legacyEvidence)) {
   const destination = h(base + 'work/' + slug + '/');

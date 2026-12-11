@@ -1,6 +1,5 @@
 {
   "education": {
-    "period": "2018–2023",
     "title": "BSc Applied Statistics with Computing",
     "description": "Statistical modelling, probability, regression, data structures, database systems and operations research."
   },
@@ -67,5 +66,6 @@
       "title": "Unified Data Platforms & AI-Enabled Systems",
       "description": "Combined Fabric, Azure, lakehouse modelling and AI-assisted workflows so teams can use governed data in day-to-day decisions."
     }
-  ]
+  ],
+  "experienceSummary": "6+ years of experience in analytics, statistical modelling and business intelligence."
 }
