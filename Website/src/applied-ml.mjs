@@ -32,8 +32,8 @@ export function renderAppliedOverview(helpers, projects) {
   return '<section class="section ml-overview" id="applied-ml"><div class="shell">' +
     '<div class="ml-section-intro"><h2>' + h(title) + '</h2><p>' + h(intro) + '</p></div>' +
     caseCards(helpers, projects.slice(0,3)) + '<div class="actions">' +
-    helpers.action('Explore applied ML work', helpers.link('work/') + '#ml', true) +
-    helpers.inline('See the production ML lifecycle', helpers.link('work/') + '#mlops') + '</div></div></section>';
+    helpers.action('Explore all seven case studies', helpers.link('applied-ml/'), true) +
+    helpers.inline('See the production ML lifecycle', helpers.link('applied-ml/') + '#mlops') + '</div></div></section>';
 }
 
 export function renderAppliedPage(helpers, projects, model) {
@@ -41,7 +41,10 @@ export function renderAppliedPage(helpers, projects, model) {
     '<div class="ml-section-intro"><h2>Enterprise ML capabilities</h2><p>Available solutions to scope around your data, decision and operating constraints.</p></div>' +
     '<dl class="ml-capabilities">' + model.capabilities.map(({title,description}) => '<div><dt>' + h(title) +
       '</dt><dd>' + h(description) + '</dd></div>').join('') + '</dl></div></section>';
-  return '<section id="ml" class="section"><div class="shell"><div class="ml-section-intro">' +
-    '<h2>' + h(title) + '</h2><p>' + h(intro) + '</p><p>Illustrative charts use synthetic data to explain the approach.</p></div>' +
+  return '<section class="page-intro ml-index-intro"><div class="shell"><div class="ml-section-intro"><h1>' +
+    h(title) + '</h1><p>' + h(intro) + '</p></div><div class="actions">' + helpers.action('Explore the case studies', '#ml-work', true) +
+    helpers.inline('See the production lifecycle', '#mlops') + '</div></div></section>' +
+    '<section id="ml-work" class="section"><div class="shell"><div class="ml-section-intro">' +
+    '<h2>Portfolio case studies</h2><p>Seven examples of applied analytics and machine learning. The charts use illustrative data to explain each approach.</p></div>' +
     caseCards(helpers, projects) + '</div></section>' + production(helpers, model.phases) + capabilities;
 }

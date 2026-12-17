@@ -32,31 +32,18 @@ mobile.addEventListener('change', () => toggleMenu(false));
 
 function markNavigation() {
   const links = [...nav.querySelectorAll('a')];
+  const section = links.find((anchor) => anchor.hash && anchor.hash === location.hash && anchor.pathname === location.pathname);
+  const career = location.pathname.endsWith('/career/');
   for (const anchor of links) {
-    if (anchor.pathname === location.pathname ||
-      (anchor.dataset.nav === 'work' && location.pathname.startsWith(anchor.pathname))) anchor.setAttribute('aria-current', 'page');
+    if (anchor === section) anchor.setAttribute('aria-current', 'location');
+    else if (career && anchor.dataset.nav === 'about') anchor.setAttribute('aria-current', 'location');
+    else if (!section && !anchor.hash && (anchor.pathname === location.pathname ||
+      (anchor.dataset.nav === 'work' && location.pathname.startsWith(anchor.pathname)))) anchor.setAttribute('aria-current', 'page');
     else anchor.removeAttribute('aria-current');
   }
 }
 markNavigation();
 addEventListener('hashchange', markNavigation);
-
-const scrollSpy = document.querySelector('[data-scroll-spy]');
-if (scrollSpy && 'IntersectionObserver' in window) {
-  const targets = [...scrollSpy.querySelectorAll('[data-spy-link]')]
-    .map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))))
-    .filter(Boolean);
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) =>
-      a.boundingClientRect.top - b.boundingClientRect.top)[0];
-    if (!visible) return;
-    for (const link of scrollSpy.querySelectorAll('[data-spy-link]')) {
-      if (link.hash === '#' + visible.target.id) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    }
-  }, {rootMargin:'-140px 0px -65% 0px',threshold:0});
-  targets.forEach(target => observer.observe(target));
-}
 
 const theme = document.querySelector('.theme-toggle');
 function setTheme(name) {
@@ -73,124 +60,53 @@ theme.addEventListener('click', () => {
   try { localStorage.setItem('jayswork-theme', chosenTheme); } catch {}
 });
 
-const gallery = document.querySelector('[data-work-gallery]');
-if (gallery) {
-  const filters = [...gallery.querySelectorAll('[data-work-filter]')];
-  const cards = [...gallery.querySelectorAll('[data-work-card]')];
-  const count = gallery.querySelector('[data-work-count]');
-  const empty = gallery.querySelector('[data-work-empty]');
-  const categories = new Set(filters.map(button => button.dataset.workFilter));
-  function setWorkFilter(key, writeUrl = false) {
-    const active = categories.has(key) ? key : 'all';
-    for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.workFilter === active));
-    let visible = 0;
-    for (const card of cards) {
-      card.hidden = active !== 'all' && !card.dataset.categories.split(' ').includes(active);
-      visible += Number(!card.hidden);
-    }
-    count.textContent = visible + (visible === 1 ? ' project shown' : ' projects shown');
-    empty.hidden = visible !== 0;
-    if (writeUrl) {
-      const url = new URL(location.href);
-      url.hash = active === 'all' ? '' : active;
-      if (url.href !== location.href) history.pushState(null, '', url);
-    }
+const filters = [...document.querySelectorAll('[data-filter]')];
+const archiveControls = [...document.querySelectorAll('[data-archive-filter]')];
+const projects = [...document.querySelectorAll('[data-project]')];
+const projectCount = document.querySelector('[data-project-count]');
+const noResults = document.querySelector('[data-no-results]');
+function setFilter(key, writeUrl = false) {
+  const filter = filters.find(button => button.dataset.filter === key) ?? filters[0];
+  if (!filter) return;
+  const active = filter.dataset.filter;
+  for (const button of filters) button.setAttribute('aria-pressed', String(button === filter));
+  let visible = 0;
+  for (const project of projects) {
+    const disciplineMatches = active === 'all' || project.dataset.categories.split(' ').includes(active);
+    const archiveMatches = archiveControls.every(control => !control.value ||
+      project.dataset[control.dataset.archiveFilter].split(' ').includes(control.value));
+    project.hidden = !(disciplineMatches && archiveMatches);
+    visible += Number(!project.hidden);
   }
-  function restoreWorkFilter() {
-    setWorkFilter(location.hash.slice(1));
-  }
-  restoreWorkFilter();
-  addEventListener('hashchange',restoreWorkFilter);
-  addEventListener('popstate',restoreWorkFilter);
-  filters.forEach(button => button.addEventListener('click',() => setWorkFilter(button.dataset.workFilter,true)));
-
-  const workItems = JSON.parse(gallery.querySelector('[data-work-items]').textContent);
-  const workById = new Map(workItems.map(item => [item.id,item]));
-  const cardImages = new Map([...gallery.querySelectorAll('[data-work-open]')].map(button =>
-    [button.dataset.workOpen,button.querySelector('img').currentSrc || button.querySelector('img').src]));
-  const dialog = document.querySelector('[data-work-dialog]');
-  if (dialog) {
-    const image = dialog.querySelector('[data-dialog-image]');
-    const title = dialog.querySelector('[data-dialog-title]');
-    const status = dialog.querySelector('[data-dialog-status]');
-    const question = dialog.querySelector('[data-dialog-question]');
-    const outcome = dialog.querySelector('[data-dialog-outcome]');
-    const note = dialog.querySelector('[data-dialog-note]');
-    const tools = dialog.querySelector('[data-dialog-tools]');
-    const caseLink = dialog.querySelector('[data-dialog-case]');
-    const loadReport = dialog.querySelector('[data-load-report]');
-    const embed = dialog.querySelector('[data-work-embed]');
-    const fallback = dialog.querySelector('[data-embed-fallback]');
-    const embedStatus = dialog.querySelector('[data-embed-status]');
-    const brandLink = document.querySelector('.site-header .brand');
-    let activeItem;
-
-    function closeDialog() {
-      if (typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
+  noResults.hidden = visible !== 0;
+  projectCount.textContent = visible + (visible === 1 ? ' project shown' : ' projects shown');
+  if (writeUrl) {
+    const url = new URL(location.href);
+    const values = [['discipline',active === 'all' ? '' : active], ...archiveControls.map(control=>[control.dataset.archiveFilter,control.value])];
+    for (const [name,value] of values) {
+      if (value) url.searchParams.set(name,value);
+      else url.searchParams.delete(name);
     }
-    function openWork(id) {
-      activeItem = workById.get(id);
-      if (!activeItem) return;
-      image.src = cardImages.get(id);
-      image.alt = activeItem.thumbAlt;
-      title.textContent = activeItem.title;
-      status.textContent = {live:'Live report',preview:'Synthetic preview','case-study':'Case study'}[activeItem.status];
-      question.textContent = activeItem.question;
-      outcome.textContent = activeItem.outcome ?? '';
-      outcome.hidden = !activeItem.outcome;
-      note.textContent = activeItem.dataNote;
-      tools.replaceChildren(...activeItem.tools.map(tool => {
-        const item = document.createElement('li');
-        item.textContent = tool;
-        return item;
-      }));
-      caseLink.hidden = !activeItem.caseStudyUrl;
-      if (activeItem.caseStudyUrl) caseLink.href = new URL(activeItem.caseStudyUrl,brandLink.href).href;
-      loadReport.hidden = !activeItem.embedUrl;
-      embed.hidden = !activeItem.embedUrl;
-      embed.querySelector('iframe')?.remove();
-      fallback.hidden = false;
-      fallback.src = cardImages.get(id);
-      fallback.alt = activeItem.thumbAlt;
-      embedStatus.textContent = 'Interactive report not loaded.';
-      if (typeof dialog.showModal === 'function') dialog.showModal();
-      else dialog.setAttribute('open','');
-    }
-    gallery.addEventListener('click',event => {
-      const button = event.target.closest('[data-work-open]');
-      if (button) openWork(button.dataset.workOpen);
-    });
-    dialog.querySelector('[data-dialog-close]').addEventListener('click',closeDialog);
-    dialog.addEventListener('click',event => { if (event.target === dialog) closeDialog(); });
-    loadReport.addEventListener('click',() => {
-      if (!activeItem?.embedUrl || embed.querySelector('iframe')) return;
-      const frame = document.createElement('iframe');
-      frame.src = activeItem.embedUrl;
-      frame.title = activeItem.title + ' interactive report';
-      frame.loading = 'lazy';
-      frame.referrerPolicy = 'no-referrer';
-      frame.allowFullscreen = true;
-      frame.addEventListener('load',() => { fallback.hidden = true; embedStatus.textContent = 'Interactive report loaded.'; },{once:true});
-      frame.addEventListener('error',() => { embedStatus.textContent = 'The report could not be loaded. The preview image remains available.'; },{once:true});
-      embedStatus.textContent = 'Loading interactive report…';
-      embed.append(frame);
-    });
+    if (url.href !== location.href) history.pushState(null, '', url);
   }
 }
-
-for (const chart of document.querySelectorAll('[data-mini-chart-status]')) {
-  const status = chart;
-  const container = status.parentElement;
-  const defaultMessage = status.textContent;
-  for (const point of container.querySelectorAll('[data-mini-tooltip]')) {
-    const show = () => { status.textContent = point.dataset.miniTooltip; };
-    const reset = () => { status.textContent = defaultMessage; };
-    point.addEventListener('pointerenter',show);
-    point.addEventListener('pointerleave',reset);
-    point.addEventListener('focus',show);
-    point.addEventListener('blur',reset);
+function restoreFilter() {
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('discipline');
+  const aliases = {engineering:'engineer',bi:'analyse',science:'predict',forecast:'predict',ai:'automate',automation:'automate',consulting:'discover'};
+  for (const control of archiveControls) {
+    const value = params.get(control.dataset.archiveFilter) ?? '';
+    control.value = [...control.options].some(option=>option.value===value) ? value : '';
   }
+  setFilter(aliases[requested] ?? requested);
+}
+if (filters.length) {
+  restoreFilter();
+  addEventListener('popstate', restoreFilter);
+  for (const filter of filters) filter.addEventListener('click', () => setFilter(filter.dataset.filter, true));
+  for (const control of archiveControls) control.addEventListener('change', () => {
+    setFilter(filters.find(button=>button.getAttribute('aria-pressed')==='true').dataset.filter, true);
+  });
 }
 
 for (const tabset of document.querySelectorAll('[data-tabset]')) {
@@ -241,12 +157,10 @@ if (calculator) {
   const output = Object.fromEntries([...calculator.querySelectorAll('output')].map(item=>[item.dataset.result,item]));
   const net = calculator.querySelector('[data-net]');
   const error = calculator.querySelector('[data-estimate-error]');
-  const formula = calculator.querySelector('[data-calculation-formula]');
   function calculate() {
     const valid = [...calculator.querySelectorAll('input')].every(input=>input.validity.valid);
     error.hidden = valid;
     for (const entry of Object.values(output)) entry.closest('p').hidden = !valid;
-    formula.hidden = !valid;
     if (!valid) return;
     const {currency,cycles,hours,rate,recovery,implementation} = calculator.elements;
     const currentHours = cycles.valueAsNumber * hours.valueAsNumber * 52;
@@ -258,8 +172,6 @@ if (calculator) {
     output.value.value = currencyFormat.format(savedHours * rate.valueAsNumber);
     net.hidden = implementation.value === '';
     if (!net.hidden) output.net.value = currencyFormat.format(savedHours * rate.valueAsNumber - implementation.valueAsNumber);
-    formula.textContent = `Runs/week (${cycles.value}) × hours/run (${hours.value}) × 52 × hourly cost (${currencyFormat.format(rate.valueAsNumber)}) × recoverable share (${recovery.value}%) = ${output.value.value} estimated annual labour value.` +
-      (net.hidden ? '' : ` First-year value after implementation (${currencyFormat.format(implementation.valueAsNumber)}): ${output.net.value}.`);
   }
   calculator.addEventListener('submit',event=>event.preventDefault());
   calculator.addEventListener('input',calculate);
@@ -267,6 +179,15 @@ if (calculator) {
   calculate();
 }
 
+const legacyMethod = document.querySelector('[data-legacy-method]');
+if (legacyMethod) {
+  function redirectLegacyMethod() {
+    const anchor = location.hash.slice(1);
+    if (legacyMethod.dataset.methodHashes.split(' ').includes(anchor)) location.replace(legacyMethod.dataset.legacyMethod + '#' + anchor);
+  }
+  redirectLegacyMethod();
+  addEventListener('hashchange',redirectLegacyMethod);
+}
 const form = document.querySelector('[data-enquiry]');
 if (form) {
   const result = form.querySelector('[data-result]');

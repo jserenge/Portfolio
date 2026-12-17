@@ -1,23 +1,21 @@
 import {escapeHtml} from './markup.mjs';
 import {renderHero, renderExpertise, renderArchitecture, renderClientExperience, renderTestimonials, renderConsultation} from './consultancy.mjs';
-import {renderAppliedPage} from './applied-ml.mjs';
-import {renderAiPage} from './ai.mjs';
+import {renderAppliedOverview, renderAppliedPage} from './applied-ml.mjs';
+import {renderAiOverview, renderAiPage} from './ai.mjs';
 import {renderChart} from './charts.mjs';
 import {renderTabset} from './tabset.mjs';
 import {renderSyntheticReport} from './reports.mjs';
-import {renderFeaturedWork, renderWorkGallery} from './work.mjs';
 import {
-  renderEvidence, renderProjectVisual, renderDemoAction, renderReportEmbed, renderSolutions, renderProblems,
-  renderFounderAndDifferences, renderCalculator, renderHowItWorks
+  renderEvidence, renderProjectVisual, renderDemoAction, renderReportEmbed, renderCredibility, renderSolutions, renderProblems,
+  renderFeatured, renderIndustryExamples, renderFounderAndDifferences, renderEngagement, renderCalculator, renderFaqPreview
 } from './commercial.mjs';
 export {escapeHtml};
 
-export function createPages(base, { contact, career, expertise, faq, projects, certifications, clientExperience, testimonials, formKey, appliedMl, commercial, work }) {
+export function createPages(base, { contact, career, expertise, faq, projects, certifications, clientExperience, testimonials, formKey, appliedMl, commercial }) {
   const h = escapeHtml;
   const link = (path = '') => base + path.split('/').map(encodeURIComponent).join('/');
   const enquiry = link('lets-talk/');
   const catalogue = new Map(projects.map(project => [project.slug,project]));
-  const workCategoryByDiscipline = {discover:'analytics',engineer:'data-engineering',analyse:'analytics',predict:'ml',automate:'automation-ai'};
   const {brand,archiveGroups} = commercial;
   const cv = link(contact.cv);
   const downloadCv = '<a class="text-link" href="' + cv + '" download>Download CV</a>';
@@ -33,12 +31,19 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   const themeIcon = icon('<circle cx="12" cy="12" r="3.75"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2.1 2.1m9.8 9.8L19 19M5 19l2.1-2.1m9.8-9.8L19 5"/>');
   const menuIcon = icon('<path d="M4 7h16M4 12h16M4 17h16"/>');
   const navigation = [
-    ['work', 'Work', link('work/')],
+    ['home', 'Home', link()],
+    ['about', 'About', link() + '#about'],
     ['solutions', 'Solutions', link('solutions/')],
+    ['expertise', 'Expertise', link('method/')],
+    ['ml', 'Applied ML', link('applied-ml/')],
+    ['work', 'Selected Work', link('work/')],
     ['ai', 'AI', link('ai/')],
-    ['about', 'About', link('about/')]
+    ['faq', 'Ask Me Anything', link('faq/')],
+    ['talk', 'Let’s Talk', enquiry]
   ];
   const logo = '<a class="brand" aria-label="' + h(brand.name) + ' home" href="' + link() + '">' +
+    '<img class="brand-light" src="' + link('media/brand/symbol.svg') + '" width="83" height="56" alt="">' +
+    '<img class="brand-dark" src="' + link('media/brand/symbol-dark.svg') + '" width="83" height="56" alt="">' +
     '<span class="brand-copy"><strong>' + h(brand.name) + '</strong><span>' + h(brand.role) + '</span></span></a>';
   function cta(solution) {
     const interest = solution ? '&amp;solution=' + encodeURIComponent(solution) : '';
@@ -56,8 +61,8 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   }
   const footer = '<footer class="site-footer"><div class="shell footer-inner"><div>' + logo + '<p><strong>' + h(brand.tagline) + '</strong><br>' +
     h(brand.description) + '<br>' + h(contact.location) + '</p></div><div class="footer-links">' +
-    inline('GitHub', repo) + inline('LinkedIn', linkedIn) + '</div></div></footer>';
-  const pageIntro = (eyebrow, title, description, id = '') => '<section class="page-intro"' + (id ? ' id="' + h(id) + '"' : '') + '><div class="shell intro-grid"><div>' +
+    inline('GitHub', repo) + inline('LinkedIn', linkedIn) + downloadCv + '<a href="' + link('design-system/') + '">Design system</a></div></div></footer>';
+  const pageIntro = (eyebrow, title, description) => '<section class="page-intro"><div class="shell intro-grid"><div>' +
     label(eyebrow) + '<h1>' + h(title) + '</h1></div><p>' + h(description) + '</p></div></section>';
 
   function flow(steps, title = 'System schematic', id = '') {
@@ -67,28 +72,52 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   function stagePanel(stage, index) {
     const facts = [['Tools', stage.tools], ['Typical deliverables', stage.deliverables], ['Business value', stage.value], ['Next handoff', stage.next]];
     return '<div>' + label('Stage ' + String(index + 1).padStart(2, '0')) + '<h3>' + h(stage.title) + '</h3><p>' + h(stage.purpose) +
-      '</p><div class="stage-disciplines">' + stage.disciplines.map(id => inline(expertise.disciplines.find(item => item.id === id).name, link('solutions/') + '#' + id)).join('') +
+      '</p><div class="stage-disciplines">' + stage.disciplines.map(id => inline(expertise.disciplines.find(item => item.id === id).name, link('method/') + '#' + id)).join('') +
       '</div></div><dl>' + facts.map(([term, description]) => '<div><dt>' + h(term) + '</dt><dd>' + h(description) + '</dd></div>').join('') + '</dl>';
   }
 
   const helpers = {link, label, action, inline, sectionTitle};
   const hero = renderHero(helpers, expertise, brand);
   const disciplines = renderExpertise(helpers, expertise);
-  const appliedProjects = projects.filter(project => project.chart);
+  const appliedProjects = appliedMl.featured.map(slug => projects.find(project => project.slug === slug));
+  const appliedOverview = renderAppliedOverview(helpers, appliedProjects);
   const appliedPage = renderAppliedPage(helpers, appliedProjects, appliedMl);
-  const solutionsIndex = '<nav class="section-nav" aria-label="On this page" data-scroll-spy>' +
-    [['Solutions','solutions'],['Expertise','expertise'],['Discover','discover'],['Engineer','engineer'],['Analyse','analyse'],['Predict','predict'],['Automate','automate'],['Process','process'],['Technology','technology-options']]
-      .map(([name,id]) => '<a href="#' + id + '" data-spy-link>' + name + '</a>').join('') + '</nav>';
   const lifecycle = '<section id="process" class="section"><div class="shell">' + sectionTitle('Data lifecycle', 'From raw ingestion to operational action.') +
     renderTabset('stage', 'Data lifecycle stages', expertise.lifecycle, stagePanel) +
     '<p class="lifecycle-feedback">Monitoring and observed business outcomes feed back into data quality checks, model evaluation and retraining.</p></div></section>';
   const ecosystem = renderArchitecture(helpers);
+  const clients = renderClientExperience(helpers, clientExperience);
   const endorsements = renderTestimonials(helpers, testimonials);
-  const homepage = hero + renderClientExperience(helpers,clientExperience) + renderProblems(helpers,commercial.problems) +
-    renderFeaturedWork(helpers,work) + renderHowItWorks(helpers,commercial.engagement) + endorsements +
-    renderCalculator(helpers) + '<div id="contact">' + cta() + '</div>';
-  const workPage = pageIntro('Selected Work','Find work like yours.','Browse reporting, data platforms, analytics, machine learning and automation. Every preview is clearly labelled; case studies link to the existing project URLs.') +
-    renderWorkGallery(helpers,work) + appliedPage + endorsements + cta();
+  const methodHashes = ['expertise','process','forecast',...expertise.disciplines.map(item => item.id)];
+  const legacyMethods = '<span hidden data-legacy-method="' + link('method/') + '" data-method-hashes="' + h(methodHashes.join(' ')) + '"></span>';
+  const homepage = hero + legacyMethods + renderCredibility(helpers,clientExperience) + renderProblems(helpers,commercial.problems) +
+    renderSolutions(helpers,commercial,catalogue) + renderFeatured(helpers,commercial.featured,catalogue,flow,archiveGroups) +
+    renderFounderAndDifferences(helpers,commercial,contact,catalogue) + appliedOverview + ecosystem + clients + renderAiOverview(helpers) +
+    renderEngagement(helpers,commercial) + endorsements + renderCalculator(helpers) + renderFaqPreview(helpers,faq) + '<div id="contact">' + cta() + '</div>';
+  const methodPage = pageIntro('Expertise','How the work fits together.','Explore the five disciplines, the technical data lifecycle and the tools behind my projects.') + disciplines + lifecycle + ecosystem + cta();
+  function projectRow(project) {
+    const destination = link('work/' + project.slug + '/');
+    const tags = project.catalogue;
+    return '<article class="project-row" data-project data-categories="' + h(project.filters.join(' ')) +
+      '" data-industry="' + h(tags.industry) + '" data-problem="' + h(tags.problem.join(' ')) +
+      '" data-solution="' + h(tags.solutions.join(' ')) + '" data-engagement="' + h(tags.engagement) +
+      '"><div class="project-copy"><div class="row-meta">' + label(archiveGroups.stage[tags.engagement]) + label(archiveGroups.industry[tags.industry]) +
+      '</div><h2><a href="' + destination + '">' + h(project.title) + '</a></h2><p>' + h(project.summary) +
+      '</p><div class="project-bottom"><p class="tech">' + h(project.stack.join(' / ')) + '</p>' + inline('Read case study',destination) +
+      renderDemoAction(helpers,project.demo) +
+      '</div></div><div class="project-visual blueprint">' + renderProjectVisual(helpers,project,flow,'Project overview') + '</div></article>';
+  }
+  const archiveSelect = (name,title,options) => '<label>' + h(title) + '<select data-archive-filter="' + name +
+    '"><option value="">All</option>' + Object.entries(options).map(([key,value]) => '<option value="' + h(key) + '">' + h(value) + '</option>').join('') + '</select></label>';
+  const work = pageIntro('Selected Work','Find work like yours.','Browse reporting, data platforms, applied analytics and workflow projects. Each case states what was delivered, demonstrated or recovered from the archive.') +
+    renderIndustryExamples(helpers,commercial.industryExamples,catalogue) +
+    '<div class="filters" id="project-results"><div class="shell filter-inner"><div class="filter-buttons" role="group" aria-label="Filter projects by discipline"><button type="button" data-filter="all" aria-pressed="true">All disciplines</button>' +
+    expertise.disciplines.map(item => '<button type="button" data-filter="' + h(item.id) + '" aria-pressed="false">' + h(item.name) + '</button>').join('') +
+    '</div><div class="archive-filters">' + archiveSelect('solution','Solution',Object.fromEntries([...commercial.solutions,...commercial.specialties].map(item=>[item.id,item.title]))) +
+    archiveSelect('industry','Industry',archiveGroups.industry) + archiveSelect('problem','Business problem',archiveGroups.problem) +
+    archiveSelect('engagement','Type of work',archiveGroups.stage) + '</div><p class="archive-count" role="status" data-project-count>' + projects.length +
+    ' projects shown</p></div></div><section class="section soft" aria-label="Project catalogue"><div class="shell project-list">' +
+    '<p data-no-results hidden>Try clearing a filter to see more projects.</p>' + projects.map(projectRow).join('') + '</div></section>' + clients + endorsements + cta();
   function projectPage(project) {
     const evidence = project.links.map(({label: text, path, url}) => inline(text, path ? link(path) : h(url))).join('');
     const tags = project.stack.map(badge).join('');
@@ -98,8 +127,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     const embeddedReport = renderReportEmbed(helpers,project.demo);
     const testimonial = renderTestimonials(helpers,testimonials.filter(entry=>entry.related===project.slug),true);
     const chart = project.chart ? renderChart(appliedMl.charts[project.chart], project.chart + '-visual') : '';
-    const categories = project.filters.map(id => inline(expertise.disciplines.find(item => item.id === id).name,
-      link('work/') + '#' + workCategoryByDiscipline[id])).join('');
+    const categories = project.filters.map(id => inline(expertise.disciplines.find(item => item.id === id).name, link('work/') + '?discipline=' + id)).join('');
     const story = project.caseStudy;
     const stack = '<div class="case-stack">' +
       label('Technology stack and methods') + '<div class="tags">' + tags + '</div>' +
@@ -139,7 +167,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
         '<div><h3>' + h(title) + '</h3><p>' + h(body) + '</p></div>').join('') + '</div></div></section>' + testimonial + cta();
   }
 
-  const journey = pageIntro('04 / Career Journey · ' + brand.role, 'From statistical foundations to intelligent data platforms.', career.experienceSummary, 'career') +
+  const journey = pageIntro('04 / Career Journey · ' + brand.role, 'From statistical foundations to intelligent data platforms.', career.experienceSummary) +
     '<section class="section soft" aria-label="Career milestones"><div class="shell"><ol class="timeline">' +
     career.milestones.map((item) => '<li>' + label(item.period) + '<div><h2>' + h(item.title) + '</h2><p>' + h(item.description) + '</p></div></li>').join('') +
     '</ol></div></section><section class="section"><div class="shell split"><div>' + sectionTitle('Professional experience', 'Roles and education.') +
@@ -154,13 +182,10 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
       '<details' + (i === 0 ? ' open' : '') + '><summary>' + h(entry.question) + '<span aria-hidden="true"></span></summary><p>' + h(entry.answer) +
       '</p></details>').join('') + '</div><aside class="question-aside"><h2>Have a different question?</h2><p>Tell me what your team needs to do and what’s getting in the way.</p>' +
       action('Let’s talk', enquiry, true) + '</aside></div></section></div>';
-  const aboutPage = renderFounderAndDifferences(helpers,commercial,contact,catalogue) + journey + faqPage;
-  const movedPage = (title, destination, linkText) => pageIntro('This section moved', title, 'The information now lives in the main portfolio sections.') +
-    '<section class="section"><div class="shell actions">' + action(linkText,destination,true) + '</div></section>';
   const consultation = renderConsultation(helpers, {contact, expertise, formKey, commercial});
-  const oldContact = '<div data-legacy-contact data-faq-url="' + link('about/') + '#faq" data-talk-url="' + enquiry + '">' +
+  const oldContact = '<div data-legacy-contact data-faq-url="' + link('faq/') + '" data-talk-url="' + enquiry + '">' +
     pageIntro(brand.name, 'Let’s talk.', 'You can start a project enquiry or find answers to common questions.') +
-    '<div class="shell actions error-actions">' + action('Let’s talk', enquiry, true) + action('Ask Me Anything', link('about/') + '#faq') + '</div></div>';
+    '<div class="shell actions error-actions">' + action('Let’s talk', enquiry, true) + action('Ask Me Anything', link('faq/')) + '</div></div>';
 
   const palette = [['Canvas','#F7F8F5'],['Surface','#EAF0F2'],['Primary type','#17252D'],['Secondary type','#52636D'],
     ['Electric Cyan','#00B6DB'],['Ember Orange','#FF6238'],['Muted Violet','#8064C6'],['Deep Teal','#0B7A8F'],['Border','#D5E0E3']];
@@ -172,18 +197,15 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     inline('View the original branded robot poster', link('media/analytics-engine-1024.webp')) + '</div></div></div></section>';
 
   return [
-    { route: '', nav: 'home', title: brand.name + ' | Data & Analytics Consultant in Nairobi, Kenya',
-      description: 'Independent data and analytics consulting in Nairobi, Kenya. Jeremiah Serenge helps finance and operations teams build trusted data platforms, reporting and automation.',
-      content: homepage, hero: true, appliedMl: true },
-    { route: 'solutions/', nav: 'solutions', title: 'Solutions', description: 'Build a reliable data foundation, improve reporting, anticipate opportunities and put intelligence to work.', content: solutionsIndex + renderSolutions(helpers,commercial,catalogue,true) + disciplines + lifecycle + ecosystem + cta() },
-    { route: 'about/', nav: 'about', title: 'About', description: 'Meet Jeremiah Serenge, read about his career and find answers to common questions.', content: aboutPage },
-    { route: 'method/', nav: 'solutions', title: 'Expertise moved to Solutions', description: 'Explore expertise, the data lifecycle and technology options on the Solutions page.', content: movedPage('Expertise and the data lifecycle',link('solutions/') + '#expertise','Explore Solutions'), noindex: true },
-    { route: 'work/', nav: 'work', title: 'Selected Work', description: 'Data engineering, business intelligence, data science, AI and automation case studies by Jeremiah Daniel Serenge.', content: workPage },
+    { route: '', nav: 'home', title: brand.name + ' | ' + brand.role, description: brand.description + ' I build data platforms, business reporting, production machine learning and automation.', content: homepage, hero: true, appliedMl: true },
+    { route: 'solutions/', nav: 'solutions', title: 'Solutions', description: 'Build a reliable data foundation, improve reporting, anticipate opportunities and put intelligence to work.', content: renderSolutions(helpers,commercial,catalogue,true) + cta() },
+    { route: 'method/', nav: 'expertise', title: 'Expertise and Data Lifecycle', description: 'Discover, Engineer, Analyse, Predict and Automate across the technical data lifecycle.', content: methodPage },
+    { route: 'work/', nav: 'work', title: 'Selected Work', description: 'Data engineering, business intelligence, data science, AI and automation case studies by Jeremiah Daniel Serenge.', content: work },
     ...projects.map((project) => ({ route: 'work/' + project.slug + '/', nav: 'work', title: project.title, description: project.summary, content: projectPage(project), project: true, appliedMl: Boolean(project.chart), noindex: project.catalogue.engagement === 'implementation-review' })),
-    { route: 'applied-ml/', nav: 'work', title: 'Applied ML moved to Work', description: 'Applied machine learning case studies are now part of Work.', content: movedPage('Applied ML work',link('work/') + '#ml','Explore Work'), noindex: true },
+    { route: 'applied-ml/', nav: 'ml', title: 'Applied Machine Learning & Enterprise Data Science', description: 'Case studies in segmentation, recommendations, forecasting, NLP and applied analytics, plus a production ML and MLOps architecture.', content: appliedPage + cta(), appliedMl: true },
     { route: 'ai/', nav: 'ai', title: 'AI, in the right order', description: 'A practical path from AI data readiness and a focused pilot to human oversight and monitoring.', content: renderAiPage(helpers,pageIntro) + cta() },
-    { route: 'career/', nav: 'about', title: 'Career Journey moved to About', description: 'Jeremiah Serenge’s career history now lives on the About page.', content: movedPage('Career journey',link('about/') + '#career','Explore About'), noindex: true },
-    { route: 'faq/', nav: 'about', title: 'FAQ moved to About', description: 'Frequently asked questions now live on the About page.', content: movedPage('Frequently asked questions',link('about/') + '#faq','Explore About'), noindex: true },
+    { route: 'career/', nav: 'about', title: 'Career Journey', description: 'Jeremiah Daniel Serenge’s career in statistics, data engineering, production ML, business intelligence and intelligent data platforms.', content: journey },
+    { route: 'faq/', nav: 'faq', title: 'Ask Me Anything', description: 'Frequently asked questions about analytics projects, scope, pricing and delivery.', content: faqPage },
     { route: 'lets-talk/', nav: 'talk', title: 'Let’s Talk', description: 'Talk to Jeremiah Daniel Serenge about your data, reporting, machine learning or automation project.', content: consultation },
     { route: 'contact/', title: 'Let’s Talk', description: 'Find the project enquiry form and answers to common questions.', content: oldContact, noindex: true },
     { route: 'design-system/', title: 'Design System', description: 'Colour, typography, image and motion standards for Jeremiah Daniel Serenge’s portfolio.', content: system },
