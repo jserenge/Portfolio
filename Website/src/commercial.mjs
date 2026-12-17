@@ -101,7 +101,7 @@ export function renderFounderAndDifferences(helpers, commercial, contact, projec
   return '<section class="section soft" id="about"><div class="shell commercial-split"><div class="founder-story">' +
     '<h2>Enterprise thinking. Direct accountability.</h2>' +
     '<p class="founder-origin">You work directly with me, <strong>' + h(contact.name) + '</strong>, from the first discussion through delivery and handover.</p>' +
-    '<div class="actions">' + inline('Career journey',link('career/')) + '<a class="text-link" href="' + link(contact.cv) + '" download>Download CV</a>' +
+    '<div class="actions">' + inline('Career journey',link('about/') + '#career') +
     '</div></div><div class="difference-list">' + commercial.differentiators.map(([title,copy,slug]) =>
       '<article><h3>' + h(title) + '</h3><p>' + h(copy) + '</p>' +
       inline(projects.get(slug).title,workPath(helpers,slug)) + '</article>').join('') + '</div></div></section>';
@@ -113,7 +113,7 @@ export function renderEngagement(helpers, {engagementModels, engagement}) {
     '<li><h3>' + h(name) + '</h3><p>' + h(copy) + '</p></li>').join('') + '</ul>' +
     '<h3 class="delivery-heading">From scope to handover</h3><ol class="engagement commercial-engagement">' + engagement.map(([name,copy]) =>
       '<li><h4>' + h(name) + '</h4><p>' + h(copy) + '</p></li>').join('') + '</ol><div class="actions">' +
-    helpers.inline('Questions about scope and ownership',helpers.link('faq/')) + '</div></div></section>';
+    helpers.inline('Questions about scope and ownership',helpers.link('about/') + '#faq') + '</div></div></section>';
 }
 
 export function renderCalculator(helpers) {
@@ -141,7 +141,7 @@ export function renderFaqPreview(helpers, faq) {
   const questions = faq.filter(item => /existing infrastructure|much does|who owns/i.test(item.question));
   return '<section class="section" id="faq-preview"><div class="shell commercial-split"><div><h2>Questions before we start.</h2>' +
     '<p>How the work is scoped, what it can run on, and what happens at handover.</p><div class="actions">' +
-    helpers.inline('View all frequently asked questions',helpers.link('faq/')) + '</div></div><div class="questions">' +
+    helpers.inline('View all frequently asked questions',helpers.link('about/') + '#faq') + '</div></div><div class="questions">' +
     questions.map(({question,answer})=>'<details><summary>'+h(question)+'<span aria-hidden="true"></span></summary><p>'+h(answer)+'</p></details>').join('') +
     '</div></div></section>';
 }

@@ -1,5 +1,12 @@
 # Maintaining the Jeremiah Serenge portfolio
 
+## Public sections
+
+- `/work/` contains the project archive, applied ML examples and production ML lifecycle.
+- `/solutions/` contains the commercial solutions, expertise, data lifecycle and technology options. The hero discipline links target the matching expertise anchors.
+- `/about/` contains the founder profile, career history, CV and FAQ.
+- `/method/`, `/applied-ml/`, `/career/` and `/faq/` remain as noindex stubs linking to their new sections.
+
 ## Commercial content
 
 - Edit `Portfolio_Content/commercial.json` for the brand story, homepage order of featured projects, commercial solutions, engagement steps and archive filter labels.

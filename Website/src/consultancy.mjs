@@ -2,14 +2,14 @@
 import {escapeHtml as h} from './markup.mjs';
 
 export function renderHero({link, label, action, inline}, expertise, brand) {
-  const method = link('method/');
+  const solutionsUrl = link('solutions/');
   const model = JSON.stringify(expertise.orbit).replaceAll('<', '\\u003c');
   const colors = (item) => ' style="--category:' + h(item.color) + ';--category-dark:' + h(item.darkColor) + '"';
   const services = expertise.disciplines.map((item) => ({
     id:item.id, color:item.color, darkColor:item.darkColor, name:item.name, question:item.question,
     description:item.value, services:item.services
   }));
-  const legend = services.map((item) => '<a class="orbit-legend-item" href="' + method + '#' + h(item.id) +
+  const legend = services.map((item) => '<a class="orbit-legend-item" href="' + solutionsUrl + '#' + h(item.id) +
     '" data-discipline="' + h(item.id) + '"' + colors(item) + '><i aria-hidden="true"></i>' + h(item.name) + '</a>').join('');
   const path = (name) => link('media/hero/' + name);
   return '<section id="home" class="hero"><div class="shell hero-layout"><div class="hero-copy">' +
@@ -18,17 +18,17 @@ export function renderHero({link, label, action, inline}, expertise, brand) {
     '<h1><span>Finance &amp; ops.</span><span>Trusted data.</span><em>Faster decisions.</em></h1>' +
     '<p>I help finance and operations teams turn fragmented data into useful decisions.</p>' +
     '<div class="actions">' + action('See sample reports', link('work/'), true) + inline('Book a call', link('lets-talk/') + '?path=discovery') + '</div></div>' +
-    '<div class="orbit-visual" data-orbit data-method-url="' + method + '"><div class="orbit-stage" id="stage" aria-label="Services orbiting the robot">' +
+    '<div class="orbit-visual" data-orbit data-solutions-url="' + solutionsUrl + '"><div class="orbit-stage" id="stage" aria-label="Services orbiting the robot">' +
     '<svg class="orbit-contours" viewBox="0 0 640 560" fill="none" aria-hidden="true" preserveAspectRatio="none">' +
     '<path d="M285 -40C145 72 244 191 466 226S714 386 565 567 M317 -43C164 84 273 179 489 213S742 377 601 569 M350 -47C191 80 292 169 509 201S755 356 639 567 M382 -43C228 71 319 155 534 190S781 343 674 564 M418 -43C270 67 342 143 558 181S799 319 712 562"/>' +
     '<circle cx="517" cy="205" r="3"/><circle cx="470" cy="228" r="2"/></svg>' +
     '<canvas id="bg" aria-hidden="true"></canvas><img id="robot" src="' + path('robot-hd.webp') + '" srcset="' + path('robot.webp') + ' 520w, ' + path('robot-hd.webp') +
     ' 840w" sizes="(max-width: 600px) 74vw, 440px" width="1094" height="1438" alt="Cyan mechanical robot with open arms and a glowing orange light bulb" fetchpriority="high"><canvas id="fg" aria-hidden="true"></canvas></div>' +
     '<div class="orbit-console"><div class="orbit-key"><div class="orbit-legend" role="group" aria-label="Explore the analytics ecosystem">' +
-    '<button type="button" class="orbit-legend-item orbit-all" data-all aria-pressed="true" hidden>All disciplines</button>' + legend +
+    legend +
     '</div><button type="button" class="orbit-motion" data-orbit-motion aria-label="Pause orbit" title="Pause orbit" hidden><span aria-hidden="true">Ⅱ</span></button></div>' +
     '<div class="orbit-detail" aria-live="polite" id="orbit-detail"><p data-orbit-title>Five disciplines, one analytics ecosystem.</p><p data-orbit-description hidden></p>' +
-    '<a class="text-link" data-orbit-link href="' + method + '#expertise">Explore all capabilities <span aria-hidden="true">↗</span></a></div></div>' +
+    '<a class="text-link" data-orbit-link href="' + solutionsUrl + '#expertise">Explore all capabilities <span aria-hidden="true">↗</span></a></div></div>' +
     '<script type="application/json" data-orbit-model>' + '{"settings":' + model + ',"disciplines":' + JSON.stringify(services).replaceAll('<', '\\u003c') + '}</script></div></div></section>';
 }
 
@@ -71,7 +71,7 @@ export function renderArchitecture({sectionTitle, link, inline}) {
     ['Open-source ecosystem', 'Python, R, SQL, Apache Spark, scikit-learn, MLflow, FastAPI, Docker, PostgreSQL and open-source analytical technologies such as Metabase, StyleBI and Grafana.'],
     ['Additional visualization', 'Flourish for interactive storytelling and publication.']
   ];
-  return '<section id="portfolio" class="section soft"><div class="shell split"><div>' +
+  return '<section id="technology-options" class="section soft"><div class="shell split"><div>' +
     sectionTitle('Technology options', 'The right architecture. Not just the familiar one.') +
     '<p>I select the architecture around your existing infrastructure, budget, governance requirements and business objectives. Delivery can combine enterprise and open-source tools where that fits your team and workloads.</p>' +
     inline('Explore selected work', link('work/')) + '</div><dl class="architecture-options">' +

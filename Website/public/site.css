@@ -99,6 +99,10 @@ a.text-link:hover,button.text-link:hover{text-decoration-thickness:2px}
 .footer-inner p{font-size:.9rem;margin-top:12px}
 .footer-links{display:flex;gap:14px 22px;flex-wrap:wrap}
 .footer-links a{font-size:.83rem;font-family:var(--technical)}
+.section-nav{position:sticky;top:73px;z-index:2;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding-inline:var(--edge);background:var(--paper);border-block:1px solid var(--line);scrollbar-width:thin}
+.section-nav a{display:flex;align-items:center;min-height:44px;padding-inline:10px;border-bottom:2px solid transparent;color:var(--muted);font-size:.8125rem}
+.section-nav a:hover,.section-nav a[aria-current="location"]{color:var(--accent);border-bottom-color:var(--electric-cyan)}
+.section-nav ~ section[id],.section-nav ~ section [id]{scroll-margin-top:145px}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);align-items:start;gap:clamp(28px,5.5vw,80px)}
 .split h2{max-width:15ch;text-wrap:initial}
@@ -220,6 +224,7 @@ textarea{resize:vertical}
 @media(max-width:1180px){
   .site-header nav{gap:12px;font-size:.72rem}
   .header-inner{min-height:64px}
+  .section-nav{top:64px}
   .menu-toggle:not([hidden]){display:grid}
   .site-header nav{width:100%;flex-wrap:wrap}
   .site-header.js-nav nav{display:none;position:absolute;top:100%;inset-inline:0;padding:9px var(--edge) 17px;background:var(--paper);border-bottom:1px solid var(--line);font-size:.86rem}

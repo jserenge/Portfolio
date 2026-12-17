@@ -32,18 +32,31 @@ mobile.addEventListener('change', () => toggleMenu(false));
 
 function markNavigation() {
   const links = [...nav.querySelectorAll('a')];
-  const section = links.find((anchor) => anchor.hash && anchor.hash === location.hash && anchor.pathname === location.pathname);
-  const career = location.pathname.endsWith('/career/');
   for (const anchor of links) {
-    if (anchor === section) anchor.setAttribute('aria-current', 'location');
-    else if (career && anchor.dataset.nav === 'about') anchor.setAttribute('aria-current', 'location');
-    else if (!section && !anchor.hash && (anchor.pathname === location.pathname ||
-      (anchor.dataset.nav === 'work' && location.pathname.startsWith(anchor.pathname)))) anchor.setAttribute('aria-current', 'page');
+    if (anchor.pathname === location.pathname ||
+      (anchor.dataset.nav === 'work' && location.pathname.startsWith(anchor.pathname))) anchor.setAttribute('aria-current', 'page');
     else anchor.removeAttribute('aria-current');
   }
 }
 markNavigation();
 addEventListener('hashchange', markNavigation);
+
+const scrollSpy = document.querySelector('[data-scroll-spy]');
+if (scrollSpy && 'IntersectionObserver' in window) {
+  const targets = [...scrollSpy.querySelectorAll('[data-spy-link]')]
+    .map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+    .filter(Boolean);
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) =>
+      a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (!visible) return;
+    for (const link of scrollSpy.querySelectorAll('[data-spy-link]')) {
+      if (link.hash === '#' + visible.target.id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }, {rootMargin:'-140px 0px -65% 0px',threshold:0});
+  targets.forEach(target => observer.observe(target));
+}
 
 const theme = document.querySelector('.theme-toggle');
 function setTheme(name) {
@@ -179,15 +192,6 @@ if (calculator) {
   calculate();
 }
 
-const legacyMethod = document.querySelector('[data-legacy-method]');
-if (legacyMethod) {
-  function redirectLegacyMethod() {
-    const anchor = location.hash.slice(1);
-    if (legacyMethod.dataset.methodHashes.split(' ').includes(anchor)) location.replace(legacyMethod.dataset.legacyMethod + '#' + anchor);
-  }
-  redirectLegacyMethod();
-  addEventListener('hashchange',redirectLegacyMethod);
-}
 const form = document.querySelector('[data-enquiry]');
 if (form) {
   const result = form.querySelector('[data-result]');
