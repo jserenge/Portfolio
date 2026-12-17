@@ -14,10 +14,10 @@ export function renderHero({link, label, action, inline}, expertise, brand) {
   const path = (name) => link('media/hero/' + name);
   return '<section id="home" class="hero"><div class="shell hero-layout"><div class="hero-copy">' +
     label(brand.tagline) +
-    '<h1><span>Your data.</span><span>One unified system.</span><em>Better decisions.</em></h1>' +
-    '<p>' + h(brand.description) + ' I help teams spend less time preparing reports and act earlier on what the numbers show.</p>' +
-    '<p class="hero-context">I’m ' + h(brand.name) + ', an independent analytics consultant.</p>' +
-    '<div class="actions">' + action('Let’s solve your data problem', link('lets-talk/') + '?path=discovery', true) + inline('Explore my work', link('work/')) + '</div></div>' +
+    '<!-- Previous headline: Your data. One unified system. Better decisions. -->' +
+    '<h1><span>Finance &amp; ops.</span><span>Trusted data.</span><em>Faster decisions.</em></h1>' +
+    '<p>I help finance and operations teams turn fragmented data into useful decisions.</p>' +
+    '<div class="actions">' + action('See sample reports', link('work/'), true) + inline('Book a call', link('lets-talk/') + '?path=discovery') + '</div></div>' +
     '<div class="orbit-visual" data-orbit data-method-url="' + method + '"><div class="orbit-stage" id="stage" aria-label="Services orbiting the robot">' +
     '<svg class="orbit-contours" viewBox="0 0 640 560" fill="none" aria-hidden="true" preserveAspectRatio="none">' +
     '<path d="M285 -40C145 72 244 191 466 226S714 386 565 567 M317 -43C164 84 273 179 489 213S742 377 601 569 M350 -47C191 80 292 169 509 201S755 356 639 567 M382 -43C228 71 319 155 534 190S781 343 674 564 M418 -43C270 67 342 143 558 181S799 319 712 562"/>' +

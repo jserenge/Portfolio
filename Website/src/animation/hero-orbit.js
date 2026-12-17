@@ -195,8 +195,15 @@ export function mountOrbit(root) {
 
   function placeLabels(elapsed) {
     const boxes = [];
-    const face = {left:width / 2 - robotBox.width * .135, right:width / 2 + robotBox.width * .13,
+    const center = width / 2;
+    const face = {left:center - robotBox.width * .135, right:center + robotBox.width * .13,
       top:height * .49 - robotBox.height * .52, bottom:height * .49 - robotBox.height * .20};
+    const robotZones = [
+      {left:center - robotBox.width * .18, right:center + robotBox.width * .18, top:height * .08, bottom:height * .41},
+      {left:center - robotBox.width * .47, right:center + robotBox.width * .47, top:height * .37, bottom:height * .59},
+      {left:center - robotBox.width * .34, right:center + robotBox.width * .34, top:height * .40, bottom:height * .76},
+      {left:center - robotBox.width * .23, right:center + robotBox.width * .23, top:height * .71, bottom:height * .94}
+    ];
     const positions = slots.map(slot => {
       const radius = settings.radii[slot.ring] * unit;
       const oldAngle = slot.angle;
@@ -219,7 +226,8 @@ export function mountOrbit(root) {
       const dim = selected && selected !== slot.entry.discipline;
       const front = q.depth < 0;
       const inFrame = box.left > 1 && box.right < width - 1 && box.top > 1 && box.bottom < height - 1;
-      const show = inFrame && !overlap(box,face,2) && !boxes.some(other => overlap(box,other));
+      const clearance = slot.entry.service.name === 'Machine Learning' ? robotZones : [face];
+      const show = inFrame && !clearance.some(zone => overlap(box,zone,2)) && !boxes.some(other => overlap(box,other));
       if (show) boxes.push(box);
       const approachingSwap = slot.angle < .13 || slot.angle > TURN - .13;
       button.style.transform = 'translate3d(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + sizing.toFixed(3) + ')';

@@ -24,8 +24,8 @@
   --display:Satoshi,Arial,sans-serif;
   --body:Satoshi,Arial,sans-serif;
   --technical:Satoshi,Arial,sans-serif;
-  --edge:clamp(20px,5.55vw,80px);
-  --section:clamp(50px,6vw,88px);
+  --edge:clamp(24px,4vw,64px);
+  --section:clamp(64px,8vw,112px);
 }
 :root[data-theme="dark"] {
   color-scheme:dark;
@@ -62,7 +62,7 @@ h1{font-size:clamp(3.25rem,6.12vw,6rem);letter-spacing:-.05em;max-width:18ch}
 h2{font-size:clamp(2.3rem,4vw,3.75rem);letter-spacing:-.024em;text-wrap:balance}
 h3{font-size:clamp(1.85rem,2.7vw,2.4rem);letter-spacing:-.015em;line-height:1.06}
 p{color:var(--muted);max-width:66ch}
-.shell{width:min(1280px,calc(100% - 2 * var(--edge)));margin-inline:auto}
+.shell{width:min(1440px,calc(100% - 2 * var(--edge)));margin-inline:auto}
 .section{padding-block:var(--section);border-bottom:1px solid var(--line)}
 .soft{background:var(--soft);--label:var(--muted)}
 .blueprint{background-image:radial-gradient(ellipse at 84% 25%,var(--hero-haze),transparent 67%)}
@@ -235,7 +235,7 @@ textarea{resize:vertical}
   .stage-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:760px){
-  :root{--edge:clamp(16px,5.4vw,36px)}
+  :root{--edge:clamp(24px,4vw,64px)}
   .text-columns{gap:16px 22px}
   .discipline{grid-template-columns:27px minmax(0,1fr);padding:15px 0}
   .discipline > div{grid-column:2}

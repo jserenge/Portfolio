@@ -13,7 +13,8 @@ h1 em,h2 em{color:var(--accent)}
 .capabilities dl>div{padding:9px 0;border-bottom:1px solid var(--line)}
 .capabilities dt{color:var(--ink)}
 .capabilities small{display:block;color:var(--muted);text-transform:none;letter-spacing:normal;font-family:var(--body)}
-.stage-disciplines{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:13px}
+.stage-disciplines{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:13px;font-size:.8125rem}
+.stage-disciplines a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .consultation{padding-block:var(--section);background:radial-gradient(ellipse at 12% 19%,var(--hero-haze),transparent 56%);border-bottom:1px solid var(--line)}
 .consultation-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:24px clamp(24px,6vw,91px);align-items:start}
 .consultation-profile h1{font-size:clamp(2.55rem,3.65vw,3.9rem);max-width:19ch;line-height:1.07}
