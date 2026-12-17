@@ -2,7 +2,7 @@
 const header = document.querySelector('.site-header');
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#primary-nav');
-const mobile = matchMedia('(max-width: 1180px)');
+const mobile = matchMedia('(max-width: 960px)');
 const navGroups = [...nav.querySelectorAll('[data-nav-group]')];
 header.classList.add('js-nav');
 menu.hidden = false;

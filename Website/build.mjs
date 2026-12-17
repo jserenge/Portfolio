@@ -98,7 +98,7 @@ await cp(path.join(website, 'src', 'site.js'), path.join(dist, 'site.js'));
 await cp(path.join(website, 'src', 'animation'), path.join(dist, 'animation'), {recursive:true});
 for (const [filename, bytes] of webfonts) await write('fonts/satoshi/' + filename, bytes);
 
-const art = new URL('media/brand/social-cover.jpg?v=jeremiah-serenge', canonicalBase).href;
+const art = new URL('media/brand/social-cover.jpg?v=personal-wordmark', canonicalBase).href;
 const themeScript = "(()=>{let theme='light';try{if(localStorage.getItem('jayswork-theme')==='dark')theme='dark'}catch{}document.documentElement.dataset.theme=theme})()";
 const {name: brand, role: brandRole} = data.commercial.brand;
 const personId = new URL('#jeremiah-serenge', canonicalBase).href;
@@ -126,11 +126,11 @@ for (const page of pages) {
     '<meta property="og:url" content="' + h(canonical) + '">' +
     '<meta property="og:image" content="' + h(art) + '">' +
     '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' +
-    '<meta property="og:image:alt" content="' + h(brand + ' and the analytics logo beside the cyan lightbulb robot') + '">' +
+    '<meta property="og:image:alt" content="' + h(brand + ' beside the cyan lightbulb robot') + '">' +
     '<meta name="twitter:card" content="summary_large_image">';
   const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + h(title) + '</title><meta name="description" content="' + h(page.description) + '">' + meta +
-    '<script>' + themeScript + '</script><link rel="icon" href="' + base + 'media/brand/favicon.svg" type="image/svg+xml">' +
+    '<script>' + themeScript + '</script><link rel="icon" href="' + base + 'media/hero/robot.webp" type="image/webp">' +
     (page.hero ? '<script type="application/ld+json">' + businessSchema + '</script>' : '') +
     (webfonts.length ? '<link rel="preload" href="' + base + 'fonts/satoshi/Satoshi-Bold.woff2" as="font" type="font/woff2" crossorigin>' +
       '<link rel="stylesheet" href="' + base + 'fonts/satoshi.css">' : '') +

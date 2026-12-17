@@ -35,19 +35,20 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     ['solutions', 'Solutions', [
       ['solutions', 'Solutions overview', link('solutions/')],
       ['expertise', 'Expertise & data lifecycle', link('method/')],
-      ['ml', 'Applied machine learning', link('applied-ml/')]
+      ['ml', 'Applied machine learning', link('applied-ml/')],
+      ['ai', 'AI solutions', link('ai/')]
     ]],
-    ['ai', 'AI', link('ai/')],
     ['about', 'About', [
       ['about-overview', 'About me', link() + '#about'],
       ['about', 'Career journey & CV', link('career/')],
       ['faq', 'FAQ', link('faq/')]
     ]]
   ];
-  const logo = '<a class="brand" aria-label="' + h(brand.name) + ' home" href="' + link() + '">' +
-    '<img class="brand-light" src="' + link('media/brand/symbol.svg') + '" width="83" height="56" alt="">' +
-    '<img class="brand-dark" src="' + link('media/brand/symbol-dark.svg') + '" width="83" height="56" alt="">' +
-    '<span class="brand-copy"><strong>' + h(brand.name) + '</strong><span>' + h(brand.role) + '</span></span></a>';
+  const nameParts = brand.name.split(' ');
+  const surname = nameParts.pop();
+  const wordmark = '<a class="brand" aria-label="' + h(brand.name) + ' home" href="' + link() + '">' +
+    '<span class="brand-copy"><strong>' + h(nameParts.join(' ')) + ' <span class="brand-surname">' + h(surname) +
+    '</span></strong><span>' + h(brand.role) + '</span></span></a>';
   function cta(solution) {
     const interest = solution ? '&amp;solution=' + encodeURIComponent(solution) : '';
     return '<section class="cta blueprint"><div class="shell cta-inner"><div>' + sectionTitle('Project enquiry', 'Let’s talk about what you need.') +
@@ -64,12 +65,12 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
       '<div class="nav-dropdown">' + destination.map(navLink).join('') + '</div></details>' :
       navLink([key, title, destination])).join('');
     return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="shell header-inner">' +
-      logo + '<nav id="primary-nav" aria-label="Main navigation">' + links + '</nav><div class="header-actions">' +
+      wordmark + '<nav id="primary-nav" aria-label="Main navigation">' + links + '</nav><div class="header-actions">' +
       '<button type="button" class="icon-button theme-toggle" aria-label="Switch to dark theme" hidden>' + themeIcon + '</button>' +
       '<a class="button nav-cta" href="' + enquiry + '"' + (active === 'talk' ? ' aria-current="page"' : '') + '><i aria-hidden="true"></i> Let’s talk</a>' +
       '<button type="button" class="icon-button menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation" hidden>' + menuIcon + '</button></div></div></header>';
   }
-  const footer = '<footer class="site-footer"><div class="shell footer-inner"><div>' + logo + '<p><strong>' + h(brand.tagline) + '</strong><br>' +
+  const footer = '<footer class="site-footer"><div class="shell footer-inner"><div>' + wordmark + '<p><strong>' + h(brand.tagline) + '</strong><br>' +
     h(brand.description) + '<br>' + h(contact.location) + '</p></div><div class="footer-links">' +
     inline('GitHub', repo) + inline('LinkedIn', linkedIn) + downloadCv + '<a href="' + link('faq/') + '">FAQ</a></div></div></footer>';
   const pageIntro = (eyebrow, title, description) => '<section class="page-intro"><div class="shell intro-grid"><div>' +

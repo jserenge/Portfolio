@@ -23,7 +23,7 @@ export function renderHero({link, label, action, inline}, expertise, brand) {
     '<path d="M285 -40C145 72 244 191 466 226S714 386 565 567 M317 -43C164 84 273 179 489 213S742 377 601 569 M350 -47C191 80 292 169 509 201S755 356 639 567 M382 -43C228 71 319 155 534 190S781 343 674 564 M418 -43C270 67 342 143 558 181S799 319 712 562"/>' +
     '<circle cx="517" cy="205" r="3"/><circle cx="470" cy="228" r="2"/></svg>' +
     '<canvas id="bg" aria-hidden="true"></canvas><img id="robot" src="' + path('robot-hd.webp') + '" srcset="' + path('robot.webp') + ' 520w, ' + path('robot-hd.webp') +
-    ' 840w" sizes="(max-width: 600px) 74vw, 440px" width="1094" height="1438" alt="Cyan mechanical robot with open arms and a glowing orange light bulb" fetchpriority="high"><canvas id="fg" aria-hidden="true"></canvas></div>' +
+    ' 840w" sizes="(max-width: 600px) 74vw, (min-width: 1181px) 510px, 440px" width="1094" height="1438" alt="Cyan mechanical robot with open arms and a glowing orange light bulb" fetchpriority="high"><canvas id="fg" aria-hidden="true"></canvas></div>' +
     '<div class="orbit-console"><div class="orbit-key"><div class="orbit-legend" role="group" aria-label="Explore the analytics ecosystem">' +
     '<button type="button" class="orbit-legend-item orbit-all" data-all aria-pressed="true" hidden>All disciplines</button>' + legend +
     '</div><button type="button" class="orbit-motion" data-orbit-motion aria-label="Pause orbit" title="Pause orbit" hidden><span aria-hidden="true">Ⅱ</span></button></div>' +

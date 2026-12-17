@@ -75,6 +75,12 @@
 .orbit-detail [data-orbit-title] {font-weight:600;color:var(--ink)}
 .orbit-detail [data-orbit-description] {font-size:.91rem}
 .orbit-detail a {justify-self:start}
+@media(min-width:1181px) {
+  .hero-layout {min-height:calc(100svh - 74px);padding-block:clamp(24px,2.2vw,40px)}
+  .hero-copy h1 {font-size:clamp(3rem,3.9vw,4.65rem)}
+  .orbit-stage {max-height:min(68svh,680px)}
+  #robot {max-width:510px}
+}
 @media(max-width:1040px) {
   .orbit-pill {font-size:.75rem;gap:5px;padding-inline:7px}
 }

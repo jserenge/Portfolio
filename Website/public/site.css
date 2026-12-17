@@ -24,7 +24,7 @@
   --display:Satoshi,Arial,sans-serif;
   --body:Satoshi,Arial,sans-serif;
   --technical:Satoshi,Arial,sans-serif;
-  --edge:clamp(20px,5.55vw,80px);
+  --edge:clamp(20px,4vw,64px);
   --section:clamp(50px,6vw,88px);
 }
 :root[data-theme="dark"] {
@@ -62,7 +62,7 @@ h1{font-size:clamp(3.25rem,6.12vw,6rem);letter-spacing:-.05em;max-width:18ch}
 h2{font-size:clamp(2.3rem,4vw,3.75rem);letter-spacing:-.024em;text-wrap:balance}
 h3{font-size:clamp(1.85rem,2.7vw,2.4rem);letter-spacing:-.015em;line-height:1.06}
 p{color:var(--muted);max-width:66ch}
-.shell{width:min(1280px,calc(100% - 2 * var(--edge)));margin-inline:auto}
+.shell{width:min(1800px,calc(100% - 2 * var(--edge)));margin-inline:auto}
 .section{padding-block:var(--section);border-bottom:1px solid var(--line)}
 .soft{background:var(--soft);--label:var(--muted)}
 .blueprint{background-image:radial-gradient(ellipse at 84% 25%,var(--hero-haze),transparent 67%)}
@@ -217,7 +217,7 @@ textarea{resize:vertical}
 .text-columns .actions{margin-top:16px}
 .error-actions{padding-block:32px}
 
-@media(max-width:1180px){
+@media(max-width:960px){
   .site-header nav{gap:12px;font-size:.72rem}
   .header-inner{min-height:64px}
   .menu-toggle:not([hidden]){display:grid}
