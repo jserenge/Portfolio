@@ -7,6 +7,8 @@
 - `/about/` contains the founder profile, career history, CV and FAQ.
 - `/method/`, `/applied-ml/`, `/career/` and `/faq/` remain as noindex stubs linking to their new sections.
 
+The home page is intentionally limited to the hero, client-name strip, business problems, featured work, four delivery steps, testimonials, ROI calculator and closing enquiry. The small weekday chart in `Website/src/work.mjs` is synthetic demonstration data, not a client result. Keep project outcomes in `Portfolio_Content/work.json` as `null` until there is verifiable evidence. The calculator's editable starting assumptions and displayed formula are in `Website/src/commercial.mjs` and `Website/src/site.js`; they are illustrative, not measured savings or a quotation.
+
 ## Commercial content
 
 - Edit `Portfolio_Content/commercial.json` for the brand story, homepage order of featured projects, commercial solutions, engagement steps and archive filter labels.

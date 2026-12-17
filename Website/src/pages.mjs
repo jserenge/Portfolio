@@ -1,14 +1,14 @@
 import {escapeHtml} from './markup.mjs';
 import {renderHero, renderExpertise, renderArchitecture, renderClientExperience, renderTestimonials, renderConsultation} from './consultancy.mjs';
-import {renderAppliedOverview, renderAppliedPage} from './applied-ml.mjs';
-import {renderAiOverview, renderAiPage} from './ai.mjs';
+import {renderAppliedPage} from './applied-ml.mjs';
+import {renderAiPage} from './ai.mjs';
 import {renderChart} from './charts.mjs';
 import {renderTabset} from './tabset.mjs';
 import {renderSyntheticReport} from './reports.mjs';
 import {renderFeaturedWork, renderWorkGallery} from './work.mjs';
 import {
-  renderEvidence, renderProjectVisual, renderDemoAction, renderReportEmbed, renderCredibility, renderSolutions, renderProblems,
-  renderFounderAndDifferences, renderEngagement, renderCalculator, renderFaqPreview
+  renderEvidence, renderProjectVisual, renderDemoAction, renderReportEmbed, renderSolutions, renderProblems,
+  renderFounderAndDifferences, renderCalculator, renderHowItWorks
 } from './commercial.mjs';
 export {escapeHtml};
 
@@ -75,7 +75,6 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   const hero = renderHero(helpers, expertise, brand);
   const disciplines = renderExpertise(helpers, expertise);
   const appliedProjects = projects.filter(project => project.chart);
-  const appliedOverview = renderAppliedOverview(helpers, appliedProjects);
   const appliedPage = renderAppliedPage(helpers, appliedProjects, appliedMl);
   const solutionsIndex = '<nav class="section-nav" aria-label="On this page" data-scroll-spy>' +
     [['Solutions','solutions'],['Expertise','expertise'],['Discover','discover'],['Engineer','engineer'],['Analyse','analyse'],['Predict','predict'],['Automate','automate'],['Process','process'],['Technology','technology-options']]
@@ -84,14 +83,12 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     renderTabset('stage', 'Data lifecycle stages', expertise.lifecycle, stagePanel) +
     '<p class="lifecycle-feedback">Monitoring and observed business outcomes feed back into data quality checks, model evaluation and retraining.</p></div></section>';
   const ecosystem = renderArchitecture(helpers);
-  const clients = renderClientExperience(helpers, clientExperience);
   const endorsements = renderTestimonials(helpers, testimonials);
-  const homepage = hero + renderCredibility(helpers,clientExperience) + renderProblems(helpers,commercial.problems) +
-    renderSolutions(helpers,commercial,catalogue) + renderFeaturedWork(helpers,work) +
-    renderFounderAndDifferences(helpers,commercial,contact,catalogue) + appliedOverview + ecosystem + clients + renderAiOverview(helpers) +
-    renderEngagement(helpers,commercial) + endorsements + renderCalculator(helpers) + renderFaqPreview(helpers,faq) + '<div id="contact">' + cta() + '</div>';
+  const homepage = hero + renderClientExperience(helpers,clientExperience) + renderProblems(helpers,commercial.problems) +
+    renderFeaturedWork(helpers,work) + renderHowItWorks(helpers,commercial.engagement) + endorsements +
+    renderCalculator(helpers) + '<div id="contact">' + cta() + '</div>';
   const workPage = pageIntro('Selected Work','Find work like yours.','Browse reporting, data platforms, analytics, machine learning and automation. Every preview is clearly labelled; case studies link to the existing project URLs.') +
-    renderWorkGallery(helpers,work) + appliedPage + clients + endorsements + cta();
+    renderWorkGallery(helpers,work) + appliedPage + endorsements + cta();
   function projectPage(project) {
     const evidence = project.links.map(({label: text, path, url}) => inline(text, path ? link(path) : h(url))).join('');
     const tags = project.stack.map(badge).join('');

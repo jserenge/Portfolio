@@ -179,6 +179,20 @@ if (gallery) {
   }
 }
 
+for (const chart of document.querySelectorAll('[data-mini-chart-status]')) {
+  const status = chart;
+  const container = status.parentElement;
+  const defaultMessage = status.textContent;
+  for (const point of container.querySelectorAll('[data-mini-tooltip]')) {
+    const show = () => { status.textContent = point.dataset.miniTooltip; };
+    const reset = () => { status.textContent = defaultMessage; };
+    point.addEventListener('pointerenter',show);
+    point.addEventListener('pointerleave',reset);
+    point.addEventListener('focus',show);
+    point.addEventListener('blur',reset);
+  }
+}
+
 for (const tabset of document.querySelectorAll('[data-tabset]')) {
   const tabs = [...tabset.querySelectorAll('[role="tab"]')];
   function activateTab(index, focus = false) {
@@ -227,10 +241,12 @@ if (calculator) {
   const output = Object.fromEntries([...calculator.querySelectorAll('output')].map(item=>[item.dataset.result,item]));
   const net = calculator.querySelector('[data-net]');
   const error = calculator.querySelector('[data-estimate-error]');
+  const formula = calculator.querySelector('[data-calculation-formula]');
   function calculate() {
     const valid = [...calculator.querySelectorAll('input')].every(input=>input.validity.valid);
     error.hidden = valid;
     for (const entry of Object.values(output)) entry.closest('p').hidden = !valid;
+    formula.hidden = !valid;
     if (!valid) return;
     const {currency,cycles,hours,rate,recovery,implementation} = calculator.elements;
     const currentHours = cycles.valueAsNumber * hours.valueAsNumber * 52;
@@ -242,6 +258,8 @@ if (calculator) {
     output.value.value = currencyFormat.format(savedHours * rate.valueAsNumber);
     net.hidden = implementation.value === '';
     if (!net.hidden) output.net.value = currencyFormat.format(savedHours * rate.valueAsNumber - implementation.valueAsNumber);
+    formula.textContent = `Runs/week (${cycles.value}) × hours/run (${hours.value}) × 52 × hourly cost (${currencyFormat.format(rate.valueAsNumber)}) × recoverable share (${recovery.value}%) = ${output.value.value} estimated annual labour value.` +
+      (net.hidden ? '' : ` First-year value after implementation (${currencyFormat.format(implementation.valueAsNumber)}): ${output.net.value}.`);
   }
   calculator.addEventListener('submit',event=>event.preventDefault());
   calculator.addEventListener('input',calculate);

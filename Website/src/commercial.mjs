@@ -10,12 +10,6 @@ export function renderEvidence(helpers, evidence) {
     '"><figcaption>' + h(evidence.caption) + '</figcaption></figure>';
 }
 
-export function renderCredibility(helpers, experience) {
-  return '<aside class="credibility" aria-label="Previous client experience"><div class="shell credibility-inner">' +
-    '<div>' + helpers.label('Through Dataposit') + '<a class="text-link" href="#clients">Previous client experience</a></div><ul>' +
-    experience.organizations.map(name => '<li>' + h(name) + '</li>').join('') + '</ul></div></aside>';
-}
-
 export function renderSolutions(helpers, commercial, projects, full = false) {
   const {link,inline,action} = helpers;
   const cards = commercial.solutions.map(solution => {
@@ -45,6 +39,14 @@ export function renderProblems(helpers, problems) {
     helpers.sectionTitle('Business problems', 'Where is your data getting in the way?') + '</div><dl class="problem-list">' +
     problems.map(([title,description]) => '<div><dt>' + h(title) + '</dt><dd>' + h(description) + '</dd></div>').join('') +
     '</dl></div></section>';
+}
+
+export function renderHowItWorks(helpers, steps) {
+  return '<section class="section" id="how-it-works"><div class="shell"><div class="commercial-heading">' +
+    '<h2>How the work moves forward.</h2><p>A clear path from the business question to a solution your team can own.</p></div>' +
+    '<ol class="how-steps">' + steps.map(([title,copy],index) => '<li><span class="eyebrow">Step ' +
+      String(index + 1).padStart(2,'0') + '</span><h3>' + h(title) + '</h3><p>' + h(copy) + '</p></li>').join('') +
+    '</ol></div></section>';
 }
 
 export function renderProjectVisual(helpers, project, flow, fallbackTitle) {
@@ -121,19 +123,20 @@ export function renderCalculator(helpers) {
     '" min="' + min + '" max="' + max + '" step="' + step + '"' + (value === null ? ' placeholder="Optional"' :
       ' value="' + value + '" required') + '></label>';
   return '<section class="section soft" id="value-calculator"><div class="shell commercial-split"><div class="calculator-intro">' +
-    '<h2>What is manual reporting costing your team?</h2><p>Change the assumptions to estimate the staff time you could recover through automation. The example uses 52 weeks and values time at the hourly cost you enter.</p>' +
+    '<h2>What is manual reporting costing your team?</h2><p>Change these illustrative assumptions to estimate staff time you could recover through automation. The calculation uses 52 weeks and your hourly labour cost; it is not a forecast or quote.</p>' +
     '<p>Figures illustrate labour capacity. Cash savings depend on how your business uses the time recovered.</p>' +
     '<div class="actions">' + helpers.action('Discuss your numbers',helpers.link('lets-talk/') + '?path=discovery',true) + '</div></div>' +
     '<form class="calculator" data-calculator><div class="calculator-fields"><label><span>Currency</span><select name="currency">' +
     ['KES','USD','EUR','GBP','ZAR'].map(code => '<option>' + code + '</option>').join('') + '</select></label>' +
-    field('cycles','Report runs per week',0,1000,1,5) + field('hours','Staff hours per run',0,1000,.25,2) +
-    field('rate','Labour cost per hour',0,1000000,.01,1000) + field('recovery','Recoverable time (%)',0,100,1,60) +
+    field('cycles','Report runs per week',0,1000,1,3) + field('hours','Staff hours per run',0,1000,.25,1.5) +
+    field('rate','Labour cost per hour',0,1000000,.01,800) + field('recovery','Recoverable time (%)',0,100,1,50) +
     field('implementation','One-time implementation cost',0,1000000000,.01,null) + '</div>' +
     '<div class="calculator-results" role="status" aria-live="polite">' +
-    '<p><span>Current annual labour cost</span><output data-result="current">KES 520,000</output></p>' +
-    '<p><span>Annual staff time recovered</span><output data-result="hours">312 hours</output></p>' +
-    '<p><span>Estimated annual labour value</span><output data-result="value">KES 312,000</output></p>' +
+    '<p><span>Current annual labour cost</span><output data-result="current">KES 187,200</output></p>' +
+    '<p><span>Annual staff time recovered</span><output data-result="hours">117 hours</output></p>' +
+    '<p><span>Estimated annual labour value</span><output data-result="value">KES 93,600</output></p>' +
     '<p data-net hidden><span>First-year value less implementation</span><output data-result="net"></output></p>' +
+    '<p class="calculator-formula" data-calculation-formula>3 runs/week × 1.5 staff hours × 52 weeks × KES 800/hour × 50% = KES 93,600 estimated annual labour value.</p>' +
     '<p data-estimate-error hidden>Enter values within the permitted ranges for an estimate.</p></div></form></div></section>';
 }
 

@@ -46,10 +46,10 @@ export function renderExpertise({label, sectionTitle}, expertise) {
       '</dl></details></div></article>').join('') + '</div></div></section>';
 }
 
-export function renderClientExperience({sectionTitle}, experience) {
-  return '<section id="clients" class="section clients"><div class="shell split"><div>' + sectionTitle('Client experience', 'Organizations I supported through Dataposit.') +
-    '<p>' + h(experience.summary) + '</p></div><ul class="client-names">' + experience.organizations.map((name) => '<li>' + h(name) + '</li>').join('') +
-    '</ul></div></section>';
+export function renderClientExperience({label}, experience) {
+  return '<aside class="client-strip" aria-label="Previous client experience"><div class="shell client-strip-inner"><div>' +
+    label('Through Dataposit') + '<span>Selected organizations</span></div><ul class="client-names">' +
+    experience.organizations.map(name => '<li>' + h(name) + '</li>').join('') + '</ul></div></aside>';
 }
 
 export function renderTestimonials({sectionTitle, link, inline}, entries, relatedOnly = false) {

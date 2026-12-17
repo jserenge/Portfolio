@@ -28,6 +28,15 @@ export function renderFeaturedWork(helpers, items) {
   const featured = items.filter(item => item.featured === true);
   return '<section class="section" id="featured-work"><div class="shell"><div class="commercial-heading"><h2>Featured work</h2></div>' +
     '<div class="featured-work-grid">' + featured.map(item => featureCard(helpers,item)).join('') + '</div>' +
+    '<div class="featured-demo"><div><span class="eyebrow">Interactive sample · synthetic data</span><h3>Explore a weekly signal</h3>' +
+    '<p>Illustrative support requests by weekday. Hover or focus a bar to reveal its sample value.</p></div>' +
+    '<div class="mini-chart" role="group" aria-label="Synthetic support requests by weekday">' +
+    [['Mon','12'],['Tue','19'],['Wed','14'],['Thu','23'],['Fri','17']].map(([day,value]) =>
+      '<button class="mini-chart-point" type="button" data-mini-tooltip="' + day + ' · ' + value +
+      ' requests (synthetic data)" aria-label="' + day + ': ' + value + ' requests, synthetic data" style="--bar-height:' +
+      Number(value) * 5 + 'px"><span class="mini-chart-bar"></span><span>' + day + '</span></button>').join('') +
+    '</div><p class="mini-chart-status" data-mini-chart-status role="status" aria-live="polite">Sample values are synthetic, not client results.</p></div>' +
+    '<p class="verified-results-slot"><strong>Verified outcomes</strong> · Results can be added when supporting evidence is approved.</p>' +
     '<div class="actions"><a class="button primary" href="' + helpers.link('work/') + '">Explore all work <span aria-hidden="true">↗</span></a></div></div></section>';
 }
 
