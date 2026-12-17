@@ -1,15 +1,8 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
   min-width: 0;
   line-height: 1.15;
-}
-
-.brand img {
-  flex: none;
-  width: clamp(34px, 4.2vw, 54px);
-  height: auto;
 }
 
 .brand-copy {
@@ -26,18 +19,6 @@
   color: var(--muted);
   font-size: .73rem;
   font-weight: 500;
-}
-
-.brand-dark, :root[data-theme="dark"] .brand-light {
-  display: none;
-}
-
-:root[data-theme="dark"] .brand-dark {
-  display: block;
-}
-
-.site-footer .brand img {
-  width: 54px;
 }
 
 .site-header .header-inner {

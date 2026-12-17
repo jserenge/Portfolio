@@ -42,8 +42,6 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     ['talk', 'Let’s Talk', enquiry]
   ];
   const logo = '<a class="brand" aria-label="' + h(brand.name) + ' home" href="' + link() + '">' +
-    '<img class="brand-light" src="' + link('media/brand/symbol.svg') + '" width="83" height="56" alt="">' +
-    '<img class="brand-dark" src="' + link('media/brand/symbol-dark.svg') + '" width="83" height="56" alt="">' +
     '<span class="brand-copy"><strong>' + h(brand.name) + '</strong><span>' + h(brand.role) + '</span></span></a>';
   function cta(solution) {
     const interest = solution ? '&amp;solution=' + encodeURIComponent(solution) : '';
@@ -61,7 +59,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   }
   const footer = '<footer class="site-footer"><div class="shell footer-inner"><div>' + logo + '<p><strong>' + h(brand.tagline) + '</strong><br>' +
     h(brand.description) + '<br>' + h(contact.location) + '</p></div><div class="footer-links">' +
-    inline('GitHub', repo) + inline('LinkedIn', linkedIn) + downloadCv + '<a href="' + link('design-system/') + '">Design system</a></div></div></footer>';
+    inline('GitHub', repo) + inline('LinkedIn', linkedIn) + downloadCv + '</div></div></footer>';
   const pageIntro = (eyebrow, title, description) => '<section class="page-intro"><div class="shell intro-grid"><div>' +
     label(eyebrow) + '<h1>' + h(title) + '</h1></div><p>' + h(description) + '</p></div></section>';
 

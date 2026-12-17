@@ -98,7 +98,7 @@ await cp(path.join(website, 'src', 'site.js'), path.join(dist, 'site.js'));
 await cp(path.join(website, 'src', 'animation'), path.join(dist, 'animation'), {recursive:true});
 for (const [filename, bytes] of webfonts) await write('fonts/satoshi/' + filename, bytes);
 
-const art = new URL('media/brand/social-cover.jpg?v=jeremiah-serenge', canonicalBase).href;
+const art = new URL('media/hero/robot-hd.webp', canonicalBase).href;
 const themeScript = "(()=>{let theme='light';try{if(localStorage.getItem('jayswork-theme')==='dark')theme='dark'}catch{}document.documentElement.dataset.theme=theme})()";
 const {name: brand, role: brandRole} = data.commercial.brand;
 const personId = new URL('#jeremiah-serenge', canonicalBase).href;
@@ -125,8 +125,8 @@ for (const page of pages) {
     '<meta property="og:description" content="' + h(page.description) + '">' +
     '<meta property="og:url" content="' + h(canonical) + '">' +
     '<meta property="og:image" content="' + h(art) + '">' +
-    '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' +
-    '<meta property="og:image:alt" content="' + h(brand + ' and the analytics logo beside the cyan lightbulb robot') + '">' +
+    '<meta property="og:image:width" content="1094"><meta property="og:image:height" content="1438">' +
+    '<meta property="og:image:alt" content="Cyan mechanical robot with open arms and a glowing orange light bulb">' +
     '<meta name="twitter:card" content="summary_large_image">';
   const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + h(title) + '</title><meta name="description" content="' + h(page.description) + '">' + meta +
@@ -168,7 +168,7 @@ for (const [legacyPath, slug] of Object.entries(data.commercial.legacyEvidence))
     '<meta http-equiv="refresh" content="0;url=' + destination + '"><body><h1>This portfolio evidence has moved</h1>' +
     '<p><a href="' + destination + '">Open the case study</a></p></body></html>');
 }
-for (const file of ['media/brand/social-cover.jpg','media/brand/symbol.svg','media/brand/symbol-dark.svg',
+for (const file of ['media/brand/symbol.svg','media/brand/symbol-dark.svg',
   'media/brand/horizontal-light.svg','media/brand/horizontal-dark.svg','media/brand/favicon.svg',
   ...data.projects.flatMap(project => project.preview ? [project.preview.path] : []),'media/hero/robot.webp','media/hero/robot-hd.webp',
   'media/portraits/jeremiah-at-desk-480.webp','media/portraits/jeremiah-at-desk-800.webp']) {
