@@ -925,7 +925,7 @@
       "analyse"
     ],
     "type": "Recommendation system",
-    "summary": "Use enrolment history and course relationships to suggest relevant next steps for students.",
+    "summary": "Course recommendations based on enrolment history and course relationships.",
     "problem": "Students and advisers need a practical way to identify suitable next courses from a broad catalogue.",
     "solution": "Rank possible next courses with learning patterns and course relationships, while accounting for prerequisites.",
     "sources": "Historical student enrolments, course relationships and learning progression patterns.",
@@ -1012,7 +1012,7 @@
       "analyse"
     ],
     "type": "Applied NLP",
-    "summary": "Analyse customer messages and compare sentiment and recurring concerns across groups.",
+    "summary": "Customer message and demographic analysis to identify sentiment and recurring concerns.",
     "problem": "Overall sentiment can obscure concerns that matter to particular customer groups.",
     "solution": "Classify messages and compare aggregate sentiment across relevant demographic segments.",
     "sources": "Customer messages linked to appropriate customer cohort attributes.",
@@ -1055,7 +1055,7 @@
       "analyse"
     ],
     "type": "Customer modelling",
-    "summary": "Model churn risk and examine which customer segments present acquisition opportunities.",
+    "summary": "Customer churn-risk modelling and analysis of acquisition opportunities by customer segment.",
     "problem": "Retention teams need to focus follow-up, and acquisition teams need evidence about which audiences to investigate.",
     "solution": "Identify at-risk customers from behavioural signals and profile segments for acquisition planning.",
     "sources": "Customer behaviour, historical churn and appropriate demographic attributes.",
@@ -1097,7 +1097,7 @@
       "analyse"
     ],
     "type": "Historical dashboard",
-    "summary": "A recovered sales analytics dashboard for a dairy products producer.",
+    "summary": "Sales performance reporting for a dairy products producer.",
     "problem": "Sales teams needed visibility into performance across a dairy product portfolio.",
     "solution": "Provide a Power BI dashboard focused on dairy product sales.",
     "sources": "Historical portfolio summary. Source data is unavailable.",
@@ -1136,7 +1136,7 @@
       "analyse"
     ],
     "type": "Historical dashboard",
-    "summary": "A recovered dashboard for revenue and service utilisation at a private hospital.",
+    "summary": "Revenue and service utilisation reporting for a private hospital.",
     "problem": "The earlier portfolio describes a need to track hospital service revenue and utilisation together.",
     "solution": "Build a Power BI dashboard covering revenue and how services are used.",
     "sources": "Historical portfolio summary. Source data is unavailable.",
@@ -1174,7 +1174,7 @@
       "analyse"
     ],
     "type": "Historical dashboard",
-    "summary": "A recovered dashboard for driver utilisation and fleet performance.",
+    "summary": "Reporting on driver utilisation and fleet performance.",
     "problem": "Fleet operators needed a way to review the use of cabs and drivers.",
     "solution": "Provide a Power BI dashboard for utilisation and fleet performance.",
     "sources": "Historical portfolio summary. Source data is unavailable.",

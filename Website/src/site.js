@@ -3,16 +3,29 @@ const header = document.querySelector('.site-header');
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#primary-nav');
 const mobile = matchMedia('(max-width: 1180px)');
+const navGroups = [...nav.querySelectorAll('[data-nav-group]')];
 header.classList.add('js-nav');
 menu.hidden = false;
+
+function closeNavGroups(except = null) {
+  for (const group of navGroups) {
+    if (group !== except) group.open = false;
+  }
+}
 
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
   menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   nav.toggleAttribute('data-open', open);
+  if (!open) closeNavGroups();
 }
 
 menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+for (const group of navGroups) {
+  group.addEventListener('toggle', () => {
+    if (group.open) closeNavGroups(group);
+  });
+}
 nav.addEventListener('click', (event) => {
   const anchor = event.target.closest('a');
   if (!anchor) return;
@@ -20,27 +33,34 @@ nav.addEventListener('click', (event) => {
   toggleMenu(false);
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
+  if (event.key !== 'Escape') return;
+  const openGroup = navGroups.find(group => group.open);
+  if (openGroup) {
+    openGroup.open = false;
+    openGroup.querySelector('summary').focus();
+  } else if (nav.hasAttribute('data-open')) {
     toggleMenu(false);
     menu.focus();
   }
 });
 document.addEventListener('pointerdown', (event) => {
-  if (!header.contains(event.target) && nav.hasAttribute('data-open')) toggleMenu(false);
+  if (!nav.contains(event.target)) {
+    closeNavGroups();
+    if (!header.contains(event.target) && nav.hasAttribute('data-open')) toggleMenu(false);
+  }
 });
 mobile.addEventListener('change', () => toggleMenu(false));
 
 function markNavigation() {
   const links = [...nav.querySelectorAll('a')];
   const section = links.find((anchor) => anchor.hash && anchor.hash === location.hash && anchor.pathname === location.pathname);
-  const career = location.pathname.endsWith('/career/');
   for (const anchor of links) {
     if (anchor === section) anchor.setAttribute('aria-current', 'location');
-    else if (career && anchor.dataset.nav === 'about') anchor.setAttribute('aria-current', 'location');
     else if (!section && !anchor.hash && (anchor.pathname === location.pathname ||
       (anchor.dataset.nav === 'work' && location.pathname.startsWith(anchor.pathname)))) anchor.setAttribute('aria-current', 'page');
     else anchor.removeAttribute('aria-current');
   }
+  for (const group of navGroups) group.toggleAttribute('data-active', Boolean(group.querySelector('a[aria-current]')));
 }
 markNavigation();
 addEventListener('hashchange', markNavigation);
@@ -65,6 +85,10 @@ const archiveControls = [...document.querySelectorAll('[data-archive-filter]')];
 const projects = [...document.querySelectorAll('[data-project]')];
 const projectCount = document.querySelector('[data-project-count]');
 const noResults = document.querySelector('[data-no-results]');
+const resetFilters = document.querySelector('[data-reset-filters]');
+const projectSections = [...document.querySelectorAll('[data-project-section]')];
+const filterAliases = {engineering:'engineer','data-engineering':'engineer',bi:'analyse',analytics:'analyse',
+  science:'predict',ml:'predict',forecast:'predict',ai:'automate',automation:'automate','automation-ai':'automate',consulting:'discover'};
 function setFilter(key, writeUrl = false) {
   const filter = filters.find(button => button.dataset.filter === key) ?? filters[0];
   if (!filter) return;
@@ -79,7 +103,12 @@ function setFilter(key, writeUrl = false) {
     visible += Number(!project.hidden);
   }
   noResults.hidden = visible !== 0;
-  projectCount.textContent = visible + (visible === 1 ? ' project shown' : ' projects shown');
+  for (const section of projectSections) section.hidden = !section.querySelector('[data-project]:not([hidden])');
+  const legacyActive = archiveControls.filter(control => control.closest('[hidden]') && control.value);
+  projectCount.textContent = (visible === projects.length ? visible : visible + ' of ' + projects.length) +
+    (visible === projects.length && visible === 1 ? ' project shown' : ' projects shown') +
+    (legacyActive.length ? ' · Additional filters from your link' : '');
+  if (resetFilters) resetFilters.hidden = active === 'all' && archiveControls.every(control=>!control.value);
   if (writeUrl) {
     const url = new URL(location.href);
     const values = [['discipline',active === 'all' ? '' : active], ...archiveControls.map(control=>[control.dataset.archiveFilter,control.value])];
@@ -87,25 +116,32 @@ function setFilter(key, writeUrl = false) {
       if (value) url.searchParams.set(name,value);
       else url.searchParams.delete(name);
     }
+    const hash = url.hash.slice(1);
+    if (filters.some(button=>button.dataset.filter===hash) || Object.hasOwn(filterAliases,hash)) url.hash = '';
     if (url.href !== location.href) history.pushState(null, '', url);
   }
 }
 function restoreFilter() {
   const params = new URLSearchParams(location.search);
-  const requested = params.get('discipline');
-  const aliases = {engineering:'engineer',bi:'analyse',science:'predict',forecast:'predict',ai:'automate',automation:'automate',consulting:'discover'};
+  const requested = params.get('discipline') ?? location.hash.slice(1);
   for (const control of archiveControls) {
     const value = params.get(control.dataset.archiveFilter) ?? '';
     control.value = [...control.options].some(option=>option.value===value) ? value : '';
   }
-  setFilter(aliases[requested] ?? requested);
+  setFilter(filterAliases[requested] ?? requested);
 }
 if (filters.length) {
   restoreFilter();
   addEventListener('popstate', restoreFilter);
+  addEventListener('hashchange', restoreFilter);
   for (const filter of filters) filter.addEventListener('click', () => setFilter(filter.dataset.filter, true));
   for (const control of archiveControls) control.addEventListener('change', () => {
     setFilter(filters.find(button=>button.getAttribute('aria-pressed')==='true').dataset.filter, true);
+  });
+  resetFilters?.addEventListener('click', () => {
+    for (const control of archiveControls) control.value = '';
+    setFilter('all',true);
+    filters[0].focus();
   });
 }
 

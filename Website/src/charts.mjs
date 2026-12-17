@@ -137,16 +137,18 @@ function pathways(view) {
     '</ol><p class="chart-note">' + h(view.reason) + '</p>';
 }
 const functions = {scatter,forecast,matrix,sentiment};
-export function renderChart(model, id) {
+export function renderChart(model, id, {compact = false} = {}) {
   const subviews = model.views;
-  const body = subviews ?
+  const renderView = (view,index) => model.kind === 'pathways' ? pathways(view) :
+    columns(model,view,id + '-' + index,model.kind === 'pareto');
+  const body = subviews ? (compact ? renderView(subviews[0],0) :
     '<div class="chart-toggles" role="group" aria-label="' + h(model.title + ' views') + '">' +
     subviews.map((view,index) => '<button type="button" data-chart-toggle aria-pressed="' + (index === 0) +
       '" aria-controls="' + id + '-view-' + index + '">' + h(view.label) + '</button>').join('') + '</div>' +
     subviews.map((view,index) => '<div id="' + id + '-view-' + index + '" data-chart-view' + (index ? ' hidden' : '') + '>' +
-      (model.kind === 'pathways' ? pathways(view) : columns(model,view,id + '-' + index,model.kind === 'pareto')) + '</div>').join('') :
+      renderView(view,index) + '</div>').join('')) :
     functions[model.kind](model,id);
-  return '<figure class="ml-chart" data-chart><figcaption><h3>' + h(model.title) + '</h3>' +
-    '<p class="synthetic-label">Illustrative data</p><p>' + h(model.description) + '</p></figcaption>' +
+  return '<figure class="ml-chart' + (compact ? ' gallery-chart' : '') + '" data-chart><figcaption><h3>' + h(model.title) + '</h3>' +
+    '<p class="synthetic-label">Illustrative data</p>' + (compact ? '' : '<p>' + h(model.description) + '</p>') + '</figcaption>' +
     body + '</figure>';
 }
