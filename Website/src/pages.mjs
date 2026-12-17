@@ -5,17 +5,19 @@ import {renderAiOverview, renderAiPage} from './ai.mjs';
 import {renderChart} from './charts.mjs';
 import {renderTabset} from './tabset.mjs';
 import {renderSyntheticReport} from './reports.mjs';
+import {renderFeaturedWork, renderWorkGallery} from './work.mjs';
 import {
   renderEvidence, renderProjectVisual, renderDemoAction, renderReportEmbed, renderCredibility, renderSolutions, renderProblems,
-  renderFeatured, renderIndustryExamples, renderFounderAndDifferences, renderEngagement, renderCalculator, renderFaqPreview
+  renderFounderAndDifferences, renderEngagement, renderCalculator, renderFaqPreview
 } from './commercial.mjs';
 export {escapeHtml};
 
-export function createPages(base, { contact, career, expertise, faq, projects, certifications, clientExperience, testimonials, formKey, appliedMl, commercial }) {
+export function createPages(base, { contact, career, expertise, faq, projects, certifications, clientExperience, testimonials, formKey, appliedMl, commercial, work }) {
   const h = escapeHtml;
   const link = (path = '') => base + path.split('/').map(encodeURIComponent).join('/');
   const enquiry = link('lets-talk/');
   const catalogue = new Map(projects.map(project => [project.slug,project]));
+  const workCategoryByDiscipline = {discover:'analytics',engineer:'data-engineering',analyse:'analytics',predict:'ml',automate:'automation-ai'};
   const {brand,archiveGroups} = commercial;
   const cv = link(contact.cv);
   const downloadCv = '<a class="text-link" href="' + cv + '" download>Download CV</a>';
@@ -85,33 +87,11 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   const clients = renderClientExperience(helpers, clientExperience);
   const endorsements = renderTestimonials(helpers, testimonials);
   const homepage = hero + renderCredibility(helpers,clientExperience) + renderProblems(helpers,commercial.problems) +
-    renderSolutions(helpers,commercial,catalogue) + renderFeatured(helpers,commercial.featured,catalogue,flow,archiveGroups) +
+    renderSolutions(helpers,commercial,catalogue) + renderFeaturedWork(helpers,work) +
     renderFounderAndDifferences(helpers,commercial,contact,catalogue) + appliedOverview + ecosystem + clients + renderAiOverview(helpers) +
     renderEngagement(helpers,commercial) + endorsements + renderCalculator(helpers) + renderFaqPreview(helpers,faq) + '<div id="contact">' + cta() + '</div>';
-  function projectRow(project) {
-    const destination = link('work/' + project.slug + '/');
-    const tags = project.catalogue;
-    return '<article class="project-row" data-project data-categories="' + h(project.filters.join(' ')) +
-      '" data-industry="' + h(tags.industry) + '" data-problem="' + h(tags.problem.join(' ')) +
-      '" data-solution="' + h(tags.solutions.join(' ')) + '" data-engagement="' + h(tags.engagement) +
-      '"><div class="project-copy"><div class="row-meta">' + label(archiveGroups.stage[tags.engagement]) + label(archiveGroups.industry[tags.industry]) +
-      '</div><h2><a href="' + destination + '">' + h(project.title) + '</a></h2><p>' + h(project.summary) +
-      '</p><div class="project-bottom"><p class="tech">' + h(project.stack.join(' / ')) + '</p>' + inline('Read case study',destination) +
-      renderDemoAction(helpers,project.demo) +
-      '</div></div><div class="project-visual blueprint">' + renderProjectVisual(helpers,project,flow,'Project overview') + '</div></article>';
-  }
-  const archiveSelect = (name,title,options) => '<label>' + h(title) + '<select data-archive-filter="' + name +
-    '"><option value="">All</option>' + Object.entries(options).map(([key,value]) => '<option value="' + h(key) + '">' + h(value) + '</option>').join('') + '</select></label>';
-  const work = pageIntro('Selected Work','Find work like yours.','Browse reporting, data platforms, applied analytics and workflow projects. Each case states what was delivered, demonstrated or recovered from the archive.') +
-    renderIndustryExamples(helpers,commercial.industryExamples,catalogue) +
-    '<div class="filters" id="project-results"><div class="shell filter-inner"><div class="filter-buttons" role="group" aria-label="Filter projects by discipline"><button type="button" data-filter="all" aria-pressed="true">All disciplines</button>' +
-    expertise.disciplines.map(item => '<button type="button" data-filter="' + h(item.id) + '" aria-pressed="false">' + h(item.name) + '</button>').join('') +
-    '</div><div class="archive-filters">' + archiveSelect('solution','Solution',Object.fromEntries([...commercial.solutions,...commercial.specialties].map(item=>[item.id,item.title]))) +
-    archiveSelect('industry','Industry',archiveGroups.industry) + archiveSelect('problem','Business problem',archiveGroups.problem) +
-    archiveSelect('engagement','Type of work',archiveGroups.stage) + '</div><p class="archive-count" role="status" data-project-count>' + projects.length +
-    ' projects shown</p></div></div><section class="section soft" aria-label="Project catalogue"><div class="shell project-list">' +
-    '<p data-no-results hidden>Try clearing a filter to see more projects.</p>' + projects.map(projectRow).join('') + '</div></section>' +
-    appliedPage + clients + endorsements + cta();
+  const workPage = pageIntro('Selected Work','Find work like yours.','Browse reporting, data platforms, analytics, machine learning and automation. Every preview is clearly labelled; case studies link to the existing project URLs.') +
+    renderWorkGallery(helpers,work) + appliedPage + clients + endorsements + cta();
   function projectPage(project) {
     const evidence = project.links.map(({label: text, path, url}) => inline(text, path ? link(path) : h(url))).join('');
     const tags = project.stack.map(badge).join('');
@@ -121,7 +101,8 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     const embeddedReport = renderReportEmbed(helpers,project.demo);
     const testimonial = renderTestimonials(helpers,testimonials.filter(entry=>entry.related===project.slug),true);
     const chart = project.chart ? renderChart(appliedMl.charts[project.chart], project.chart + '-visual') : '';
-    const categories = project.filters.map(id => inline(expertise.disciplines.find(item => item.id === id).name, link('work/') + '?discipline=' + id)).join('');
+    const categories = project.filters.map(id => inline(expertise.disciplines.find(item => item.id === id).name,
+      link('work/') + '#' + workCategoryByDiscipline[id])).join('');
     const story = project.caseStudy;
     const stack = '<div class="case-stack">' +
       label('Technology stack and methods') + '<div class="tags">' + tags + '</div>' +
@@ -198,7 +179,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     { route: 'solutions/', nav: 'solutions', title: 'Solutions', description: 'Build a reliable data foundation, improve reporting, anticipate opportunities and put intelligence to work.', content: solutionsIndex + renderSolutions(helpers,commercial,catalogue,true) + disciplines + lifecycle + ecosystem + cta() },
     { route: 'about/', nav: 'about', title: 'About', description: 'Meet Jeremiah Serenge, read about his career and find answers to common questions.', content: aboutPage },
     { route: 'method/', nav: 'solutions', title: 'Expertise moved to Solutions', description: 'Explore expertise, the data lifecycle and technology options on the Solutions page.', content: movedPage('Expertise and the data lifecycle',link('solutions/') + '#expertise','Explore Solutions'), noindex: true },
-    { route: 'work/', nav: 'work', title: 'Selected Work', description: 'Data engineering, business intelligence, data science, AI and automation case studies by Jeremiah Daniel Serenge.', content: work },
+    { route: 'work/', nav: 'work', title: 'Selected Work', description: 'Data engineering, business intelligence, data science, AI and automation case studies by Jeremiah Daniel Serenge.', content: workPage },
     ...projects.map((project) => ({ route: 'work/' + project.slug + '/', nav: 'work', title: project.title, description: project.summary, content: projectPage(project), project: true, appliedMl: Boolean(project.chart), noindex: project.catalogue.engagement === 'implementation-review' })),
     { route: 'applied-ml/', nav: 'work', title: 'Applied ML moved to Work', description: 'Applied machine learning case studies are now part of Work.', content: movedPage('Applied ML work',link('work/') + '#ml','Explore Work'), noindex: true },
     { route: 'ai/', nav: 'ai', title: 'AI, in the right order', description: 'A practical path from AI data readiness and a focused pilot to human oversight and monitoring.', content: renderAiPage(helpers,pageIntro) + cta() },

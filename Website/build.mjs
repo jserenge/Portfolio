@@ -18,7 +18,7 @@ if (!/^\/(?:[a-zA-Z0-9][a-zA-Z0-9._-]*\/)*$/.test(base)) {
   throw new Error('PORTFOLIO_BASE must be an absolute URL path with a trailing slash.');
 }
 const load = async (key) => JSON.parse(await readFile(path.join(repository, 'Portfolio_Content', key + '.json'), 'utf8'));
-const keys = ['contact', 'career', 'expertise', 'faq', 'projects', 'certifications', 'clientExperience', 'testimonials', 'appliedMl', 'commercial'];
+const keys = ['contact', 'career', 'expertise', 'faq', 'projects', 'certifications', 'clientExperience', 'testimonials', 'appliedMl', 'commercial', 'work'];
 const data = Object.fromEntries(await Promise.all(keys.map(async (key) => [key, await load(key)])));
 if (process.env.PORTFOLIO_REVIEW_CASES === '1') {
   data.commercial.featured[0] = data.commercial.reviewLead;
@@ -36,11 +36,40 @@ if (process.env.PORTFOLIO_REQUIRE_FORM === '1' && !data.formKey) {
 const validFilters = new Set(data.expertise.disciplines.map(({id}) => id));
 const knownSolutions = new Set([...data.commercial.solutions,...data.commercial.specialties].map(({id}) => id));
 const knownProjects = new Set(data.projects.map(({slug}) => slug));
+const isHttps = url => typeof url === 'string' && URL.canParse(url) && new URL(url).protocol === 'https:';
+const workCategories = new Set(['bi','data-engineering','analytics','ml','automation-ai']);
+const workStatuses = new Set(['live','preview','case-study']);
+const workIds = new Set();
+for (const item of data.work) {
+  const caseSlug = typeof item.caseStudyUrl === 'string' ? item.caseStudyUrl.split('/')[1] : undefined;
+  const thumbnailPath = typeof item.thumb === 'string' ? path.resolve(website,'public',item.thumb) : '';
+  const thumbnailWithinPublic = thumbnailPath && path.relative(path.resolve(website,'public'),thumbnailPath);
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id) || workIds.has(item.id) ||
+      typeof item.title !== 'string' || !item.title.trim() ||
+      !Array.isArray(item.categories) || !item.categories.length || item.categories.some(category => !workCategories.has(category)) ||
+      !Array.isArray(item.tools) || !item.tools.length || item.tools.some(tool => typeof tool !== 'string' || !tool.trim()) ||
+      typeof item.question !== 'string' || !item.question.trim() || /[\r\n]/.test(item.question) ||
+      (item.outcome !== null && (typeof item.outcome !== 'string' || !item.outcome.trim() || /[\r\n]/.test(item.outcome))) ||
+      !workStatuses.has(item.status) ||
+      typeof item.thumb !== 'string' || !item.thumb.startsWith('media/') || item.thumb.split('/').includes('..') || thumbnailWithinPublic.startsWith('..') ||
+      typeof item.thumbAlt !== 'string' || !item.thumbAlt.trim() ||
+      (item.embedUrl !== null && (!isHttps(item.embedUrl) || item.status !== 'live')) ||
+      (item.status === 'live' && !item.embedUrl) ||
+      (item.caseStudyUrl !== null && (typeof item.caseStudyUrl !== 'string' || !item.caseStudyUrl.startsWith('work/') || !knownProjects.has(caseSlug))) ||
+      item.dataNote !== 'Synthetic data' ||
+      (item.featured !== undefined && typeof item.featured !== 'boolean')) {
+    throw new Error('Invalid work gallery item: ' + JSON.stringify(item.id));
+  }
+  await stat(thumbnailPath);
+  workIds.add(item.id);
+}
+if (data.work.filter(item => item.featured === true).length !== 3) {
+  throw new Error('Work gallery requires exactly three featured items.');
+}
 const groups = data.commercial.archiveGroups;
 const proofRoot = 'media/recovered/';
 const projectFields = ['title','id','type','summary','problem','solution','sources','method','deliverables','impact','lesson'];
 const projectIds = new Set();
-const isHttps = url => typeof url === 'string' && URL.canParse(url) && new URL(url).protocol === 'https:';
 for (const project of data.projects) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug) ||
       projectFields.some((key) => typeof project[key] !== 'string' || !project[key].trim()) ||
