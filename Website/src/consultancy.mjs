@@ -55,13 +55,17 @@ export function renderClientExperience({sectionTitle}, experience) {
 export function renderTestimonials({sectionTitle, link, inline}, entries, relatedOnly = false) {
   const published = entries.filter(entry => entry.approved === true && entry.published === true && entry.quote.trim());
   if (!published.length) return '';
+  const cards = published.map(({name,role,organization,photo,quote,related}) => {
+    // TODO: Confirm Vincent Ronoh's role; keep a neutral fallback until verified.
+    const attribution = [(role || 'Role not provided'),organization].filter(Boolean).join(' · ');
+    return '<figure class="testimonial"><blockquote>' + h(quote) + '</blockquote><figcaption>' +
+      (photo ? '<img src="' + link(photo) + '" width="56" height="56" loading="lazy" alt="">' : '') +
+      '<div><strong>' + h(name) + '</strong><span>' + h(attribution) + '</span>' +
+      (related && !relatedOnly ? inline('See related work', link('work/' + related + '/')) : '') + '</div></figcaption></figure>';
+  }).join('');
   return '<section id="testimonials" class="section soft"><div class="shell">' +
     (relatedOnly ? '<h2>Related testimonial</h2>' : '<h2>What people say about working with Jeremiah.</h2>') +
-    '<div class="testimonial-list">' + published.map(({name,role,organization,photo,quote,related}) =>
-    '<figure class="testimonial"><blockquote>' + h(quote) + '</blockquote><figcaption>' +
-    (photo ? '<img src="' + link(photo) + '" width="56" height="56" loading="lazy" alt="">' : '') +
-    '<div><strong>' + h(name) + '</strong><span>' + h([role,organization].filter(Boolean).join(' · ')) + '</span>' +
-    (related && !relatedOnly ? inline('See related work', link('work/' + related + '/')) : '') + '</div></figcaption></figure>').join('') +
+    '<div class="testimonial-list">' + cards +
     '</div></div></section>';
 }
 
