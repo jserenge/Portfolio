@@ -172,7 +172,9 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     inline('View the original branded robot poster', link('media/analytics-engine-1024.webp')) + '</div></div></div></section>';
 
   return [
-    { route: '', nav: 'home', title: brand.name + ' | ' + brand.role, description: brand.description + ' I build data platforms, business reporting, production machine learning and automation.', content: homepage, hero: true, appliedMl: true },
+    { route: '', nav: 'home', title: brand.name + ' | Data & Analytics Consultant in Nairobi, Kenya',
+      description: 'Independent data and analytics consulting in Nairobi, Kenya. Jeremiah Serenge helps finance and operations teams build trusted data platforms, reporting and automation.',
+      content: homepage, hero: true, appliedMl: true },
     { route: 'solutions/', nav: 'solutions', title: 'Solutions', description: 'Build a reliable data foundation, improve reporting, anticipate opportunities and put intelligence to work.', content: solutionsIndex + renderSolutions(helpers,commercial,catalogue,true) + disciplines + lifecycle + ecosystem + cta() },
     { route: 'about/', nav: 'about', title: 'About', description: 'Meet Jeremiah Serenge, read about his career and find answers to common questions.', content: aboutPage },
     { route: 'method/', nav: 'solutions', title: 'Expertise moved to Solutions', description: 'Explore expertise, the data lifecycle and technology options on the Solutions page.', content: movedPage('Expertise and the data lifecycle',link('solutions/') + '#expertise','Explore Solutions'), noindex: true },

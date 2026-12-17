@@ -99,7 +99,7 @@
   .hero-copy .hero-context {font-size:.91rem;margin-top:6px}
   .hero-copy .actions {gap:10px 15px;margin-top:18px}
   .hero-copy .actions .button {font-size:.78rem}
-  .orbit-stage {min-height:176px;aspect-ratio:1.85}
+  .orbit-stage {min-height:160px;aspect-ratio:2.05}
   .orbit-detail {min-height:54px;padding:5px 4px;gap:2px}
   .orbit-detail [data-orbit-title] {font-size:.875rem}
   .orbit-detail a {font-size:.8125rem}

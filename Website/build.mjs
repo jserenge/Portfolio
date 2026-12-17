@@ -131,14 +131,17 @@ const art = new URL('media/hero/robot-hd.webp', canonicalBase).href;
 const themeScript = "(()=>{let theme='light';try{if(localStorage.getItem('jayswork-theme')==='dark')theme='dark'}catch{}document.documentElement.dataset.theme=theme})()";
 const {name: brand, role: brandRole} = data.commercial.brand;
 const personId = new URL('#jeremiah-serenge', canonicalBase).href;
+const serviceId = new URL('#professional-service', canonicalBase).href;
 const businessSchema = JSON.stringify({
   '@context':'https://schema.org',
   '@graph': [
-    {'@type':'Person', '@id':personId, name:brand, jobTitle:brandRole, url:canonicalBase.href,
+    {'@type':'Person', '@id':personId, name:data.contact.name, jobTitle:brandRole, url:canonicalBase.href,
       image:new URL('media/portraits/jeremiah-at-desk-800.webp', canonicalBase).href, sameAs:[data.contact.linkedin,data.contact.github]},
-    {'@type':'Service', name:'Data and analytics consulting', url:new URL('solutions/', canonicalBase).href,
-      provider:{'@id':personId}, image:art,
-      description:'Independent consultancy for data platforms, business intelligence, machine learning and automation.',
+    {'@type':'ProfessionalService', '@id':serviceId, name:'Jeremiah Serenge | Data and Analytics Consulting',
+      url:canonicalBase.href, serviceType:'Data and analytics consulting', provider:{'@id':personId}, image:art,
+      address:{'@type':'PostalAddress', addressLocality:'Nairobi', addressCountry:'KE'},
+      areaServed:{'@type':'Country', name:'Kenya'},
+      description:'Independent data and analytics consultancy in Nairobi, Kenya for data platforms, business intelligence, machine learning and automation.',
       hasOfferCatalog:{'@type':'OfferCatalog', name:'Analytics solutions', itemListElement:data.commercial.solutions.map(({title}) =>
         ({'@type':'Offer', itemOffered:{'@type':'Service', name:title}}))}}
   ]
