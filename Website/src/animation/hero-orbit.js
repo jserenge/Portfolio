@@ -39,8 +39,6 @@ export function mountOrbit(root) {
   try { contexts = canvases.map(canvas => canvas.getContext('2d')); } catch { return; }
   if (contexts.some(context => !context)) return;
   const motion = root.querySelector('[data-orbit-motion]');
-  const legend = [...root.querySelectorAll('[data-discipline]')];
-  const all = root.querySelector('[data-all]');
   const title = root.querySelector('[data-orbit-title]');
   const description = root.querySelector('[data-orbit-description]');
   const detailLink = root.querySelector('[data-orbit-link]');
@@ -49,8 +47,8 @@ export function mountOrbit(root) {
   const controller = new AbortController();
   const {signal} = controller;
   const catalogue = roundRobin(disciplines);
-  let selected, hovered, focused, layout, project, particles = [], slots = [];
-  let queue = catalogue, cursor = 0, paused = false, visible = false;
+  let hovered, focused, layout, project, particles = [], slots = [];
+  let cursor = 0, paused = false, visible = false;
   let width = 0, height = 0, unit = 0, dpr = 1, robotBox, frame = 0, last = 0, dark = false;
 
   function showDetails(discipline, service) {
@@ -58,13 +56,13 @@ export function mountOrbit(root) {
     description.textContent = service?.description ?? discipline?.description ?? '';
     description.hidden = !description.textContent;
     const destination = discipline ? '#' + discipline.id : '#expertise';
-    detailLink.href = (root.dataset.methodUrl ?? '') + destination;
+    detailLink.href = (root.dataset.solutionsUrl ?? '') + destination;
     detailLink.firstChild.textContent = discipline ? 'Explore ' + discipline.name.toLowerCase() + ' capabilities ' : 'Explore all capabilities ';
   }
 
   function nextService(slot) {
     const used = new Set(slots.filter(other => other !== slot).map(other => other.entry));
-    const subset = selected && slot.index % 4 !== 3 ? queue : catalogue;
+    const subset = catalogue;
     for (let attempt = 0; attempt < subset.length; attempt++) {
       const entry = subset[cursor++ % subset.length];
       if (entry !== slot.entry && !used.has(entry)) return entry;
@@ -81,21 +79,8 @@ export function mountOrbit(root) {
     button.style.setProperty('--category', discipline.color);
     button.style.setProperty('--category-dark', discipline.darkColor);
     button.dataset.service = service.name;
-    button.classList.toggle('dim', Boolean(selected && discipline !== selected));
     slot.labelWidth = button.offsetWidth;
     slot.labelHeight = button.offsetHeight;
-  }
-
-  function setDiscipline(discipline) {
-    selected = discipline;
-    queue = discipline ? catalogue.filter(entry => entry.discipline === discipline) : catalogue;
-    cursor = 0;
-    all.setAttribute('aria-pressed', String(!discipline));
-    legend.forEach((anchor) => anchor.setAttribute('aria-pressed', String(anchor.dataset.discipline === discipline?.id)));
-    slots.forEach(slot => { slot.entry = undefined; });
-    slots.forEach(slot => assign(slot, nextService(slot)));
-    showDetails(discipline);
-    update();
   }
 
   function createSlots(count) {
@@ -126,7 +111,7 @@ export function mountOrbit(root) {
       button.addEventListener('blur', () => { focused = undefined; update(); }, {signal});
       button.addEventListener('click', () => showDetails(slot.entry.discipline, slot.entry.service), {signal});
     }
-    if (previousFocus) all.focus();
+    if (previousFocus) detailLink.focus();
   }
 
   function resize() {
@@ -195,8 +180,15 @@ export function mountOrbit(root) {
 
   function placeLabels(elapsed) {
     const boxes = [];
-    const face = {left:width / 2 - robotBox.width * .135, right:width / 2 + robotBox.width * .13,
+    const center = width / 2;
+    const face = {left:center - robotBox.width * .135, right:center + robotBox.width * .13,
       top:height * .49 - robotBox.height * .52, bottom:height * .49 - robotBox.height * .20};
+    const robotZones = [
+      {left:center - robotBox.width * .18, right:center + robotBox.width * .18, top:height * .08, bottom:height * .41},
+      {left:center - robotBox.width * .47, right:center + robotBox.width * .47, top:height * .37, bottom:height * .59},
+      {left:center - robotBox.width * .34, right:center + robotBox.width * .34, top:height * .40, bottom:height * .76},
+      {left:center - robotBox.width * .23, right:center + robotBox.width * .23, top:height * .71, bottom:height * .94}
+    ];
     const positions = slots.map(slot => {
       const radius = settings.radii[slot.ring] * unit;
       const oldAngle = slot.angle;
@@ -210,25 +202,24 @@ export function mountOrbit(root) {
       return {slot, q, sizing, box:{left:q.x-halfWidth, right:q.x+halfWidth, top:q.y-halfHeight, bottom:q.y+halfHeight}};
     });
     positions.sort((a,b) => {
-      const priority = ({slot,q}) => (slot === focused || slot === hovered ? 10000 : 0) +
-        (selected && selected === slot.entry.discipline ? 1000 : 0) - q.depth;
+      const priority = ({slot,q}) => (slot === focused || slot === hovered ? 10000 : 0) - q.depth;
       return priority(b) - priority(a);
     });
     for (const {slot,q,sizing,box} of positions) {
       const button = slot.button;
-      const dim = selected && selected !== slot.entry.discipline;
       const front = q.depth < 0;
       const inFrame = box.left > 1 && box.right < width - 1 && box.top > 1 && box.bottom < height - 1;
-      const show = inFrame && !overlap(box,face,2) && !boxes.some(other => overlap(box,other));
+      const clearance = slot.entry.service.name === 'Machine Learning' ? robotZones : [face];
+      const show = inFrame && !clearance.some(zone => overlap(box,zone,2)) && !boxes.some(other => overlap(box,other));
       if (show) boxes.push(box);
       const approachingSwap = slot.angle < .13 || slot.angle > TURN - .13;
       button.style.transform = 'translate3d(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + sizing.toFixed(3) + ')';
       button.style.zIndex = slot === focused ? 40 : front ? 30 - Math.round(q.depth / width * 10) : 4 + slot.ring;
       const fade = approachingSwap && !paused && !reduced.matches ? .72 : 1;
-      button.style.opacity = show ? String(slot === focused ? 1 : (dim ? .27 : front ? 1 : .79) * fade) : '0';
+      button.style.opacity = show ? String(slot === focused ? 1 : (front ? 1 : .79) * fade) : '0';
       button.dataset.layer = front ? 'front' : 'back';
       button.dataset.shown = String(show);
-      button.tabIndex = show && !dim ? 0 : -1;
+      button.tabIndex = show ? 0 : -1;
       if (show) button.removeAttribute('aria-hidden');
       else button.setAttribute('aria-hidden','true');
     }
@@ -274,23 +265,6 @@ export function mountOrbit(root) {
     if (visible && !document.hidden) render(0);
   }
 
-  all.hidden = false;
-  all.addEventListener('click', () => setDiscipline(), {signal});
-  legend.forEach(anchor => {
-    anchor.setAttribute('role', 'button');
-    anchor.setAttribute('aria-pressed','false');
-    anchor.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      setDiscipline(disciplines.find(item => item.id === anchor.dataset.discipline));
-    }, {signal});
-    anchor.addEventListener('keydown', event => {
-      if (event.key === ' ') {
-        event.preventDefault();
-        anchor.click();
-      }
-    }, {signal});
-  });
   motion.addEventListener('click', () => { paused = !paused; update(); }, {signal});
   reduced.addEventListener('change', update, {signal});
   document.addEventListener('visibilitychange', update, {signal});
@@ -313,7 +287,6 @@ export function mountOrbit(root) {
     theme.disconnect();
     stage.removeAttribute('data-playing');
     slots.forEach(slot => slot.button.remove());
-    legend.forEach(anchor => { anchor.removeAttribute('role'); anchor.removeAttribute('aria-pressed'); });
-    all.hidden = motion.hidden = true;
+    motion.hidden = true;
   };
 }
