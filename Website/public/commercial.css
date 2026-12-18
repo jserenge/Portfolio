@@ -29,6 +29,8 @@
   gap: 14px;
 }
 
+.site-header .brand-copy { gap: 0; }
+
 .site-header nav {
   gap: clamp(10px,1.36vw,21px);
 }
@@ -79,6 +81,9 @@
   display: grid;
   gap: 3px;
 }
+
+.credibility-inner .credibility-detail { gap: 8px; }
+.credibility-detail p { max-width: 105ch; font-size: .89rem; }
 
 .credibility ul {
   display: flex;
@@ -545,11 +550,7 @@
   }
 
   .site-header .brand-copy strong {
-    font-size: clamp(1.02rem, 4vw, 1.2rem);
-  }
-
-  .site-header .brand-copy > span {
-    font-size: .67rem;
+    font-size: clamp(1.02rem, 4.5vw, 1.3rem);
   }
 
   .site-header .nav-cta {
@@ -597,6 +598,33 @@
 .preview-track > span { display: block; height: 100%; background: var(--accent); }
 .case-detail + .report-preview, .case-detail + .report-embed { margin-top: 24px; }
 .report-embed iframe { display: block; width: 100%; min-height: 320px; aspect-ratio: 16 / 10; border: 1px solid var(--line); background: var(--paper); }
+
+/* A closer rhythm for the homepage, with content-driven height. */
+.home-page { --section: clamp(38px,3.8vw,64px); }
+.home-page .cta { padding-block: var(--section); }
+.home-page #business-problems .commercial-split {
+  grid-template-columns: minmax(0,1fr);
+  gap: 22px;
+}
+.home-page #business-problems .commercial-split h2 { max-width: 28ch; }
+.home-page .problem-list {
+  display: grid;
+  gap: 0 24px;
+}
+
+@media (min-width:801px) {
+  .home-page .problem-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-page #about .commercial-split,
+  .home-page #value-calculator .commercial-split,
+  .home-page #faq-preview .commercial-split,
+  .home-page #portfolio .split {
+    align-items: center;
+    gap: clamp(28px,4vw,64px);
+  }
+}
+@media (min-width:1181px) {
+  .home-page .problem-list { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
 
 /* Shared navigation retains the original wordmark, colours and typography. */
 .site-header .nav-group {

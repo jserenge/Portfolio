@@ -76,9 +76,13 @@
 .orbit-detail [data-orbit-description] {font-size:.91rem}
 .orbit-detail a {justify-self:start}
 @media(min-width:1181px) {
-  .hero-layout {min-height:calc(100svh - 74px);padding-block:clamp(24px,2.2vw,40px)}
+  .hero-layout {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(24px,3vw,58px);
+    padding-block:clamp(22px,2vw,34px);
+  }
   .hero-copy h1 {font-size:clamp(3rem,3.9vw,4.65rem)}
-  .orbit-stage {max-height:min(68svh,680px)}
+  .orbit-stage {max-height:min(64svh,630px)}
   #robot {max-width:510px}
 }
 @media(max-width:1040px) {

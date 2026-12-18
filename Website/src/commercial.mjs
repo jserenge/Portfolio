@@ -11,9 +11,10 @@ export function renderEvidence(helpers, evidence) {
 }
 
 export function renderCredibility(helpers, experience) {
-  return '<aside class="credibility" aria-label="Previous client experience"><div class="shell credibility-inner">' +
-    '<div>' + helpers.label('Through Dataposit') + '<a class="text-link" href="#clients">Previous client experience</a></div><ul>' +
-    experience.organizations.map(name => '<li>' + h(name) + '</li>').join('') + '</ul></div></aside>';
+  return '<aside id="clients" class="credibility" aria-label="Previous client experience"><div class="shell credibility-inner">' +
+    '<div>' + helpers.label('Through Dataposit') + '<strong>Previous client experience</strong></div><div class="credibility-detail"><ul>' +
+    experience.organizations.map(name => '<li>' + h(name) + '</li>').join('') + '</ul><p>' + h(experience.summary) +
+    '</p></div></div></aside>';
 }
 
 export function renderSolutions(helpers, commercial, projects, full = false) {

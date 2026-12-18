@@ -1,5 +1,5 @@
 import {escapeHtml} from './markup.mjs';
-import {renderHero, renderExpertise, renderArchitecture, renderClientExperience, renderTestimonials, renderConsultation} from './consultancy.mjs';
+import {renderHero, renderExpertise, renderArchitecture, renderTestimonials, renderConsultation} from './consultancy.mjs';
 import {renderAppliedOverview, renderAppliedPage} from './applied-ml.mjs';
 import {renderAiOverview, renderAiPage} from './ai.mjs';
 import {renderChart} from './charts.mjs';
@@ -7,7 +7,7 @@ import {renderTabset} from './tabset.mjs';
 import {renderSyntheticReport} from './reports.mjs';
 import {
   renderEvidence, renderProjectVisual, renderDemoAction, renderReportEmbed, renderCredibility, renderSolutions, renderProblems,
-  renderFeatured, renderFounderAndDifferences, renderEngagement, renderCalculator, renderFaqPreview
+  renderFounderAndDifferences, renderEngagement, renderCalculator, renderFaqPreview
 } from './commercial.mjs';
 export {escapeHtml};
 
@@ -46,9 +46,9 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   ];
   const nameParts = brand.name.split(' ');
   const surname = nameParts.pop();
-  const wordmark = '<a class="brand" aria-label="' + h(brand.name) + ' home" href="' + link() + '">' +
+  const wordmark = (showRole = false) => '<a class="brand" aria-label="' + h(brand.name) + ' home" href="' + link() + '">' +
     '<span class="brand-copy"><strong>' + h(nameParts.join(' ')) + ' <span class="brand-surname">' + h(surname) +
-    '</span></strong><span>' + h(brand.role) + '</span></span></a>';
+    '</span></strong>' + (showRole ? '<span>' + h(brand.role) + '</span>' : '') + '</span></a>';
   function cta(solution) {
     const interest = solution ? '&amp;solution=' + encodeURIComponent(solution) : '';
     return '<section class="cta blueprint"><div class="shell cta-inner"><div>' + sectionTitle('Project enquiry', 'Let’s talk about what you need.') +
@@ -65,12 +65,12 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
       '<div class="nav-dropdown">' + destination.map(navLink).join('') + '</div></details>' :
       navLink([key, title, destination])).join('');
     return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="shell header-inner">' +
-      wordmark + '<nav id="primary-nav" aria-label="Main navigation">' + links + '</nav><div class="header-actions">' +
+      wordmark() + '<nav id="primary-nav" aria-label="Main navigation">' + links + '</nav><div class="header-actions">' +
       '<button type="button" class="icon-button theme-toggle" aria-label="Switch to dark theme" hidden>' + themeIcon + '</button>' +
       '<a class="button nav-cta" href="' + enquiry + '"' + (active === 'talk' ? ' aria-current="page"' : '') + '><i aria-hidden="true"></i> Let’s talk</a>' +
       '<button type="button" class="icon-button menu-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation" hidden>' + menuIcon + '</button></div></div></header>';
   }
-  const footer = '<footer class="site-footer"><div class="shell footer-inner"><div>' + wordmark + '<p><strong>' + h(brand.tagline) + '</strong><br>' +
+  const footer = '<footer class="site-footer"><div class="shell footer-inner"><div>' + wordmark(true) + '<p><strong>' + h(brand.tagline) + '</strong><br>' +
     h(brand.description) + '<br>' + h(contact.location) + '</p></div><div class="footer-links">' +
     inline('GitHub', repo) + inline('LinkedIn', linkedIn) + downloadCv + '<a href="' + link('faq/') + '">FAQ</a></div></div></footer>';
   const pageIntro = (eyebrow, title, description) => '<section class="page-intro"><div class="shell intro-grid"><div>' +
@@ -97,13 +97,12 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     renderTabset('stage', 'Data lifecycle stages', expertise.lifecycle, stagePanel) +
     '<p class="lifecycle-feedback">Monitoring and observed business outcomes feed back into data quality checks, model evaluation and retraining.</p></div></section>';
   const ecosystem = renderArchitecture(helpers);
-  const clients = renderClientExperience(helpers, clientExperience);
   const endorsements = renderTestimonials(helpers, testimonials);
   const methodHashes = ['expertise','process','forecast',...expertise.disciplines.map(item => item.id)];
   const legacyMethods = '<span hidden data-legacy-method="' + link('method/') + '" data-method-hashes="' + h(methodHashes.join(' ')) + '"></span>';
   const homepage = hero + legacyMethods + renderCredibility(helpers,clientExperience) + renderProblems(helpers,commercial.problems) +
-    renderSolutions(helpers,commercial,catalogue) + renderFeatured(helpers,commercial.featured,catalogue,flow,archiveGroups) +
-    renderFounderAndDifferences(helpers,commercial,contact,catalogue) + appliedOverview + ecosystem + clients + renderAiOverview(helpers) +
+    renderSolutions(helpers,commercial,catalogue) +
+    renderFounderAndDifferences(helpers,commercial,contact,catalogue) + appliedOverview + ecosystem + renderAiOverview(helpers) +
     renderEngagement(helpers,commercial) + endorsements + renderCalculator(helpers) + renderFaqPreview(helpers,faq) + '<div id="contact">' + cta() + '</div>';
   const methodPage = pageIntro('Expertise','How the work fits together.','Explore the five disciplines, the technical data lifecycle and the tools behind my projects.') + disciplines + lifecycle + ecosystem + cta();
   const featuredProjects = ['tender-radar', 'loan-portfolio-dashboard', 'sales-analytics-dashboard',
@@ -233,6 +232,6 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
     { route: '404.html', title: 'Page not found', description: 'Find your way back to the portfolio.', content: pageIntro('404 / Page not found', 'This page has moved.', 'Explore the home page or look for the case study in Selected Work.') + '<div class="shell actions error-actions">' + action('Home', link(), true) + action('Selected work', link('work/')) + '</div>', noindex: true }
   ].map((page) => ({
     ...page,
-    body: header(page.nav) + '<main id="main">' + page.content + '</main>' + footer
+    body: header(page.nav) + '<main id="main"' + (page.hero ? ' class="home-page"' : '') + '>' + page.content + '</main>' + footer
   }));
 }
