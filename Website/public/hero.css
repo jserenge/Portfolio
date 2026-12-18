@@ -16,7 +16,7 @@
 .hero-copy h1 {
   margin:var(--space-4) 0;
   max-width:none;
-  font-size:clamp(2.25rem,3.7vw,3.75rem);
+  font-size:var(--fs-display);
   line-height:1.11;
   letter-spacing:-.05em;
 }
@@ -58,7 +58,6 @@
 .orbit-pill i,.orbit-legend-item i {
   flex:none;width:7px;height:7px;border-radius:50%;background:var(--category);
 }
-:root[data-theme="dark"] .orbit-pill i,:root[data-theme="dark"] .orbit-legend-item i {background:var(--category-dark)}
 .orbit-console {padding:var(--space-2) 0 0;border-top:1px solid var(--line)}
 .orbit-key {display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
 .orbit-legend {display:flex;flex-wrap:wrap;align-items:center;gap:4px}
@@ -72,12 +71,12 @@
 }
 .orbit-motion {flex:none;border-color:var(--line);min-width:40px;justify-content:center}
 .orbit-detail {display:grid;align-content:start;gap:var(--space-1);min-height:104px;padding:var(--space-2) var(--space-1)}
-.orbit-detail [data-orbit-title] {font-weight:600;color:var(--ink)}
+.orbit-detail [data-orbit-title] {font-weight:var(--weight-bold);color:var(--ink)}
 .orbit-detail [data-orbit-description] {font-size:.91rem}
 .orbit-detail a {justify-self:start}
 @media(min-width:1181px) {
   .hero-layout{padding-block:var(--space-6)}
-  .hero-copy h1{font-size:clamp(3.15rem,3.75vw,3.9rem)}
+  .hero-copy h1{font-size:var(--fs-display)}
   .orbit-stage{max-height:500px}
 }
 @media(max-width:1040px) {
@@ -108,3 +107,6 @@
 @media(prefers-reduced-motion:reduce) {
   .orbit-stage[data-playing] #robot {animation:none}
 }
+
+.orbit-detail-actions{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);align-items:baseline}
+@media(max-width:500px){.hero-copy p:not(.hero-context){font-size:var(--fs-body)}}

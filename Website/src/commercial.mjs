@@ -1,14 +1,7 @@
 
 import {escapeHtml as h} from './markup.mjs';
-import {renderSyntheticReport} from './reports.mjs';
 
 const workPath = (helpers, slug) => helpers.link('work/' + slug + '/');
-
-export function renderEvidence(helpers, evidence) {
-  return '<figure class="project-shot"><img src="' + helpers.link(evidence.path) +
-    '" width="960" height="540" loading="lazy" decoding="async" alt="' + h(evidence.alt) +
-    '"><figcaption>' + h(evidence.caption) + '</figcaption></figure>';
-}
 
 export function renderCredibility(helpers, experience) {
   return '<aside id="clients" class="credibility" aria-label="Previous client experience"><div class="shell credibility-inner">' +
@@ -53,53 +46,12 @@ export function renderProblems(helpers, problems) {
     '</dl></div></section>';
 }
 
-export function renderProjectVisual(helpers, project, flow, fallbackTitle) {
-  if (project.preview) return renderEvidence(helpers, project.preview);
-  if (project.syntheticPreview) return renderSyntheticReport(project.slug);
-  const story = project.caseStudy;
-  return flow(story?.visualSteps ?? project.steps, story?.visualTitle ?? fallbackTitle);
-}
-
 export function renderDemoAction({link, inline}, demo) {
   if (!demo) return '';
   const destination = demo.path ? link(demo.path) : h(demo.url ?? demo.embed.url);
   const source = demo.kind === 'synthetic' ? 'Uses synthetic data.' : 'Demonstrates the original implementation.';
   return '<div class="demo-evidence">' + inline(demo.embed ? 'Open full report' : 'Launch interactive demo',destination) +
     '<p>' + h([source,demo.note].filter(Boolean).join(' ')) + '</p></div>';
-}
-
-export function renderReportEmbed(helpers, demo) {
-  if (!demo?.embed) return '';
-  return '<section class="report-embed" aria-label="Interactive report">' +
-    '<iframe src="' + h(demo.embed.url) + '" title="' + h(demo.embed.title) +
-    '" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>' +
-    renderDemoAction(helpers,demo) + '</section>';
-}
-
-export function renderFeatured(helpers, slugs, projects, flow, groups) {
-  const renderCase = (slug, lead = false) => {
-    const project = projects.get(slug);
-    const type = groups.stage[project.catalogue.engagement];
-    const destination = workPath(helpers, slug);
-    return '<article class="' + (lead ? 'feature-case' : 'feature-support') + '"><div class="feature-copy">' +
-      helpers.label(project.title + ' · ' + type) + '<h3><a href="' + destination + '">' +
-      h(project.caseStudy?.headline ?? project.title) + '</a></h3><p>' + h(project.summary) + '</p>' +
-      '<p class="tech">' + h(project.stack.slice(0,3).join(' / ')) + '</p>' +
-      helpers.inline('Read case study',destination) + renderDemoAction(helpers,project.demo) + '</div><div class="feature-visual">' +
-      renderProjectVisual(helpers,project,flow,'Project overview') + '</div></article>';
-  };
-  const [lead, ...supporting] = slugs;
-  return '<section class="section" id="featured-work"><div class="shell"><div class="commercial-heading"><h2>Featured work</h2></div>' +
-    renderCase(lead,true) + '<div class="feature-supporting">' + supporting.map(slug => renderCase(slug)).join('') +
-    '</div><div class="actions">' + helpers.action('Explore the full project archive',helpers.link('work/'),true) + '</div></div></section>';
-}
-
-export function renderIndustryExamples(helpers, industries, projects) {
-  const items = industries.map(({industry,title,description,project}) =>
-    '<li><h3>' + helpers.inline(title,helpers.link('work/') + '?industry=' + encodeURIComponent(industry) + '#project-results') +
-    '</h3><p>' + h(description) + '</p>' + helpers.inline(projects.get(project).title,workPath(helpers,project)) + '</li>').join('');
-  return '<section class="industry-examples" aria-labelledby="work-industries"><div class="shell">' +
-    '<h2 id="work-industries">Find examples by industry</h2><ul class="engagement">' + items + '</ul></div></section>';
 }
 
 export function renderFounderAndDifferences(helpers, commercial, contact, projects) {

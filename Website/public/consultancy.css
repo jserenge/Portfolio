@@ -3,7 +3,6 @@ h1 em,h2 em{color:var(--accent)}
 .discipline{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--grid-gap);padding:var(--space-4) 0;align-items:start}
 .discipline:hover{background:transparent}
 .discipline-mark{display:block;width:23px;height:3px;background:var(--category);margin-bottom:9px}
-:root[data-theme="dark"] .discipline-mark{background:var(--category-dark)}
 .discipline h3+p{margin:6px 0 0}
 .discipline-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:16px}
 .discipline-facts dd,.capabilities dd{margin-top:3px}
@@ -32,14 +31,12 @@ h1 em,h2 em{color:var(--accent)}
 .consultation-portrait figcaption span{color:var(--muted)}
 .enquiry-form h2{font-size:clamp(1.75rem,2.6vw,2.25rem);text-wrap:balance}
 .enquiry-form button:disabled{opacity:.65;cursor:wait}
-.engagement,.client-names{list-style:none;padding:0}
+.engagement{list-style:none;padding:0}
 .engagement{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--grid-gap);margin-top:var(--space-4)}
 .engagement li{border-top:1px solid var(--line);padding-top:10px}
 .engagement h3{font-size:1.25rem;margin-top:var(--space-1)}
 .engagement p{font-size:.95rem;margin-top:7px}
-.client-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
-.client-names li,.architecture-options>div{border-top:1px solid var(--line);padding:var(--space-3) 0}
-.client-names li{font-family:var(--display);font-size:1.22rem}
+.architecture-options>div{border-top:1px solid var(--line);padding:var(--space-3) 0}
 .architecture-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--grid-gap)}
 .architecture-options > div:last-child{grid-column:1/-1}
 .architecture-options dd{margin-top:var(--space-1);color:var(--muted)}
@@ -72,3 +69,6 @@ h1 em,h2 em{color:var(--accent)}
   .discipline-facts{grid-template-columns:minmax(0,1fr)}
   .stage-tabs,.engagement{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.technology-list{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-2);list-style:none;padding:0;margin:var(--space-2) 0}
+.technology-list li{font-size:var(--fs-small);line-height:1.4;border:1px solid var(--line);padding:var(--space-1) var(--space-2);background:var(--paper)}

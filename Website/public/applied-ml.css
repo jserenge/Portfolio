@@ -10,9 +10,10 @@
   .ml-overview .ml-section-intro h2{grid-column:span 6;max-width:30ch}
   .ml-overview .ml-section-intro p{grid-column:span 6;margin:0}
 }
+.ml-overview .ml-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ml-cases {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--grid-gap)}
 .ml-case {display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);border-top:1px solid var(--line);padding:var(--space-3) 0}
-.ml-case h3 {font-size:clamp(1.25rem,1.65vw,1.5rem);letter-spacing:-.02em}
+.ml-case h3 {font-size:var(--fs-h3);letter-spacing:-.02em}
 .ml-case p {margin-top:0;flex:1}
 .ml-case h3 a:hover {text-decoration:underline;text-underline-offset:3px}
 .ml-phases {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:0;margin-bottom:10px;list-style:none}
@@ -48,9 +49,8 @@
   margin-top:var(--space-4);
   border-radius:4px;
 }
-:root[data-theme="dark"] .ml-chart {--series-a:#67D1DF;--series-b:#B8A4F4;--series-c:#F18D70}
 .ml-chart figcaption {position:relative}
-.ml-chart figcaption h3 {font-size:clamp(1.25rem,1.65vw,1.5rem)}
+.ml-chart figcaption h3 {font-size:var(--fs-h3)}
 .ml-chart figcaption p {margin-top:8px}
 .ml-chart .synthetic-label {
   display:inline-block;
@@ -72,7 +72,6 @@
 .chart-guide {stroke:var(--series-b);stroke-opacity:.55}
 .matrix-candidate {fill:none;stroke:var(--accent);stroke-width:2.2;stroke-dasharray:4 3}
 .ml-plot .stacked-label {fill:var(--paper);font-weight:700}
-:root[data-theme="dark"] .ml-plot .stacked-label {fill:var(--deep-ink)}
 .chart-legend {list-style:none;display:flex;gap:6px 15px;flex-wrap:wrap;align-items:center;justify-content:center;padding:0;font-size:.85rem;margin-top:4px}
 .chart-legend li {display:flex;align-items:center;gap:6px}
 .chart-legend i {display:block;border-radius:50%;width:.63rem;height:.63rem}
@@ -100,7 +99,7 @@
   .ml-cases {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:540px) {
-  .ml-cases,.ml-capabilities,.inference-options,.learning-path {grid-template-columns:minmax(0,1fr)}
+  .ml-cases,.ml-overview .ml-cases,.ml-capabilities,.inference-options,.learning-path {grid-template-columns:minmax(0,1fr)}
   .ml-phases,#mlops .stage-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
   .learning-path {gap:4px}
   .ml-plot text {font-size:16px}

@@ -28,10 +28,10 @@ function production(helpers, phases) {
     '<article><h3>Real-time model serving</h3><p>Use an endpoint when the workflow needs a score during the interaction. Monitor latency and availability, record predictions and outcomes where appropriate, and control access to the service.</p></article></div></div></section>';
 }
 
-export function renderAppliedOverview(helpers, projects) {
-  return '<section class="section ml-overview" id="applied-ml"><div class="shell">' +
+export function renderAppliedOverview(helpers, projects, selectedWork = '', selected = new Set()) {
+  return '<section class="section ml-overview" id="applied-ml"><div class="shell">' + selectedWork +
     '<div class="ml-section-intro"><h2>' + h(title) + '</h2><p>' + h(intro) + '</p></div>' +
-    caseCards(helpers, projects.slice(0,3)) + '<div class="actions">' +
+    caseCards(helpers, projects.slice(0,3).filter(project=>!selected.has(project.slug))) + '<div class="actions">' +
     helpers.action('Explore all seven case studies', helpers.link('applied-ml/'), true) +
     helpers.inline('See the production ML lifecycle', helpers.link('applied-ml/') + '#mlops') + '</div></div></section>';
 }

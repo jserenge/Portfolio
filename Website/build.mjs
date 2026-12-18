@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createPages, escapeHtml as h} from './src/pages.mjs';
 import {getWebfonts} from './src/local-fonts.mjs';
+import {validateEvidence, projectEvidence} from './src/evidence.mjs';
 
 const website = fileURLToPath(new URL('.', import.meta.url));
 const repository = path.resolve(website, '..');
@@ -56,6 +57,9 @@ for (const project of data.projects) {
       (project.preview && !project.preview.path.startsWith(proofRoot))) {
     throw new Error('Invalid archive classification or redacted evidence for ' + project.slug);
   }
+  if (project.evidence) validateEvidence(project.evidence,project.slug);
+  if (project.demo?.embed) validateEvidence(projectEvidence(project),project.slug);
+  if (project.evidence?.type === 'chart' && !project.chart) throw new Error('Chart evidence requires a configured chart: ' + project.slug);
   if (project.demo) {
     const {path: demoPath, url, kind, embed, clearance} = project.demo;
     const invalidEmbed = embed && (!isHttps(embed.url) || typeof embed.title !== 'string' || !embed.title.trim() ||
@@ -97,9 +101,12 @@ await cp(path.join(website, 'public'), dist, {recursive:true});
 await cp(path.join(website, 'src', 'site.js'), path.join(dist, 'site.js'));
 await cp(path.join(website, 'src', 'animation'), path.join(dist, 'animation'), {recursive:true});
 for (const [filename, bytes] of webfonts) await write('fonts/satoshi/' + filename, bytes);
+// Bundle only the styles shared by every page. Hero and ML remain conditional.
+const coreStyles = await Promise.all(['site.css','consultancy.css','commercial.css'].map(file=>readFile(path.join(website,'public',file),'utf8')));
+const localFontCss = webfonts.length ? (await readFile(path.join(website,'public','fonts','satoshi.css'),'utf8')).replaceAll('url("satoshi/','url("fonts/satoshi/') : '';
+await write('core.css', [localFontCss,...coreStyles].join('\n'));
 
 const art = new URL('media/brand/social-cover.jpg?v=personal-wordmark', canonicalBase).href;
-const themeScript = "(()=>{let theme='light';try{if(localStorage.getItem('jayswork-theme')==='dark')theme='dark'}catch{}document.documentElement.dataset.theme=theme})()";
 const {name: brand, role: brandRole} = data.commercial.brand;
 const personId = new URL('#jeremiah-serenge', canonicalBase).href;
 const businessSchema = JSON.stringify({
@@ -130,12 +137,10 @@ for (const page of pages) {
     '<meta name="twitter:card" content="summary_large_image">';
   const html = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + h(title) + '</title><meta name="description" content="' + h(page.description) + '">' + meta +
-    '<script>' + themeScript + '</script><link rel="icon" href="' + base + 'media/hero/robot.webp" type="image/webp">' +
+    '<meta name="color-scheme" content="light"><link rel="icon" href="' + base + 'media/hero/favicon.png" type="image/png" sizes="64x64">' +
     (page.hero ? '<script type="application/ld+json">' + businessSchema + '</script>' : '') +
-    (webfonts.length ? '<link rel="preload" href="' + base + 'fonts/satoshi/Satoshi-Bold.woff2" as="font" type="font/woff2" crossorigin>' +
-      '<link rel="stylesheet" href="' + base + 'fonts/satoshi.css">' : '') +
-    '<link rel="stylesheet" href="' + base + 'site.css"><link rel="stylesheet" href="' + base + 'consultancy.css">' +
-    '<link rel="stylesheet" href="' + base + 'commercial.css">' +
+    (webfonts.length ? '<link rel="preload" href="' + base + 'fonts/satoshi/Satoshi-Bold.woff2" as="font" type="font/woff2" crossorigin>' : '') +
+    '<link rel="stylesheet" href="' + base + 'core.css">' +
     (page.hero ? '<link rel="stylesheet" href="' + base + 'hero.css">' : '') +
     (page.appliedMl ? '<link rel="stylesheet" href="' + base + 'applied-ml.css">' : '') +
     '<script type="module" src="' + base + 'site.js"></script>' +
@@ -170,7 +175,7 @@ for (const [legacyPath, slug] of Object.entries(data.commercial.legacyEvidence))
 }
 for (const file of ['media/brand/social-cover.jpg','media/brand/symbol.svg','media/brand/symbol-dark.svg',
   'media/brand/horizontal-light.svg','media/brand/horizontal-dark.svg','media/brand/favicon.svg',
-  ...data.projects.flatMap(project => project.preview ? [project.preview.path] : []),'media/hero/robot.webp','media/hero/robot-hd.webp',
+  ...data.projects.flatMap(project => [project.preview?.path,project.evidence?.source,project.evidence?.fallback?.source].filter(Boolean)),'media/hero/robot.webp','media/hero/robot-hd.webp','media/hero/favicon.png',
   'media/portraits/jeremiah-at-desk-480.webp','media/portraits/jeremiah-at-desk-800.webp']) {
   await stat(path.join(dist, file));
 }

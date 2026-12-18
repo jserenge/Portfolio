@@ -45,14 +45,14 @@ export function mountOrbit(root) {
   const title = detail.querySelector('[data-orbit-title]');
   const description = root.querySelector('[data-orbit-description]');
   const detailLink = root.querySelector('[data-orbit-link]');
+  const allLink = root.querySelector('[data-orbit-all-link]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const systemTheme = document.documentElement;
   const controller = new AbortController();
   const {signal} = controller;
   const catalogue = roundRobin(disciplines);
   let selected, hovered, focused, layout, project, particles = [], slots = [];
   let queue = catalogue, cursor = 0, paused = false, visible = false;
-  let width = 0, height = 0, unit = 0, dpr = 1, robotBox, frame = 0, last = 0, dark = false;
+  let width = 0, height = 0, unit = 0, dpr = 1, robotBox, frame = 0, last = 0;
 
   function detailCopy(discipline, service) {
     return {
@@ -69,34 +69,37 @@ export function mountOrbit(root) {
     description.hidden = false;
     detailLink.href = (root.dataset.methodUrl ?? '') + (discipline ? '#' + discipline.id : '#expertise');
     detailLink.firstChild.textContent = copy.link;
+    allLink.hidden = !discipline;
   }
 
   // Measure the longest detail at this width, so controls never move the
   // sections below the hero when a discipline or individual service is selected.
+  let reservedWidth = 0;
   function reserveDetailSpace() {
-    const probe = detail.cloneNode(true);
-    probe.removeAttribute('id');
-    probe.setAttribute('aria-hidden','true');
-    Object.assign(probe.style, {
-      position:'absolute', visibility:'hidden', pointerEvents:'none',
-      width:detail.clientWidth + 'px', minHeight:'0', height:'auto'
-    });
-    detail.parentElement.append(probe);
-    const probeTitle = probe.querySelector('[data-orbit-title]');
-    const probeDescription = probe.querySelector('[data-orbit-description]');
-    const probeLink = probe.querySelector('[data-orbit-link]');
-    probeDescription.hidden = false;
+    const width = detail.clientWidth;
+    if (!width || width === reservedWidth) return;
+    reservedWidth = width;
     const copies = [detailCopy(), ...disciplines.map(item=>detailCopy(item)),
       ...catalogue.map(({discipline,service})=>detailCopy(discipline,service))];
-    let maxHeight = 0;
-    for (const copy of copies) {
-      probeTitle.textContent = copy.title;
-      probeDescription.textContent = copy.description;
-      probeLink.firstChild.textContent = copy.link;
-      maxHeight = Math.max(maxHeight, probe.offsetHeight);
+    // Estimate the longest copy before measuring one actual layout probe.
+    function widest(key) {
+      return copies.reduce((best,copy)=>copy[key].length>best.length?copy[key]:best,'');
     }
+    const probe=detail.cloneNode(true);
+    probe.removeAttribute('id');
+    probe.setAttribute('aria-hidden','true');
+    Object.assign(probe.style,{position:'absolute',inset:'0 auto auto 0',visibility:'hidden',
+      pointerEvents:'none',width:width+'px',minHeight:'0',height:'auto'});
+    probe.querySelector('[data-orbit-title]').textContent=widest('title');
+    const probeDescription=probe.querySelector('[data-orbit-description]');
+    probeDescription.hidden=false;
+    probeDescription.textContent=widest('description');
+    probe.querySelector('[data-orbit-link]').firstChild.textContent=widest('link');
+    probe.querySelector('[data-orbit-all-link]').hidden=false;
+    detail.parentElement.append(probe);
+    const height=probe.offsetHeight;
     probe.remove();
-    detail.style.minHeight = Math.ceil(maxHeight + 2) + 'px';
+    detail.style.minHeight=Math.ceil(height+8)+'px';
   }
 
   function nextService(slot) {
@@ -116,7 +119,6 @@ export function mountOrbit(root) {
     button.lastChild.textContent = service.label ?? service.name;
     button.setAttribute('aria-label', service.name);
     button.style.setProperty('--category', discipline.color);
-    button.style.setProperty('--category-dark', discipline.darkColor);
     button.dataset.service = service.name;
     button.classList.toggle('dim', Boolean(selected && discipline !== selected));
     slot.labelWidth = button.offsetWidth;
@@ -195,7 +197,7 @@ export function mountOrbit(root) {
   }
 
   function drawParticles(elapsed) {
-    const colors = dark ? ['#B8D4DE','#00B6DB','#FF6238'] : ['#19252B','#008BA8','#FF6238'];
+    const colors = ['#19252B','#008BA8','#FF6238'];
     for (const context of contexts) {
       context.setTransform(dpr,0,0,dpr,0,0);
       context.clearRect(0,0,width,height);
@@ -204,7 +206,7 @@ export function mountOrbit(root) {
     for (const radius of settings.radii) {
       const context = contexts[0];
       context.lineWidth = .65;
-      context.strokeStyle = dark ? 'rgba(179,212,222,.16)' : 'rgba(11,122,143,.20)';
+      context.strokeStyle = 'rgba(11,122,143,.20)';
       context.beginPath();
       for (let point = 0; point <= 60; point++) {
         const q = project(point * TURN / 60, radius * unit);
@@ -270,11 +272,13 @@ export function mountOrbit(root) {
       button.style.zIndex = slot === focused ? 40 : front ? 30 - Math.round(q.depth / width * 10) : 4 + slot.ring;
       const fade = approachingSwap && !paused && !reduced.matches ? .72 : 1;
       button.style.opacity = show ? String(slot === focused ? 1 : (dim ? .27 : front ? 1 : .94) * fade) : '0';
-      button.dataset.layer = front ? 'front' : 'back';
-      button.dataset.shown = String(show);
-      button.tabIndex = show && !dim ? 0 : -1;
-      if (show && !dim) button.removeAttribute('aria-hidden');
-      else button.setAttribute('aria-hidden','true');
+      const layer = front ? 'front' : 'back';
+      if (button.dataset.layer !== layer) button.dataset.layer = layer;
+      if (button.dataset.shown !== String(show)) button.dataset.shown = String(show);
+      const accessible = show && !dim;
+      if (button.tabIndex !== (accessible ? 0 : -1)) button.tabIndex = accessible ? 0 : -1;
+      if (accessible && button.hasAttribute('aria-hidden')) button.removeAttribute('aria-hidden');
+      else if (!accessible && !button.hasAttribute('aria-hidden')) button.setAttribute('aria-hidden','true');
     }
   }
 
@@ -298,7 +302,6 @@ export function mountOrbit(root) {
     frame = requestAnimationFrame(tick);
   }
   function update() {
-    dark = systemTheme.dataset.theme === 'dark';
     motion.hidden = reduced.matches;
     const motionLabel = paused ? 'Resume orbit' : 'Pause orbit';
     motion.setAttribute('aria-label', motionLabel);
@@ -341,13 +344,12 @@ export function mountOrbit(root) {
   document.fonts.ready.then(() => {
     if (signal.aborted) return;
     slots.forEach(slot => { slot.labelWidth = slot.button.offsetWidth; slot.labelHeight = slot.button.offsetHeight; });
+    reservedWidth = 0;
     reserveDetailSpace();
     update();
   });
   const intersection = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }, {threshold:.07});
-  const theme = new MutationObserver(update);
   const sizing = new ResizeObserver(resize);
-  theme.observe(systemTheme,{attributes:true,attributeFilter:['data-theme']});
   sizing.observe(stage);
   intersection.observe(stage);
   return () => {
@@ -355,7 +357,6 @@ export function mountOrbit(root) {
     cancelAnimationFrame(frame);
     intersection.disconnect();
     sizing.disconnect();
-    theme.disconnect();
     stage.removeAttribute('data-playing');
     slots.forEach(slot => slot.button.remove());
     legend.forEach(anchor => { anchor.removeAttribute('role'); anchor.removeAttribute('aria-pressed'); });

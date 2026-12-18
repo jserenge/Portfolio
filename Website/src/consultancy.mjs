@@ -4,9 +4,9 @@ import {escapeHtml as h} from './markup.mjs';
 export function renderHero({link, label, action, inline}, expertise, brand) {
   const method = link('method/');
   const model = JSON.stringify(expertise.orbit).replaceAll('<', '\\u003c');
-  const colors = (item) => ' style="--category:' + h(item.color) + ';--category-dark:' + h(item.darkColor) + '"';
+  const colors = (item) => ' style="--category:' + h(item.color) + '"';
   const services = expertise.disciplines.map((item) => ({
-    id:item.id, color:item.color, darkColor:item.darkColor, name:item.name, question:item.question,
+    id:item.id, color:item.color, name:item.name, question:item.question,
     description:item.value, services:item.services
   }));
   const legend = services.map((item) => '<a class="orbit-legend-item" href="' + method + '#' + h(item.id) +
@@ -22,13 +22,13 @@ export function renderHero({link, label, action, inline}, expertise, brand) {
     '<svg class="orbit-contours" viewBox="0 0 640 560" fill="none" aria-hidden="true" preserveAspectRatio="none">' +
     '<path d="M285 -40C145 72 244 191 466 226S714 386 565 567 M317 -43C164 84 273 179 489 213S742 377 601 569 M350 -47C191 80 292 169 509 201S755 356 639 567 M382 -43C228 71 319 155 534 190S781 343 674 564 M418 -43C270 67 342 143 558 181S799 319 712 562"/>' +
     '<circle cx="517" cy="205" r="3"/><circle cx="470" cy="228" r="2"/></svg>' +
-    '<canvas id="bg" aria-hidden="true"></canvas><img id="robot" src="' + path('robot-hd.webp') + '" srcset="' + path('robot.webp') + ' 520w, ' + path('robot-hd.webp') +
-    ' 840w" sizes="(max-width: 600px) 74vw, (min-width: 1181px) 510px, 440px" width="1094" height="1438" alt="Cyan mechanical robot with open arms and a glowing orange light bulb" fetchpriority="high"><canvas id="fg" aria-hidden="true"></canvas></div>' +
+    '<canvas id="bg" aria-hidden="true"></canvas><img id="robot" src="' + path('robot.webp') + '" srcset="' + path('robot.webp') + ' 520w, ' + path('robot-hd.webp') +
+    ' 840w" sizes="(max-width: 500px) 55vw, (max-width: 800px) 360px, (max-width: 1180px) 350px, 380px" width="1094" height="1438" alt="Cyan mechanical robot with open arms and a glowing orange light bulb" fetchpriority="high"><canvas id="fg" aria-hidden="true"></canvas></div>' +
     '<div class="orbit-console"><div class="orbit-key"><div class="orbit-legend" role="group" aria-label="Explore the analytics ecosystem">' +
     '<button type="button" class="orbit-legend-item orbit-all" data-all aria-pressed="true" hidden>All disciplines</button>' + legend +
     '</div><button type="button" class="orbit-motion" data-orbit-motion aria-label="Pause orbit" title="Pause orbit" hidden><span aria-hidden="true">Ⅱ</span></button></div>' +
     '<div class="orbit-detail" aria-live="polite" id="orbit-detail"><p data-orbit-title>Five disciplines, one analytics ecosystem.</p><p data-orbit-description>Choose a discipline or select an orbiting service to explore what I build.</p>' +
-    '<a class="text-link" data-orbit-link href="' + method + '#expertise">Explore all capabilities <span aria-hidden="true">↗</span></a></div></div>' +
+    '<div class="orbit-detail-actions"><a class="text-link" data-orbit-link href="' + method + '#expertise">Explore all capabilities <span aria-hidden="true">↗</span></a><a class="text-link" data-orbit-all-link href="' + method + '#expertise" hidden>All capabilities ↗</a></div></div></div>' +
     '<script type="application/json" data-orbit-model>' + '{"settings":' + model + ',"disciplines":' + JSON.stringify(services).replaceAll('<', '\\u003c') + '}</script></div></div></section>';
 }
 
@@ -37,7 +37,7 @@ export function renderExpertise({label, sectionTitle}, expertise) {
   return '<section id="expertise" class="section soft"><div class="shell">' + sectionTitle('Expertise', 'What I build.') +
     '<div class="disciplines">' + expertise.disciplines.map((item) =>
       (item.id === 'predict' ? '<span id="forecast" class="legacy-anchor" aria-hidden="true"></span>' : '') +
-      '<article class="discipline" id="' + h(item.id) + '" style="--category:' + h(item.color) + ';--category-dark:' + h(item.darkColor) + '">' +
+      '<article class="discipline" id="' + h(item.id) + '" style="--category:' + h(item.color) + '">' +
       '<div><span class="discipline-mark" aria-hidden="true"></span><h3>' + h(item.name) + '</h3><p>' + h(item.question) + '</p></div>' +
       '<div><p>' + h(item.problem) + '</p><dl class="discipline-facts">' + facts.map(([title,key]) =>
       '<div><dt>' + title + '</dt><dd>' + h(item[key]) + '</dd></div>').join('') + '</dl><details class="capabilities"><summary>Explore ' + h(item.name.toLowerCase()) +
@@ -46,17 +46,11 @@ export function renderExpertise({label, sectionTitle}, expertise) {
       '</dl></details></div></article>').join('') + '</div></div></section>';
 }
 
-export function renderClientExperience({sectionTitle}, experience) {
-  return '<section id="clients" class="section clients"><div class="shell split"><div>' + sectionTitle('Client experience', 'Organizations I supported through Dataposit.') +
-    '<p>' + h(experience.summary) + '</p></div><ul class="client-names">' + experience.organizations.map((name) => '<li>' + h(name) + '</li>').join('') +
-    '</ul></div></section>';
-}
-
 export function renderTestimonials({sectionTitle, link, inline}, entries, relatedOnly = false) {
   const published = entries.filter(entry => entry.approved === true && entry.published === true && entry.quote.trim());
   if (!published.length) return '';
   return '<section id="testimonials" class="section soft"><div class="shell">' +
-    (relatedOnly ? '<h2>Related testimonial</h2>' : '<h2>What people say about working with Jeremiah.</h2>') +
+    (relatedOnly ? '<h2>Related testimonial</h2>' : '<h2>What clients and colleagues say.</h2>') +
     '<div class="testimonial-list">' + published.map(({name,role,organization,photo,quote,related}) =>
     '<figure class="testimonial"><blockquote>' + h(quote) + '</blockquote><figcaption>' +
     (photo ? '<img src="' + link(photo) + '" width="56" height="56" loading="lazy" alt="">' : '') +
@@ -67,15 +61,17 @@ export function renderTestimonials({sectionTitle, link, inline}, entries, relate
 
 export function renderArchitecture({sectionTitle, link, inline}, supporting = '') {
   const options = [
-    ['Enterprise ecosystem', 'Microsoft Fabric, OneLake, Fabric Lakehouse, Apache Spark, PySpark, MLflow, Fabric Data Factory, Power BI, Power Apps, Power Automate, Business Central integration and Azure services.'],
-    ['Open-source ecosystem', 'Python, R, SQL, Apache Spark, scikit-learn, MLflow, FastAPI, Docker, PostgreSQL and open-source analytical technologies such as Metabase, StyleBI and Grafana.'],
+    ['Enterprise ecosystem', ['Microsoft Fabric','OneLake','Fabric Lakehouse','Apache Spark','PySpark','MLflow','Fabric Data Factory','Power BI','Power Apps','Power Automate','Business Central integration','Azure services']],
+    ['Open-source ecosystem', ['Python','R','SQL','Apache Spark','scikit-learn','MLflow','FastAPI','Docker','PostgreSQL','Metabase','StyleBI','Grafana']],
     ['Additional visualization', 'Flourish for interactive storytelling and publication.']
   ];
   return '<section id="portfolio" class="section soft"><div class="shell"><div class="split architecture-layout"><div>' +
     sectionTitle('Technology options', 'The right architecture. Not just the familiar one.') +
     '<p>I select the architecture around your existing infrastructure, budget, governance requirements and business objectives. Delivery can combine enterprise and open-source tools where that fits your team and workloads.</p>' +
     inline('Explore selected work', link('work/')) + '</div><dl class="architecture-options">' +
-    options.map(([name, tools]) => '<div><dt>' + h(name) + '</dt><dd>' + h(tools) + '</dd></div>').join('') + '</dl></div>' + supporting + '</div></section>';
+    options.map(([name, tools], index) => '<div><dt>' + h(name) + '</dt><dd>' +
+      (index < 2 ? '<ul class="technology-list">' + tools.map(tool=>'<li>'+h(tool)+'</li>').join('') + '</ul>' : h(tools)) +
+      '</dd></div>').join('') + '</dl></div>' + supporting + '</div></section>';
 }
 
 export function renderConsultation({link, label, sectionTitle, inline}, {contact, expertise, formKey, commercial}) {
