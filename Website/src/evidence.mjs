@@ -68,7 +68,7 @@ function embedMarkup(helpers,config,fallback,compact) {
     external + '</div><p class="evidence-status" role="status" data-embed-status></p></div>';
 }
 
-export function renderProjectPreview(helpers,project,{flow,chart='',compact=false,includeWorkflow=true}={}) {
+export function renderProjectPreview(helpers,project,{flow,chart='',compact=false,includeWorkflow=true,interactiveEmbed=false}={}) {
   const config = projectEvidence(project);
   const report = renderSyntheticReport(project.slug);
   const story = project.caseStudy;
@@ -81,7 +81,7 @@ export function renderProjectPreview(helpers,project,{flow,chart='',compact=fals
   else if (kind === 'screenshot' || kind === 'redacted') content = '<div class="evidence-media" style="--evidence-ratio:' + aspect(config) + '">' + image(helpers,config.source,config.alt) + '</div>';
   else if (kind === 'embed') {
     const fallback = config.fallback ? '<div class="evidence-media">' + image(helpers,config.fallback.source,config.fallback.alt) + '</div>' : (defaultVisual() || workflow());
-    content = embedMarkup(helpers,config,fallback,compact);
+    content = embedMarkup(helpers,config,fallback,compact && !interactiveEmbed);
   } else if (kind === 'external') {
     content = (config.fallback ? '<div class="evidence-media">' + image(helpers,config.fallback.source,config.fallback.alt) + '</div>' : defaultVisual() || workflow()) +
       '<div class="evidence-actions"><a class="text-link" href="' + h(config.url) + '" target="_blank" rel="noopener">Open demonstration ↗</a></div>';

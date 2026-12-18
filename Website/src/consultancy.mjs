@@ -11,6 +11,9 @@ export function renderHero({link, label, action, inline}, expertise, brand) {
   }));
   const legend = services.map((item) => '<a class="orbit-legend-item" href="' + method + '#' + h(item.id) +
     '" data-discipline="' + h(item.id) + '"' + colors(item) + '><i aria-hidden="true"></i>' + h(item.name) + '</a>').join('');
+  const catalogue = '<details class="orbit-catalogue"><summary><span class="catalogue-show">Show all capabilities</span><span class="catalogue-hide">Hide capabilities</span><span aria-hidden="true"></span></summary><div class="orbit-catalogue-groups">' +
+    services.map(item => '<section><h3><a href="' + method + '#' + h(item.id) + '">' + h(item.name) + ' ↗</a></h3><ul>' +
+      item.services.map(service => '<li>' + h(service.name) + '</li>').join('') + '</ul></section>').join('') + '</div></details>';
   const path = (name) => link('media/hero/' + name);
   return '<section id="home" class="hero"><div class="shell hero-layout"><div class="hero-copy">' +
     label(brand.tagline) +
@@ -28,7 +31,7 @@ export function renderHero({link, label, action, inline}, expertise, brand) {
     '<button type="button" class="orbit-legend-item orbit-all" data-all aria-pressed="true" hidden>All disciplines</button>' + legend +
     '</div><button type="button" class="orbit-motion" data-orbit-motion aria-label="Pause orbit" title="Pause orbit" hidden><span aria-hidden="true">Ⅱ</span></button></div>' +
     '<div class="orbit-detail" aria-live="polite" id="orbit-detail"><p data-orbit-title>Five disciplines, one analytics ecosystem.</p><p data-orbit-description>Choose a discipline or select an orbiting service to explore what I build.</p>' +
-    '<div class="orbit-detail-actions"><a class="text-link" data-orbit-link href="' + method + '#expertise">Explore all capabilities <span aria-hidden="true">↗</span></a><a class="text-link" data-orbit-all-link href="' + method + '#expertise" hidden>All capabilities ↗</a></div></div></div>' +
+    '<div class="orbit-detail-actions"><a class="text-link" data-orbit-link href="' + method + '#expertise">Explore all capabilities <span aria-hidden="true">↗</span></a><a class="text-link" data-orbit-all-link href="' + method + '#expertise" hidden>All capabilities ↗</a>' + catalogue + '</div></div></div>' +
     '<script type="application/json" data-orbit-model>' + '{"settings":' + model + ',"disciplines":' + JSON.stringify(services).replaceAll('<', '\\u003c') + '}</script></div></div></section>';
 }
 

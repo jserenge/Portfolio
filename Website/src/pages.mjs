@@ -4,7 +4,7 @@ import {renderAppliedOverview, renderAppliedPage} from './applied-ml.mjs';
 import {renderAiOverview, renderAiPage} from './ai.mjs';
 import {renderChart} from './charts.mjs';
 import {renderTabset} from './tabset.mjs';
-import {renderProjectPreview, projectEvidenceLabel} from './evidence.mjs';
+import {renderProjectPreview} from './evidence.mjs';
 import {
   renderDemoAction, renderCredibility, renderSolutions, renderProblems,
   renderFounderAndDifferences, renderEngagement, renderCalculator, renderFaqPreview
@@ -45,13 +45,16 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   ];
   const nameParts = brand.name.split(' ');
   const surname = nameParts.pop();
-  const wordmark = (showRole = false) => '<a class="brand" aria-label="' + h(brand.name) + ' home" href="' + link() + '">' +
+  const wordmark = () => '<a class="brand" aria-label="' + h(brand.name) + ' | Data and AI, home" href="' + link() + '">' +
     '<span class="brand-copy"><strong>' + h(nameParts.join(' ')) + ' <span class="brand-surname">' + h(surname) +
-    '</span></strong>' + (showRole ? '<span>' + h(brand.role) + '</span>' : '') + '</span></a>';
-  function cta(solution) {
+    '</span></strong><span class="brand-focus"><span aria-hidden="true" class="brand-separator">|</span> Data and AI</span></span></a>';
+  const discovery = href => '<a class="icon-button discovery-action" href="' + href + '" aria-label="Start a discovery conversation" data-tooltip="Start a discovery conversation">' +
+    icon('<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM7 9h10M7 13h7"/>') + '<span>Start a conversation</span></a>';
+  function cta(solution, primary = false) {
     const interest = solution ? '&amp;solution=' + encodeURIComponent(solution) : '';
-    return '<section class="cta blueprint"><div class="shell cta-inner"><div>' + sectionTitle('Project enquiry', 'Let’s talk about what you need.') +
-      '<p>Tell me what you’re building, what’s slowing it down or what decision you need to make.</p></div><div class="cta-actions">' + action('Start a discovery conversation', enquiry + '?path=discovery' + interest, true) +
+    return '<section class="cta blueprint' + (primary ? '' : ' discovery-compact') + '"><div class="shell cta-inner"><div>' +
+      (primary ? sectionTitle('Project enquiry', 'Let’s talk about what you need.') + '<p>Tell me what you’re building, what’s slowing it down or what decision you need to make.</p>' : '<h2>Let’s discuss your project.</h2>') +
+      '</div><div class="cta-actions">' + (primary ? action('Start a discovery conversation', enquiry + '?path=discovery' + interest, true) : discovery(enquiry + '?path=discovery' + interest)) +
       inline('Share a project brief',enquiry + '?path=brief' + interest) + '</div></div></section>';
   }
   function header(active) {
@@ -72,7 +75,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
       '<button type="button" class="icon-button menu-toggle" aria-controls="nav-panel" aria-expanded="false" aria-label="Open navigation" hidden>' + menuIcon +
       '</button></div><div class="nav-scrim" data-menu-dismiss hidden></div></div><span class="page-progress" aria-hidden="true"></span></header>';
   }
-  const footer = '<footer class="site-footer"><div class="shell footer-inner"><div>' + wordmark(true) + '<p><strong>' + h(brand.tagline) + '</strong><br>' +
+  const footer = '<footer class="site-footer"><div class="shell footer-inner"><div>' + wordmark() + '<p><strong>' + h(brand.tagline) + '</strong><br>' +
     h(brand.description) + '<br>' + h(contact.location) + '</p></div><div class="footer-links">' +
     inline('GitHub', repo) + inline('LinkedIn', linkedIn) + downloadCv + '<a href="' + enquiry + '">Let’s talk</a><a href="' + link('faq/') + '">FAQ</a></div></div></footer>';
   const pageIntro = (eyebrow, title, description) => '<section class="page-intro"><div class="shell intro-grid"><div>' +
@@ -89,27 +92,37 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
       '</div></div><dl>' + facts.map(([term, description]) => '<div><dt>' + h(term) + '</dt><dd>' + h(description) + '</dd></div>').join('') + '</dl>';
   }
 
-  const helpers = {link, label, action, inline, sectionTitle};
+  const helpers = {link, label, action, inline, sectionTitle, discovery};
   const hero = renderHero(helpers, expertise, brand);
   const disciplines = renderExpertise(helpers, expertise);
   const appliedProjects = appliedMl.featured.map(slug => projects.find(project => project.slug === slug));
-  const selected = [
-    ['enterprise-data-pipeline','Data engineering'],['loan-portfolio-dashboard','Business intelligence'],
-    ['predictive-sales-forecasting','Machine learning'],['ai-customer-support','AI & automation']
-  ];
-  const selectedWork = '<div class="selected-work" id="featured-work"><div class="selected-heading"><h2>Selected work</h2>' +
-    inline('Explore all ' + projects.length + ' projects',link('work/')) + '</div><div class="selected-grid">' +
-    selected.map(([slug,area])=>{
+  const disciplineNames = {discover:'Discovery',engineer:'Data engineering',analyse:'Business intelligence',predict:'Machine learning',automate:'AI & automation',research:'Research'};
+  const primaryDiscipline = project => project.catalogue.engagement === 'research' ? 'research' : project.filters[0];
+  const featuredProjects = ['tender-radar','loan-portfolio-dashboard','production-credit-scoring',
+    'student-course-recommendation','predictive-sales-forecasting','ai-customer-support'];
+  const featuredSet = new Set(featuredProjects);
+  const number = index => String(index + 1).padStart(2,'0');
+  const preview = (project,scope) => renderProjectPreview(helpers,project,{flow,compact:true,interactiveEmbed:scope==='featured',
+    chart:project.chart ? renderChart(appliedMl.charts[project.chart],project.slug+'-'+scope,{compact:true}) : ''});
+  function featuredPanel(project) {
+    return '<article class="featured-panel"><div class="featured-intro">' + label(disciplineNames[primaryDiscipline(project)]) +
+      '<h3>' + h(project.title) + '</h3><p>' + h(project.summary) + '</p></div><div class="featured-media">' +
+      preview(project,'featured') + '</div><div class="featured-panel-footer"><p class="tech">' +
+      h(project.stack.slice(0,3).join(' / ')) + '</p>' + inline('Read case study',link('work/'+project.slug+'/')) + '</div></article>';
+  }
+  const selectedWork = '<div class="selected-work" id="featured-work" data-feature-explorer><div class="selected-heading"><h2>Selected work</h2>' +
+    inline('Explore all ' + projects.length + ' projects',link('work/')) + '</div><div class="featured-explorer"><nav class="featured-index" aria-label="Select a featured project">' +
+    featuredProjects.map((slug,index)=>{
       const project=catalogue.get(slug);
-      const destination=link('work/'+slug+'/');
-      const visual=renderProjectPreview(helpers,project,{flow,compact:true,
-        chart:project.chart?renderChart(appliedMl.charts[project.chart],slug+'-home',{compact:true}):''});
-      return '<article class="selected-card"><div class="selected-copy">' + label(area) + '<h3><a href="' +
-        destination + '">' + h(project.title) + ' <span class="selected-arrow" aria-hidden="true">↗</span></a></h3></div>' +
-        '<details class="selected-preview" data-responsive-preview><summary>View evidence <span aria-hidden="true"></span></summary>' +
-        '<p class="selected-summary">' + h(project.summary) + '</p>' + visual + '</details></article>';
-    }).join('')+'</div></div>';
-  const appliedOverview = renderAppliedOverview(helpers, appliedProjects, selectedWork, new Set(selected.map(([slug])=>slug)));
+      return '<a class="featured-option" href="' + link('work/'+slug+'/') + '" data-feature-select="' + h(slug) + '"' +
+        (index===0?' aria-current="true"':'') + '><span class="feature-number">' + number(index) + '</span><span><strong>' + h(project.title) +
+        '</strong><small>' + h(disciplineNames[primaryDiscipline(project)]) + '</small></span><span class="feature-arrow" aria-hidden="true">↗</span></a>';
+    }).join('') + '</nav><label class="featured-mobile-picker" hidden><span>Choose a featured project</span><select data-feature-picker aria-controls="featured-preview">' +
+    featuredProjects.map((slug,index)=>'<option value="'+h(slug)+'">'+number(index)+' · '+h(catalogue.get(slug).title)+'</option>').join('') +
+    '</select></label><div class="featured-display"><p class="sr-only" role="status" data-feature-status></p><div id="featured-preview" data-feature-panel>' + featuredPanel(catalogue.get(featuredProjects[0])) + '</div>' +
+    featuredProjects.map(slug=>'<template data-feature-template="'+h(slug)+'">'+featuredPanel(catalogue.get(slug))+'</template>').join('') +
+    '</div></div></div>';
+  const appliedOverview = renderAppliedOverview(helpers, appliedProjects, selectedWork, featuredSet);
   const appliedPage = renderAppliedPage(helpers, appliedProjects, appliedMl);
   const lifecycle = '<section id="process" class="section"><div class="shell">' + sectionTitle('Data lifecycle', 'From raw ingestion to operational action.') +
     renderTabset('stage', 'Data lifecycle stages', expertise.lifecycle, stagePanel) +
@@ -118,46 +131,40 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   const endorsements = renderTestimonials(helpers, testimonials);
   const methodHashes = ['expertise','process','forecast',...expertise.disciplines.map(item => item.id)];
   const legacyMethods = '<span hidden data-legacy-method="' + link('method/') + '" data-method-hashes="' + h(methodHashes.join(' ')) + '"></span>';
-  const homepage = hero + legacyMethods + renderCredibility(helpers,clientExperience) + renderProblems(helpers,commercial.problems) +
+  const homepage = hero + legacyMethods + renderProblems(helpers,commercial.problems) +
     renderSolutions(helpers,commercial,catalogue) +
     appliedOverview + renderFounderAndDifferences(helpers,commercial,contact,catalogue) + endorsements +
-    renderArchitecture(helpers, renderAiOverview(helpers)) + renderEngagement(helpers,commercial) + renderCalculator(helpers) + renderFaqPreview(helpers,faq) + '<div id="contact">' + cta() + '</div>';
+    renderArchitecture(helpers, renderAiOverview(helpers)) + renderEngagement(helpers,commercial) + renderCalculator(helpers) + renderFaqPreview(helpers,faq) + renderCredibility(helpers,clientExperience) + '<div id="contact">' + cta(undefined,true) + '</div>';
   const methodPage = pageIntro('Expertise','How the work fits together.','Explore the five disciplines, the technical data lifecycle and the tools behind my projects.') + disciplines + lifecycle + ecosystem + cta();
-  const featuredProjects = ['tender-radar', 'loan-portfolio-dashboard', 'sales-analytics-dashboard',
-    'production-credit-scoring', 'student-course-recommendation', 'predictive-sales-forecasting'];
-  const featuredSet = new Set(featuredProjects);
-  function projectRow(project,compact = false) {
+  function projectRow(project,index) {
     const destination = link('work/' + project.slug + '/');
     const tags = project.catalogue;
-    const chart = project.chart ? renderChart(appliedMl.charts[project.chart], project.slug + '-gallery', {compact:true}) : '';
-    const visual = renderProjectPreview(helpers,project,{flow,chart,compact:true});
-    const info = '<div class="project-copy"><div class="row-meta">' + label(archiveGroups.stage[tags.engagement]) + label(archiveGroups.industry[tags.industry]) +
-      '</div><h3><a href="' + destination + '">' + h(project.title) + '</a></h3><p>' + h(project.summary) + '</p></div>';
-    const evidence = compact ? '' : '<div class="project-visual">' + visual + '</div>';
-    const disclosure = compact ? '<details class="gallery-preview-toggle"><summary>' + h(projectEvidenceLabel(project)) +
-      '<span aria-hidden="true"></span></summary><div class="project-visual"><template data-evidence-preview>' + visual + '</template><noscript><p>Open the case study to view this evidence.</p></noscript></div></details>' : '';
-    return '<article class="project-row' + (compact?' archive-row':'') + '" data-project data-categories="' + h(project.filters.join(' ')) +
+    const categories = [...project.filters,...(tags.engagement==='research'?['research']:[])];
+    return '<article class="project-index-row" data-project data-categories="' + h(categories.join(' ')) +
       '" data-industry="' + h(tags.industry) + '" data-problem="' + h(tags.problem.join(' ')) +
       '" data-solution="' + h(tags.solutions.join(' ')) + '" data-engagement="' + h(tags.engagement) + '">' +
-      info + evidence + '<div class="project-bottom"><p class="tech">' + h(project.stack.slice(0,3).join(' / ')) +
-      '</p>' + inline('Read case study',destination) + renderDemoAction(helpers,project.demo) + disclosure + '</div></article>';
+      '<a class="project-index-link" href="' + destination + '"><span class="project-index-number">' + number(index) + '</span>' +
+      '<h2>' + h(project.title) + '</h2><span class="project-index-discipline">' + h(disciplineNames[primaryDiscipline(project)]) +
+      '</span><span class="project-index-meta">' + h(archiveGroups.stage[tags.engagement]) + ' · ' + h(archiveGroups.industry[tags.industry]) +
+      '</span><span class="project-index-arrow" aria-hidden="true">↗</span></a>' +
+      '<details class="gallery-preview-toggle" name="project-evidence"><summary aria-label="Preview ' + h(project.title) + '">Preview<span aria-hidden="true"></span></summary>' +
+      '<div class="project-index-evidence"><p>' + h(project.summary) + '</p><p class="tech">' + h(project.stack.slice(0,3).join(' / ')) + '</p>' +
+      '<template data-evidence-preview>' + preview(project,'gallery') + '</template><noscript><p>Open the case study to view this evidence.</p></noscript>' +
+      renderDemoAction(helpers,project.demo) + '</div></details></article>';
   }
+  const orderedProjects = [...featuredProjects.map(slug=>catalogue.get(slug)),...projects.filter(project=>!featuredSet.has(project.slug))];
   const archiveSelect = (name,title,options) => '<label>' + h(title) + '<select data-archive-filter="' + name +
     '"><option value="">All</option>' + Object.entries(options).map(([key,value]) => '<option value="' + h(key) + '">' + h(value) + '</option>').join('') + '</select></label>';
-  const projectSection = (title, copy, items, compact=false) => '<section class="project-group' + (compact?' project-group-archive':'') + '" data-project-section><div class="project-group-heading"><h2>' +
-    h(title) + '</h2>' + (copy ? '<p>' + h(copy) + '</p>' : '') + '</div><div class="project-list">' + items.map(project=>projectRow(project,compact)).join('') + '</div></section>';
-  const work = '<div class="work-intro">' + pageIntro('Selected Work','Find work like yours.','Explore projects in reporting, data platforms, machine learning and automation. Each case describes the business problem, approach and available evidence.') + '</div>' +
-    '<div class="filters gallery-filters" id="project-results"><div class="shell filter-inner"><div class="filter-buttons" role="group" aria-label="Filter projects by discipline"><button type="button" data-filter="all" aria-pressed="true">All disciplines</button>' +
-    expertise.disciplines.map(item => '<button type="button" data-filter="' + h(item.id) + '" aria-pressed="false">' + h(item.name) + '</button>').join('') +
-    '</div><div class="gallery-industry">' + archiveSelect('industry','Industry',archiveGroups.industry) + '</div>' +
+  const work = '<div class="work-intro">' + pageIntro('Selected work','Find work like yours.','Explore projects in reporting, data platforms, machine learning and automation. Each case describes the business problem, approach and available evidence.') + '</div>' +
+    '<div class="filters gallery-filters" id="project-results"><div class="shell filter-inner"><div class="filter-buttons" role="group" aria-label="Filter projects by discipline"><button type="button" data-filter="all" aria-pressed="true">All projects</button>' +
+    ['engineer','analyse','predict','automate','research'].map(id => '<button type="button" data-filter="' + id + '" aria-pressed="false">' + h(disciplineNames[id]) + '</button>').join('') +
+    '<button type="button" data-filter="discover" aria-pressed="false" hidden>Discovery</button></div><div class="gallery-industry">' + archiveSelect('industry','Industry',archiveGroups.industry) + '</div>' +
     '<div hidden>' + archiveSelect('solution','Solution',Object.fromEntries([...commercial.solutions,...commercial.specialties].map(item=>[item.id,item.title]))) +
     archiveSelect('problem','Business problem',archiveGroups.problem) + archiveSelect('engagement','Type of work',archiveGroups.stage) + '</div>' +
     '<div class="gallery-filter-status"><p class="archive-count" role="status" data-project-count>' + projects.length +
     ' projects shown</p><button type="button" class="filter-reset" data-reset-filters hidden>Clear filters</button></div></div></div>' +
-    '<section class="section soft project-gallery" aria-label="Project catalogue"><div class="shell"><p data-no-results hidden>Try clearing a filter to see more projects.</p>' +
-    projectSection('Featured projects','',featuredProjects.map(slug => catalogue.get(slug)).filter(Boolean)) +
-    projectSection('More projects','Explore the rest of my client work, independent projects and analytical examples.',projects.filter(project=>!featuredSet.has(project.slug)),true) +
-    '</div></section>' + cta();
+    '<section class="section project-index" aria-label="Project catalogue"><div class="shell"><p data-no-results hidden>Try clearing a filter to see more projects.</p>' +
+    '<div data-project-section class="project-index-list">' + orderedProjects.map(projectRow).join('') + '</div></div></section>' + cta();
   function projectPage(project) {
     const evidence = project.links.map(({label: text, path, url}) => inline(text, path ? link(path) : h(url))).join('');
     const tags = project.stack.map(badge).join('');

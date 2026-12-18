@@ -96,6 +96,8 @@ export function mountOrbit(root) {
     probeDescription.textContent=widest('description');
     probe.querySelector('[data-orbit-link]').firstChild.textContent=widest('link');
     probe.querySelector('[data-orbit-all-link]').hidden=false;
+    const catalogueProbe=probe.querySelector('.orbit-catalogue');
+    if(catalogueProbe){catalogueProbe.open=false;catalogueProbe.querySelector('.orbit-catalogue-groups').remove();}
     detail.parentElement.append(probe);
     const height=probe.offsetHeight;
     probe.remove();

@@ -11,7 +11,7 @@ export function renderCredibility(helpers, experience) {
 }
 
 export function renderSolutions(helpers, commercial, projects, full = false) {
-  const {link,inline,action} = helpers;
+  const {link,inline,discovery} = helpers;
   const cards = commercial.solutions.map(solution => {
     const caseLinks = solution.projects.map(slug => inline(projects.get(slug).title,workPath(helpers,slug))).join('');
     const contact = link('lets-talk/') + '?path=discovery&amp;solution=' + encodeURIComponent(solution.id);
@@ -21,12 +21,12 @@ export function renderSolutions(helpers, commercial, projects, full = false) {
       '<p class="solution-build"><strong>What I build</strong> ' + h(solution.build) + '</p>' +
       (full ? '<p>' + h(solution.audience) + '</p><ul>' + solution.deliverables.map(item => '<li>' + h(item) + '</li>').join('') +
         '</ul><p>' + h(solution.value) + '</p><div class="solution-proof"><h3>Relevant work</h3>' + caseLinks +
-        '</div><div class="actions">' + action('Discuss this solution',contact,true) + '</div>' :
+        '</div><div class="actions">' + discovery(contact) + '</div>' :
         '<div class="actions">' + inline('Explore this solution',link('solutions/') + '#' + solution.id) + '</div>') + '</article>';
   }).join('');
   const support = full ?
     '<div class="solution-support" id="support"><h2>Ongoing support</h2><p>Arrange monitoring, maintenance, documentation and training around the system your team uses.</p>' +
-    inline('Discuss ongoing support',link('lets-talk/') + '?path=discovery&amp;solution=support') + '</div>' :
+    discovery(link('lets-talk/') + '?path=discovery&amp;solution=support') + '</div>' :
     '<p class="solution-support" id="support">Ongoing monitoring, maintenance and training can be agreed with any project.</p>';
   return '<section id="solutions" class="section services"><div class="shell">' +
     (full ? '<div class="commercial-heading"><h1>What I deliver.</h1><p>Start with the outcome your team needs. The scope and choice of enterprise, open-source or hybrid tools depend on your data, team and budget.</p></div>' :
@@ -81,7 +81,7 @@ export function renderCalculator(helpers) {
   return '<section class="section soft" id="value-calculator"><div class="shell commercial-split"><div class="calculator-intro">' +
     '<h2>What is manual reporting costing your team?</h2><p>Change the assumptions to estimate the staff time you could recover through automation. The example uses 52 weeks and values time at the hourly cost you enter.</p>' +
     '<p>Figures illustrate labour capacity. Cash savings depend on how your business uses the time recovered.</p>' +
-    '<div class="actions">' + helpers.action('Discuss your numbers',helpers.link('lets-talk/') + '?path=discovery',true) + '</div></div>' +
+    '<div class="actions">' + helpers.discovery(helpers.link('lets-talk/') + '?path=discovery') + '</div></div>' +
     '<form class="calculator" data-calculator><div class="calculator-fields"><label><span>Currency</span><select name="currency">' +
     ['KES','USD','EUR','GBP','ZAR'].map(code => '<option>' + code + '</option>').join('') + '</select></label>' +
     field('cycles','Report runs per week',0,1000,1,5) + field('hours','Staff hours per run',0,1000,.25,2) +

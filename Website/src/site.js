@@ -136,12 +136,12 @@ if(!reduceMotion.matches && window.IntersectionObserver){
       }
     }
   },{threshold:.16});
-  for(const element of document.querySelectorAll('.solution-card,.selected-card,.project-group:not(.project-group-archive) .project-row'))reveal.observe(element);
+  for(const element of document.querySelectorAll('.solution-card,.featured-explorer'))reveal.observe(element);
 }
 if(hoverPointer.matches&&!reduceMotion.matches){
   let spotlightFrame=0,point,activeCard;
   document.addEventListener('pointermove',event=>{
-    const card=event.target.closest('.selected-card,.project-row');
+    const card=event.target.closest('.project-index-row,.featured-option');
     if(!card)return;
     activeCard=card;point={x:event.clientX,y:event.clientY};
     if(!spotlightFrame)spotlightFrame=requestAnimationFrame(()=>{
@@ -165,7 +165,10 @@ function setFilter(key, writeUrl = false) {
   const filter = filters.find(button => button.dataset.filter === key) ?? filters[0];
   if (!filter) return;
   const active = filter.dataset.filter;
-  for (const button of filters) button.setAttribute('aria-pressed', String(button === filter));
+  for (const button of filters) {
+    button.setAttribute('aria-pressed', String(button === filter));
+    if (button.dataset.filter === 'discover') button.hidden = button !== filter;
+  }
   let visible = 0;
   for (const project of projects) {
     const wasHidden=project.hidden;
@@ -268,8 +271,6 @@ for (const tabset of document.querySelectorAll('[data-tabset]')) {
   });
 }
 
-// Keep evidence visible by default on desktop and compact on smaller screens.
-if(!matchMedia('(max-width:650px)').matches)for(const details of document.querySelectorAll('[data-responsive-preview]'))details.open=true;
 for(const details of document.querySelectorAll('.gallery-preview-toggle')){
   details.addEventListener('toggle',()=>{
     if(!details.open)return;
@@ -277,7 +278,8 @@ for(const details of document.querySelectorAll('.gallery-preview-toggle')){
     if(template)template.replaceWith(template.content.cloneNode(true));
   });
 }
-for(const embed of document.querySelectorAll('[data-project-embed]')){
+function mountProjectEmbeds(root) {
+ for(const embed of root.querySelectorAll('[data-project-embed]')){
   const toggle=embed.querySelector('[data-embed-toggle]');
   const fallback=embed.querySelector('[data-embed-fallback]');
   const status=embed.querySelector('[data-embed-status]');
@@ -292,6 +294,55 @@ for(const embed of document.querySelectorAll('[data-project-embed]')){
     media.append(frame);fallback.after(media);fallback.hidden=true;
     toggle.textContent='Return to preview';status.textContent='If the embedded application is unavailable, open the full report or return to the preview.';
     frame.addEventListener('error',()=>{media?.remove();media=undefined;fallback.hidden=false;toggle.textContent='Load interactive preview';status.textContent='The embedded application could not be loaded.'},{once:true});
+  });
+ }
+}
+mountProjectEmbeds(document);
+
+const explorer=document.querySelector('[data-feature-explorer]');
+if(explorer){
+  const options=[...explorer.querySelectorAll('[data-feature-select]')];
+  const templates=new Map([...explorer.querySelectorAll('[data-feature-template]')].map(template=>[template.dataset.featureTemplate,template]));
+  const panel=explorer.querySelector('[data-feature-panel]');
+  const status=explorer.querySelector('[data-feature-status]');
+  const picker=explorer.querySelector('[data-feature-picker]');
+  picker.parentElement.hidden=false;
+  explorer.classList.add('feature-enhanced');
+  picker.addEventListener('change',()=>selectProject(options.findIndex(option=>option.dataset.featureSelect===picker.value)));
+  let active=0;
+  function selectProject(index,focus=false){
+    if(index!==active){
+      const option=options[index];
+      panel.replaceChildren(templates.get(option.dataset.featureSelect).content.cloneNode(true));
+      mountProjectEmbeds(panel);
+      options.forEach((item,position)=>{
+        const selected=position===index;
+        item.setAttribute('aria-pressed',String(selected));
+        if(selected)item.setAttribute('aria-current','true');else item.removeAttribute('aria-current');
+      });
+      active=index;
+      picker.value=option.dataset.featureSelect;
+      status.textContent=option.querySelector('strong').textContent+' preview selected.';
+      if(!reduceMotion.matches)panel.animate([{opacity:.65},{opacity:1}],{duration:180});
+    }
+    if(focus)options[index].focus({preventScroll:true});
+  }
+  options.forEach((option,index)=>{
+    option.setAttribute('role','button');
+    option.setAttribute('aria-pressed',String(index===active));
+    option.setAttribute('aria-controls',panel.id);
+    option.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();selectProject(index);
+    });
+    option.addEventListener('keydown',event=>{
+      const direction={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[event.key];
+      if(event.key===' '){event.preventDefault();selectProject(index);return}
+      if(!direction&&event.key!=='Home'&&event.key!=='End')return;
+      event.preventDefault();
+      const next=event.key==='Home'?0:event.key==='End'?options.length-1:(index+direction+options.length)%options.length;
+      selectProject(next,true);
+    });
   });
 }
 
