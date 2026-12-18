@@ -41,7 +41,8 @@ export function mountOrbit(root) {
   const motion = root.querySelector('[data-orbit-motion]');
   const legend = [...root.querySelectorAll('[data-discipline]')];
   const all = root.querySelector('[data-all]');
-  const title = root.querySelector('[data-orbit-title]');
+  const detail = root.querySelector('.orbit-detail');
+  const title = detail.querySelector('[data-orbit-title]');
   const description = root.querySelector('[data-orbit-description]');
   const detailLink = root.querySelector('[data-orbit-link]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,13 +54,49 @@ export function mountOrbit(root) {
   let queue = catalogue, cursor = 0, paused = false, visible = false;
   let width = 0, height = 0, unit = 0, dpr = 1, robotBox, frame = 0, last = 0, dark = false;
 
+  function detailCopy(discipline, service) {
+    return {
+      title: service?.name ?? discipline?.question ?? 'Five disciplines, one analytics ecosystem.',
+      description: service?.description ?? discipline?.description ?? 'Choose a discipline or select an orbiting service to explore what I build.',
+      link: discipline ? 'Explore ' + discipline.name.toLowerCase() + ' capabilities ' : 'Explore all capabilities '
+    };
+  }
+
   function showDetails(discipline, service) {
-    title.textContent = service?.name ?? discipline?.question ?? 'Five disciplines, one analytics ecosystem.';
-    description.textContent = service?.description ?? discipline?.description ?? '';
-    description.hidden = !description.textContent;
-    const destination = discipline ? '#' + discipline.id : '#expertise';
-    detailLink.href = (root.dataset.methodUrl ?? '') + destination;
-    detailLink.firstChild.textContent = discipline ? 'Explore ' + discipline.name.toLowerCase() + ' capabilities ' : 'Explore all capabilities ';
+    const copy = detailCopy(discipline, service);
+    title.textContent = copy.title;
+    description.textContent = copy.description;
+    description.hidden = false;
+    detailLink.href = (root.dataset.methodUrl ?? '') + (discipline ? '#' + discipline.id : '#expertise');
+    detailLink.firstChild.textContent = copy.link;
+  }
+
+  // Measure the longest detail at this width, so controls never move the
+  // sections below the hero when a discipline or individual service is selected.
+  function reserveDetailSpace() {
+    const probe = detail.cloneNode(true);
+    probe.removeAttribute('id');
+    probe.setAttribute('aria-hidden','true');
+    Object.assign(probe.style, {
+      position:'absolute', visibility:'hidden', pointerEvents:'none',
+      width:detail.clientWidth + 'px', minHeight:'0', height:'auto'
+    });
+    detail.parentElement.append(probe);
+    const probeTitle = probe.querySelector('[data-orbit-title]');
+    const probeDescription = probe.querySelector('[data-orbit-description]');
+    const probeLink = probe.querySelector('[data-orbit-link]');
+    probeDescription.hidden = false;
+    const copies = [detailCopy(), ...disciplines.map(item=>detailCopy(item)),
+      ...catalogue.map(({discipline,service})=>detailCopy(discipline,service))];
+    let maxHeight = 0;
+    for (const copy of copies) {
+      probeTitle.textContent = copy.title;
+      probeDescription.textContent = copy.description;
+      probeLink.firstChild.textContent = copy.link;
+      maxHeight = Math.max(maxHeight, probe.offsetHeight);
+    }
+    probe.remove();
+    detail.style.minHeight = Math.ceil(maxHeight + 2) + 'px';
   }
 
   function nextService(slot) {
@@ -153,6 +190,7 @@ export function mountOrbit(root) {
       }));
     }
     robotBox = {width:robot.offsetWidth,height:robot.offsetHeight};
+    reserveDetailSpace();
     update();
   }
 
@@ -197,6 +235,12 @@ export function mountOrbit(root) {
     const boxes = [];
     const face = {left:width / 2 - robotBox.width * .135, right:width / 2 + robotBox.width * .13,
       top:height * .49 - robotBox.height * .52, bottom:height * .49 - robotBox.height * .20};
+    // A rear label may orbit through the robot's silhouette. Suppress it
+    // while its text would be obstructed, then reveal it as it clears the body.
+    const imageRatio = robot.naturalWidth && robot.naturalHeight ? robot.naturalWidth / robot.naturalHeight : 1094 / 1438;
+    const imageWidth = Math.min(robotBox.width, robotBox.height * imageRatio);
+    const body = {left:width/2-imageWidth*.135,right:width/2+imageWidth*.135,
+      top:height*.50-robotBox.height*.18,bottom:height*.50+robotBox.height*.49};
     const positions = slots.map(slot => {
       const radius = settings.radii[slot.ring] * unit;
       const oldAngle = slot.angle;
@@ -204,7 +248,7 @@ export function mountOrbit(root) {
         Math.sqrt(settings.radii[0] / settings.radii[slot.ring])) % TURN;
       if (slot.angle < oldAngle) assign(slot, nextService(slot));
       const q = project(slot.angle, radius, slot.lift * width / 630);
-      const sizing = Math.max(.82, Math.min(1.04, .93 - q.depth / radius * .12));
+      const sizing = Math.max(.9, Math.min(1.04, .96 - q.depth / radius * .08));
       const halfWidth = slot.labelWidth * sizing / 2;
       const halfHeight = slot.labelHeight * sizing / 2;
       return {slot, q, sizing, box:{left:q.x-halfWidth, right:q.x+halfWidth, top:q.y-halfHeight, bottom:q.y+halfHeight}};
@@ -219,17 +263,17 @@ export function mountOrbit(root) {
       const dim = selected && selected !== slot.entry.discipline;
       const front = q.depth < 0;
       const inFrame = box.left > 1 && box.right < width - 1 && box.top > 1 && box.bottom < height - 1;
-      const show = inFrame && !overlap(box,face,2) && !boxes.some(other => overlap(box,other));
+      const show = inFrame && !overlap(box,face,2) && (front || !overlap(box,body,2)) && !boxes.some(other => overlap(box,other));
       if (show) boxes.push(box);
       const approachingSwap = slot.angle < .13 || slot.angle > TURN - .13;
       button.style.transform = 'translate3d(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + sizing.toFixed(3) + ')';
       button.style.zIndex = slot === focused ? 40 : front ? 30 - Math.round(q.depth / width * 10) : 4 + slot.ring;
       const fade = approachingSwap && !paused && !reduced.matches ? .72 : 1;
-      button.style.opacity = show ? String(slot === focused ? 1 : (dim ? .27 : front ? 1 : .79) * fade) : '0';
+      button.style.opacity = show ? String(slot === focused ? 1 : (dim ? .27 : front ? 1 : .94) * fade) : '0';
       button.dataset.layer = front ? 'front' : 'back';
       button.dataset.shown = String(show);
       button.tabIndex = show && !dim ? 0 : -1;
-      if (show) button.removeAttribute('aria-hidden');
+      if (show && !dim) button.removeAttribute('aria-hidden');
       else button.setAttribute('aria-hidden','true');
     }
   }
@@ -297,6 +341,7 @@ export function mountOrbit(root) {
   document.fonts.ready.then(() => {
     if (signal.aborted) return;
     slots.forEach(slot => { slot.labelWidth = slot.button.offsetWidth; slot.labelHeight = slot.button.offsetHeight; });
+    reserveDetailSpace();
     update();
   });
   const intersection = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }, {threshold:.07});

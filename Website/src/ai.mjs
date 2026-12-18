@@ -8,9 +8,9 @@ const stages = [
 ];
 
 export function renderAiOverview({link, inline}) {
-  return '<section class="section soft" id="ai"><div class="shell commercial-split"><h2>AI, in the right order.</h2><div>' +
+  return '<section class="technical-ai commercial-split" id="ai"><h3>AI, in the right order.</h3><div>' +
     '<p>Start with a task your team needs help with. Use a focused pilot to check whether AI helps and where people need to stay involved.</p>' +
-    '<div class="actions ai-overview-actions">' + inline('Explore AI adoption',link('ai/')) + '</div></div></div></section>';
+    '<div class="actions ai-overview-actions">' + inline('Explore AI adoption',link('ai/')) + '</div></div></section>';
 }
 
 export function renderAiPage({link, inline, sectionTitle}, pageIntro) {

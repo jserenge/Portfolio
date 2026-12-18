@@ -52,8 +52,8 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   function cta(solution) {
     const interest = solution ? '&amp;solution=' + encodeURIComponent(solution) : '';
     return '<section class="cta blueprint"><div class="shell cta-inner"><div>' + sectionTitle('Project enquiry', 'Let’s talk about what you need.') +
-      '<p>Tell me what you’re building, what’s slowing it down or what decision you need to make.</p></div>' + action('Start a discovery conversation', enquiry + '?path=discovery' + interest, true) +
-      inline('Share a project brief',enquiry + '?path=brief' + interest) + '</div></section>';
+      '<p>Tell me what you’re building, what’s slowing it down or what decision you need to make.</p></div><div class="cta-actions">' + action('Start a discovery conversation', enquiry + '?path=discovery' + interest, true) +
+      inline('Share a project brief',enquiry + '?path=brief' + interest) + '</div></div></section>';
   }
   function header(active) {
     const navLink = ([key, title, href]) => '<a data-nav="' + key + '" href="' + href + '"' +
@@ -72,7 +72,7 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   }
   const footer = '<footer class="site-footer"><div class="shell footer-inner"><div>' + wordmark(true) + '<p><strong>' + h(brand.tagline) + '</strong><br>' +
     h(brand.description) + '<br>' + h(contact.location) + '</p></div><div class="footer-links">' +
-    inline('GitHub', repo) + inline('LinkedIn', linkedIn) + downloadCv + '<a href="' + link('faq/') + '">FAQ</a></div></div></footer>';
+    inline('GitHub', repo) + inline('LinkedIn', linkedIn) + downloadCv + '<a href="' + enquiry + '">Let’s talk</a><a href="' + link('faq/') + '">FAQ</a></div></div></footer>';
   const pageIntro = (eyebrow, title, description) => '<section class="page-intro"><div class="shell intro-grid"><div>' +
     label(eyebrow) + '<h1>' + h(title) + '</h1></div><p>' + h(description) + '</p></div></section>';
 
@@ -102,8 +102,8 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   const legacyMethods = '<span hidden data-legacy-method="' + link('method/') + '" data-method-hashes="' + h(methodHashes.join(' ')) + '"></span>';
   const homepage = hero + legacyMethods + renderCredibility(helpers,clientExperience) + renderProblems(helpers,commercial.problems) +
     renderSolutions(helpers,commercial,catalogue) +
-    renderFounderAndDifferences(helpers,commercial,contact,catalogue) + appliedOverview + ecosystem + renderAiOverview(helpers) +
-    renderEngagement(helpers,commercial) + endorsements + renderCalculator(helpers) + renderFaqPreview(helpers,faq) + '<div id="contact">' + cta() + '</div>';
+    appliedOverview + renderFounderAndDifferences(helpers,commercial,contact,catalogue) + endorsements +
+    renderArchitecture(helpers, renderAiOverview(helpers)) + renderEngagement(helpers,commercial) + renderCalculator(helpers) + renderFaqPreview(helpers,faq) + '<div id="contact">' + cta() + '</div>';
   const methodPage = pageIntro('Expertise','How the work fits together.','Explore the five disciplines, the technical data lifecycle and the tools behind my projects.') + disciplines + lifecycle + ecosystem + cta();
   const featuredProjects = ['tender-radar', 'loan-portfolio-dashboard', 'sales-analytics-dashboard',
     'production-credit-scoring', 'student-course-recommendation', 'predictive-sales-forecasting'];

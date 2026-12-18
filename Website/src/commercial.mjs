@@ -44,7 +44,12 @@ export function renderSolutions(helpers, commercial, projects, full = false) {
 export function renderProblems(helpers, problems) {
   return '<section class="section soft" id="business-problems"><div class="shell commercial-split"><div>' +
     helpers.sectionTitle('Business problems', 'Where is your data getting in the way?') + '</div><dl class="problem-list">' +
-    problems.map(([title,description]) => '<div><dt>' + h(title) + '</dt><dd>' + h(description) + '</dd></div>').join('') +
+    problems.map(([title,description], index) => {
+      const destinations = ['platforms','reporting','machine-learning','about'];
+      const labels = ['Unified data','Automated reporting','Predictive analytics','Ownership'];
+      return '<div><dt>' + h(title) + '</dt><dd>' + h(description) + '<div class="problem-action">' +
+        helpers.inline(labels[index], '#' + destinations[index]) + '</div></dd></div>';
+    }).join('') +
     '</dl></div></section>';
 }
 
@@ -99,13 +104,13 @@ export function renderIndustryExamples(helpers, industries, projects) {
 
 export function renderFounderAndDifferences(helpers, commercial, contact, projects) {
   const {link,inline} = helpers;
-  return '<section class="section soft" id="about"><div class="shell commercial-split"><div class="founder-story">' +
-    '<h2>Enterprise thinking. Direct accountability.</h2>' +
-    '<p class="founder-origin">You work directly with me, <strong>' + h(contact.name) + '</strong>, from the first discussion through delivery and handover.</p>' +
+  return '<section class="section" id="about"><div class="shell about-layout"><div class="founder-story commercial-split">' +
+    '<h2>Enterprise thinking. Direct accountability.</h2><div>' +
+    '<p class="founder-origin">You work directly with me, <strong>' + h(commercial.brand.name) + '</strong>, from the first discussion through delivery and handover.</p>' +
     '<div class="actions">' + inline('Career journey',link('career/')) + '<a class="text-link" href="' + link(contact.cv) + '" download>Download CV</a>' +
-    '</div></div><div class="difference-list">' + commercial.differentiators.map(([title,copy,slug]) =>
+    '</div></div></div><div class="difference-list">' + commercial.differentiators.map(([title,copy,slug]) =>
       '<article><h3>' + h(title) + '</h3><p>' + h(copy) + '</p>' +
-      inline(projects.get(slug).title,workPath(helpers,slug)) + '</article>').join('') + '</div></div></section>';
+      '<div class="difference-evidence"><span>Related example</span>' + inline(projects.get(slug).title,workPath(helpers,slug)) + '</div></article>').join('') + '</div></div></section>';
 }
 
 export function renderEngagement(helpers, {engagementModels, engagement}) {

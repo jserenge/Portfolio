@@ -27,7 +27,7 @@ export function renderHero({link, label, action, inline}, expertise, brand) {
     '<div class="orbit-console"><div class="orbit-key"><div class="orbit-legend" role="group" aria-label="Explore the analytics ecosystem">' +
     '<button type="button" class="orbit-legend-item orbit-all" data-all aria-pressed="true" hidden>All disciplines</button>' + legend +
     '</div><button type="button" class="orbit-motion" data-orbit-motion aria-label="Pause orbit" title="Pause orbit" hidden><span aria-hidden="true">Ⅱ</span></button></div>' +
-    '<div class="orbit-detail" aria-live="polite" id="orbit-detail"><p data-orbit-title>Five disciplines, one analytics ecosystem.</p><p data-orbit-description hidden></p>' +
+    '<div class="orbit-detail" aria-live="polite" id="orbit-detail"><p data-orbit-title>Five disciplines, one analytics ecosystem.</p><p data-orbit-description>Choose a discipline or select an orbiting service to explore what I build.</p>' +
     '<a class="text-link" data-orbit-link href="' + method + '#expertise">Explore all capabilities <span aria-hidden="true">↗</span></a></div></div>' +
     '<script type="application/json" data-orbit-model>' + '{"settings":' + model + ',"disciplines":' + JSON.stringify(services).replaceAll('<', '\\u003c') + '}</script></div></div></section>';
 }
@@ -65,17 +65,17 @@ export function renderTestimonials({sectionTitle, link, inline}, entries, relate
     '</div></div></section>';
 }
 
-export function renderArchitecture({sectionTitle, link, inline}) {
+export function renderArchitecture({sectionTitle, link, inline}, supporting = '') {
   const options = [
     ['Enterprise ecosystem', 'Microsoft Fabric, OneLake, Fabric Lakehouse, Apache Spark, PySpark, MLflow, Fabric Data Factory, Power BI, Power Apps, Power Automate, Business Central integration and Azure services.'],
     ['Open-source ecosystem', 'Python, R, SQL, Apache Spark, scikit-learn, MLflow, FastAPI, Docker, PostgreSQL and open-source analytical technologies such as Metabase, StyleBI and Grafana.'],
     ['Additional visualization', 'Flourish for interactive storytelling and publication.']
   ];
-  return '<section id="portfolio" class="section soft"><div class="shell split"><div>' +
+  return '<section id="portfolio" class="section soft"><div class="shell"><div class="split architecture-layout"><div>' +
     sectionTitle('Technology options', 'The right architecture. Not just the familiar one.') +
     '<p>I select the architecture around your existing infrastructure, budget, governance requirements and business objectives. Delivery can combine enterprise and open-source tools where that fits your team and workloads.</p>' +
     inline('Explore selected work', link('work/')) + '</div><dl class="architecture-options">' +
-    options.map(([name, tools]) => '<div><dt>' + h(name) + '</dt><dd>' + h(tools) + '</dd></div>').join('') + '</dl></div></section>';
+    options.map(([name, tools]) => '<div><dt>' + h(name) + '</dt><dd>' + h(tools) + '</dd></div>').join('') + '</dl></div>' + supporting + '</div></section>';
 }
 
 export function renderConsultation({link, label, sectionTitle, inline}, {contact, expertise, formKey, commercial}) {

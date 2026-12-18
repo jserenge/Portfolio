@@ -124,7 +124,7 @@ function sentiment(model, id) {
       const x = left + used * width / 100;
       const size = value * width / 100;
       used += value;
-      return rect(x,y,size-2,29,'series-' + (index+1),.84) +
+      return rect(x,y,size-2,29,'series-' + (index+1),1) +
         '<text class="stacked-label" x="' + (x+size/2) + '" y="' + (y+20) + '" text-anchor="middle">' + value + '%</text>';
     })];
   }).join('');
