@@ -5,7 +5,57 @@
     "Glacier Kenya and Tanzania",
     "GardaWorld",
     "James Finlay",
-    "Silverstone Tyres Kenya"
+    "Silverstone Tyres Kenya",
+    "City Eye Hospital"
   ],
-  "summary": "Through Dataposit, I supported sales, finance and inventory analytics primarily using Microsoft Dynamics 365 Business Central and Power BI, while my work for James Finlay focused primarily on Microsoft Fabric."
+  "summary": "Through Dataposit, I supported sales, finance and inventory analytics primarily using Microsoft Dynamics 365 Business Central and Power BI, while my work for James Finlay focused primarily on Microsoft Fabric.",
+  "logos": {
+    "Bohemian Flowers": {
+      "file": "bohemian-flowers.png",
+      "width": 1372,
+      "height": 1280,
+      "displayWidth": 72
+    },
+    "Royal Media Services": {
+      "file": "royal-media-services.png",
+      "width": 810,
+      "height": 47,
+      "displayWidth": 175
+    },
+    "Glacier Kenya and Tanzania": {
+      "file": "dairyland.png",
+      "width": 350,
+      "height": 150,
+      "displayWidth": 132,
+      "alt": "Dairyland — Glacier Ltd, Kenya and Tanzania",
+      "caption": "Glacier Ltd · Kenya and Tanzania"
+    },
+    "GardaWorld": {
+      "file": "gardaworld.png",
+      "width": 281,
+      "height": 148,
+      "displayWidth": 115
+    },
+    "James Finlay": {
+      "file": "finlays.png",
+      "width": 455,
+      "height": 200,
+      "displayWidth": 124,
+      "mobileWidth": 100
+    },
+    "Silverstone Tyres Kenya": {
+      "file": "silverstone.png",
+      "width": 247,
+      "height": 173,
+      "displayWidth": 90,
+      "mobileWidth": 78
+    },
+    "City Eye Hospital": {
+      "file": "city-eye-hospital.png",
+      "width": 2662,
+      "height": 580,
+      "displayWidth": 170,
+      "mobileWidth": 146
+    }
+  }
 }

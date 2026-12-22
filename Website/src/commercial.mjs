@@ -4,9 +4,16 @@ import {escapeHtml as h} from './markup.mjs';
 const workPath = (helpers, slug) => helpers.link('work/' + slug + '/');
 
 export function renderCredibility(helpers, experience) {
-  return '<aside id="clients" class="credibility" aria-label="Previous client experience"><div class="shell credibility-inner">' +
+  return '<aside id="clients" class="credibility" aria-label="Previous client experience"><div class="credibility-inner">' +
     '<div>' + helpers.label('Through Dataposit') + '<strong>Previous client experience</strong></div><div class="credibility-detail"><ul>' +
-    experience.organizations.map(name => '<li>' + h(name) + '</li>').join('') + '</ul><p>' + h(experience.summary) +
+    experience.organizations.map(name => {
+      const logo = experience.logos?.[name];
+      if (!logo) return '<li>' + h(name) + '</li>';
+      return '<li class="client-logo" style="--client-logo-width:' + logo.displayWidth + 'px;--client-logo-mobile-width:' + (logo.mobileWidth ?? logo.displayWidth) + 'px"><img src="' +
+        helpers.link('media/clients/' + logo.file) + '" width="' + logo.width + '" height="' + logo.height +
+        '" alt="' + h(logo.alt ?? name) + '" loading="lazy" decoding="async">' +
+        (logo.caption ? '<span>' + h(logo.caption) + '</span>' : '') + '</li>';
+    }).join('') + '</ul><p>' + h(experience.summary) +
     '</p></div></div></aside>';
 }
 
@@ -66,22 +73,20 @@ export function renderFounderAndDifferences(helpers, commercial, contact, projec
 }
 
 export function renderEngagement(helpers, {engagementModels, engagement}) {
-  return '<section class="section engagement-section" id="engagement"><div class="shell"><div class="commercial-heading">' +
-    '<h2>Ways to work with me.</h2></div><ul class="engagement engagement-models">' + engagementModels.map(([name,copy]) =>
+  return '<section class="engagement-section" id="engagement"><h2>Ways to work with me.</h2><ul class="engagement engagement-models">' + engagementModels.map(([name,copy]) =>
     '<li><h3>' + h(name) + '</h3><p>' + h(copy) + '</p></li>').join('') + '</ul>' +
     '<h3 class="delivery-heading">From scope to handover</h3><ol class="engagement commercial-engagement">' + engagement.map(([name,copy]) =>
       '<li><h4>' + h(name) + '</h4><p>' + h(copy) + '</p></li>').join('') + '</ol><div class="actions">' +
-    helpers.inline('Questions about scope and ownership',helpers.link('faq/')) + '</div></div></section>';
+    helpers.inline('Questions about scope and ownership',helpers.link('faq/')) + '</div></section>';
 }
 
 export function renderCalculator(helpers) {
   const field = (name,title,min,max,step,value) => '<label><span>' + h(title) + '</span><input type="number" name="' + name +
     '" min="' + min + '" max="' + max + '" step="' + step + '"' + (value === null ? ' placeholder="Optional"' :
       ' value="' + value + '" required') + '></label>';
-  return '<section class="section soft" id="value-calculator"><div class="shell commercial-split"><div class="calculator-intro">' +
+  return '<section id="value-calculator"><div class="calculator-intro">' +
     '<h2>What is manual reporting costing your team?</h2><p>Change the assumptions to estimate the staff time you could recover through automation. The example uses 52 weeks and values time at the hourly cost you enter.</p>' +
-    '<p>Figures illustrate labour capacity. Cash savings depend on how your business uses the time recovered.</p>' +
-    '<div class="actions">' + helpers.discovery(helpers.link('lets-talk/') + '?path=discovery') + '</div></div>' +
+    '</div>' +
     '<form class="calculator" data-calculator><div class="calculator-fields"><label><span>Currency</span><select name="currency">' +
     ['KES','USD','EUR','GBP','ZAR'].map(code => '<option>' + code + '</option>').join('') + '</select></label>' +
     field('cycles','Report runs per week',0,1000,1,5) + field('hours','Staff hours per run',0,1000,.25,2) +
@@ -92,14 +97,16 @@ export function renderCalculator(helpers) {
     '<p><span>Annual staff time recovered</span><output data-result="hours">312 hours</output></p>' +
     '<p><span>Estimated annual labour value</span><output data-result="value">KES 312,000</output></p>' +
     '<p data-net hidden><span>First-year value less implementation</span><output data-result="net"></output></p>' +
-    '<p data-estimate-error hidden>Enter values within the permitted ranges for an estimate.</p></div></form></div></section>';
+    '<p data-estimate-error hidden>Enter values within the permitted ranges for an estimate.</p></div></form>' +
+    '<div class="calculator-note"><p>Figures illustrate labour capacity. Cash savings depend on how your business uses the time recovered.</p>' +
+    helpers.discovery(helpers.link('lets-talk/') + '?path=discovery') + '</div></section>';
 }
 
 export function renderFaqPreview(helpers, faq) {
   const questions = faq.filter(item => /existing infrastructure|much does|who owns/i.test(item.question));
-  return '<section class="section" id="faq-preview"><div class="shell commercial-split"><div><h2>Questions before we start.</h2>' +
+  return '<section id="faq-preview" class="lower-faq"><div class="lower-faq-intro"><h2>Questions before we start.</h2>' +
     '<p>How the work is scoped, what it can run on, and what happens at handover.</p><div class="actions">' +
     helpers.inline('View all frequently asked questions',helpers.link('faq/')) + '</div></div><div class="questions">' +
     questions.map(({question,answer})=>'<details><summary>'+h(question)+'<span aria-hidden="true"></span></summary><p>'+h(answer)+'</p></details>').join('') +
-    '</div></div></section>';
+    '</div></section>';
 }

@@ -134,7 +134,12 @@ export function createPages(base, { contact, career, expertise, faq, projects, c
   const homepage = hero + legacyMethods + renderProblems(helpers,commercial.problems) +
     renderSolutions(helpers,commercial,catalogue) +
     appliedOverview + renderFounderAndDifferences(helpers,commercial,contact,catalogue) + endorsements +
-    renderArchitecture(helpers, renderAiOverview(helpers)) + renderEngagement(helpers,commercial) + renderCalculator(helpers) + renderFaqPreview(helpers,faq) + renderCredibility(helpers,clientExperience) + '<div id="contact">' + cta(undefined,true) + '</div>';
+    renderArchitecture(helpers, renderAiOverview(helpers)) + '<div class="homepage-lower">' +
+    '<section class="lower-value-group" aria-label="Engagement and business value"><div class="shell lower-value-grid">' +
+    renderEngagement(helpers,commercial) + renderCalculator(helpers) + '</div></section>' +
+    '<section class="lower-confidence-group" aria-label="Questions and client experience"><div class="shell lower-confidence-grid">' +
+    renderFaqPreview(helpers,faq) + renderCredibility(helpers,clientExperience) + '</div></section>' +
+    '<div id="contact">' + cta(undefined,true) + '</div></div>';
   const methodPage = pageIntro('Expertise','How the work fits together.','Explore the five disciplines, the technical data lifecycle and the tools behind my projects.') + disciplines + lifecycle + ecosystem + cta();
   function projectRow(project,index) {
     const destination = link('work/' + project.slug + '/');

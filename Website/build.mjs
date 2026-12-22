@@ -101,6 +101,15 @@ await cp(path.join(website, 'public'), dist, {recursive:true});
 await cp(path.join(website, 'src', 'site.js'), path.join(dist, 'site.js'));
 await cp(path.join(website, 'src', 'animation'), path.join(dist, 'animation'), {recursive:true});
 for (const [filename, bytes] of webfonts) await write('fonts/satoshi/' + filename, bytes);
+for (const [organization, logo] of Object.entries(data.clientExperience.logos ?? {})) {
+  if (!data.clientExperience.organizations.includes(organization) ||
+      !/^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:png|svg)$/.test(logo.file) ||
+      ![logo.width, logo.height, logo.displayWidth, logo.mobileWidth ?? logo.displayWidth].every(value => Number.isInteger(value) && value > 0)) {
+    throw new Error('Invalid client logo configuration: ' + organization);
+  }
+  await write('media/clients/' + logo.file, await readFile(path.join(repository,'Brand_Assets','Client_Logos',logo.file)));
+}
+
 // Bundle only the styles shared by every page. Hero and ML remain conditional.
 const coreStyles = await Promise.all(['site.css','consultancy.css','commercial.css'].map(file=>readFile(path.join(website,'public',file),'utf8')));
 const localFontCss = webfonts.length ? (await readFile(path.join(website,'public','fonts','satoshi.css'),'utf8')).replaceAll('url("satoshi/','url("fonts/satoshi/') : '';
